@@ -48,9 +48,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
     private void renderRotatedBlock(RenderBlocks renderer, BlockTFNagastone2 block, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
+        if (world == null || !(world.getTileEntity(x, y, z) instanceof TileEntityTFNagastone te)) {
+            renderer.renderStandardBlock(block, x, y, z);
+            return;
+        }
         int meta = world.getBlockMetadata(x, y, z);
         block.checkForNeighbor(world, x, y, z);
-        TileEntityTFNagastone te = (TileEntityTFNagastone) world.getTileEntity(x, y, z);
         Direction dir = block.directionFromMeta(meta);
         Yaw face = block.facingFromMeta(meta);
 
@@ -1789,20 +1792,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                 case SIDE:
                     iconYNeg = block.BOTTOM_LONG;
                     iconYPos = block.TOP_LONG;
-                    TileEntityTFNagastone upperTE = null;
                     Direction upperDirection = null;
                     Yaw upperFacing = null;
                     if (te.neighbourUp) {
-                        upperTE = (TileEntityTFNagastone) world.getTileEntity(x, y + 1, z);
                         int upperMeta = world.getBlockMetadata(x, y + 1, z);
                         upperDirection = block.directionFromMeta(upperMeta);
                         upperFacing = block.facingFromMeta(upperMeta);
                     }
-                    TileEntityTFNagastone lowerTE = null;
                     Direction lowerDirection = null;
                     Yaw lowerFacing = null;
                     if (te.neighbourDown) {
-                        lowerTE = (TileEntityTFNagastone) world.getTileEntity(x, y - 1, z);
                         int lowerMeta = world.getBlockMetadata(x, y - 1, z);
                         lowerDirection = block.directionFromMeta(lowerMeta);
                         lowerFacing = block.facingFromMeta(lowerMeta);
