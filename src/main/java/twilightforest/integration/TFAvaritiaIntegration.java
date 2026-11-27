@@ -3,6 +3,7 @@ package twilightforest.integration;
 import java.util.ArrayList;
 import java.util.List;
 
+import cpw.mods.fml.common.Optional.Method;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.FMLLog;
@@ -26,7 +27,7 @@ public final class TFAvaritiaIntegration {
         }
     }
 
-    @cpw.mods.fml.common.Optional.Method(modid = Mods.ModIDs.AVARITIA)
+    @Method(modid = Mods.ModIDs.AVARITIA)
     private static List<ItemStack> createAvaritiaClusters(List<ItemStack> loot) {
         List<ItemStack> input = new ArrayList<>(loot.size());
         for (ItemStack stack : loot) input.add(stack.copy());
