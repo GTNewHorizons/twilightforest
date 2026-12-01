@@ -67,10 +67,9 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         // heads
         if (((BlockTFNagastone2) block).isHead) {
             switch (dir) {
-                case DOWN:
+                case DOWN -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 1;
@@ -81,8 +80,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.TOP_TIP;
                             iconZPos = block.FACE_LEFT;
                             iconZNeg = block.FACE_LEFT;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
@@ -93,8 +92,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.BOTTOM_TIP;
                             iconZPos = block.FACE_RIGHT;
                             iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 2;
@@ -105,8 +104,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_RIGHT;
                             iconZPos = block.TOP_TIP;
                             iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 1;
@@ -117,16 +116,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_LEFT;
                             iconZPos = block.BOTTOM_TIP;
                             iconZNeg = block.TOP_TIP;
-                            break;
+                        }
                     }
 
                     iconYPos = block.CROSS_SECTION;
                     iconYNeg = block.FACE_FRONT;
-                    break;
-                case UP:
+                }
+                case UP -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 2;
@@ -137,8 +135,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.TOP_TIP;
                             iconZPos = block.FACE_RIGHT;
                             iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
@@ -149,8 +147,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.BOTTOM_TIP;
                             iconZPos = block.FACE_LEFT;
                             iconZNeg = block.FACE_LEFT;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
@@ -161,8 +159,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_LEFT;
                             iconZPos = block.TOP_TIP;
                             iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
@@ -173,21 +171,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_RIGHT;
                             iconZPos = block.BOTTOM_TIP;
                             iconZNeg = block.TOP_TIP;
-                            break;
+                        }
                     }
 
                     iconYPos = block.FACE_FRONT;
                     iconYNeg = block.CROSS_SECTION;
-                    break;
-                default:
-                    switch (dir) {
-                        case DOWN -> {}
-                        case UP -> {}
-                        case SIDE -> {}
-                    }
+                }
+                case SIDE -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -200,8 +192,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_LEFT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -214,8 +206,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_RIGHT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -228,8 +220,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_FRONT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -242,20 +234,19 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.CROSS_SECTION;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
+                        }
                     }
-                    break;
+                }
             }
         }
         // Tails
         else {
             switch (dir) {
-                case DOWN:
+                case DOWN -> {
                     iconYNeg = block.CROSS_SECTION;
                     iconYPos = block.CROSS_SECTION;
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -458,8 +449,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     break;
                             }
 
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -662,8 +653,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     break;
                             }
 
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -868,8 +859,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -1074,15 +1065,14 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
+                        }
                     }
-                    break;
-                case UP:
+                }
+                case UP -> {
                     iconYNeg = block.CROSS_SECTION;
                     iconYPos = block.CROSS_SECTION;
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -1285,8 +1275,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     break;
                             }
 
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -1489,8 +1479,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     break;
                             }
 
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -1695,8 +1685,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             switch (te.GetConnectionType(0)) {
                                 default:
@@ -1901,15 +1891,10 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
+                        }
                     }
-                    break;
-                default:
-                    switch (dir) {
-                        case DOWN -> {}
-                        case UP -> {}
-                        case SIDE -> {}
-                    }
+                }
+                case SIDE -> {
                     iconYNeg = block.BOTTOM_LONG;
                     iconYPos = block.TOP_LONG;
                     Direction upperDirection = null;
@@ -1927,8 +1912,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                         lowerFacing = block.FacingFromMeta(lowerMeta);
                     }
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 3;
                             renderer.uvRotateTop = 3;
@@ -2386,8 +2370,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     }
                                     break;
                             }
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 0;
                             renderer.uvRotateTop = 0;
@@ -2849,8 +2833,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     }
                                     break;
                             }
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 2;
                             renderer.uvRotateTop = 2;
@@ -3308,8 +3292,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     }
                                     break;
                             }
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 1;
                             renderer.uvRotateTop = 1;
@@ -3757,9 +3741,9 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     }
                                     break;
                             }
-                            break;
+                        }
                     }
-                    break;
+                }
             }
         }
 
