@@ -17,7 +17,15 @@ public enum Mods {
     ticon("TConstruct"),
     tgregworks("TGregworks"),
     EFR("etfuturum"),
+    avaritia(ModIDs.AVARITIA),
     angelicaWeather(() -> Loader.isModLoaded("angelica") && ModAPIManager.INSTANCE.hasAPI("angelica|weather"));
+
+    public static final class ModIDs {
+
+        public static final String AVARITIA = "Avaritia";
+
+        private ModIDs() {}
+    }
 
     public final String modid;
     private final Supplier<Boolean> supplier;
