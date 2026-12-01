@@ -530,19 +530,13 @@ public abstract class StructureTFComponent extends StructureComponent {
      * @return
      */
     protected int getLadderMeta(int ladderDir) {
-        // ladder data values are... dumb.
-        switch ((getCoordBaseMode() + ladderDir) % 4) {
-            case 0:
-                return 4;
-            case 1:
-                return 2;
-            case 2:
-                return 5;
-            case 3:
-                return 3;
-            default:
-                return -1; // this is impossible
-        }
+        return switch ((getCoordBaseMode() + ladderDir) % 4) {
+            case 0 -> 4;
+            case 1 -> 2;
+            case 2 -> 5;
+            case 3 -> 3;
+            default -> -1;
+        };
     }
 
     /**
