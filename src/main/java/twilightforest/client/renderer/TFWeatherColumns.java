@@ -1,6 +1,7 @@
 package twilightforest.client.renderer;
 
 import java.util.Arrays;
+import java.util.Objects;
 import java.util.Random;
 
 import net.minecraft.client.multiplayer.WorldClient;
@@ -113,6 +114,7 @@ public final class TFWeatherColumns {
     private final Layer[] layers = new Layer[LAYER_COUNT];
     private final Random random = new Random();
 
+    private WorldClient builtWorld;
     private boolean built;
     private long builtTime;
     private int serial;
@@ -126,7 +128,14 @@ public final class TFWeatherColumns {
     private boolean keyFancy;
     private boolean keyCreative;
     private boolean keyEnforced;
-    private StructureBoundingBox keyBox;
+    private BoxBounds keyBoxBounds;
+
+    private record BoxBounds(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+
+        private static BoxBounds from(StructureBoundingBox box) {
+            return box == null ? null : new BoxBounds(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ);
+        }
+    }
 
     public TFWeatherColumns() {
         for (int i = 0; i < LAYER_COUNT; i++) {
@@ -162,31 +171,29 @@ public final class TFWeatherColumns {
         double offY = view.lastTickPosY + (view.posY - view.lastTickPosY) * (double) partialTicks;
         int floorY = MathHelper.floor_double(offY);
 
-        if (built && px == keyX
+        BoxBounds boxBounds = BoxBounds.from(box);
+
+        if (built && world == builtWorld
+                && px == keyX
                 && py == keyY
                 && pz == keyZ
                 && fancy == keyFancy
                 && creative == keyCreative
                 && enforced == keyEnforced
-                && (box == keyBox || box != null && keyBox != null
-                        && box.minX == keyBox.minX
-                        && box.minY == keyBox.minY
-                        && box.minZ == keyBox.minZ
-                        && box.maxX == keyBox.maxX
-                        && box.maxY == keyBox.maxY
-                        && box.maxZ == keyBox.maxZ)
+                && Objects.equals(keyBoxBounds, boxBounds)
                 && worldTime - builtTime >= 0
                 && worldTime - builtTime < REBUILD_TICKS) {
             return;
         }
 
+        builtWorld = world;
         keyX = px;
         keyY = py;
         keyZ = pz;
         keyFancy = fancy;
         keyCreative = creative;
         keyEnforced = enforced;
-        keyBox = box;
+        keyBoxBounds = boxBounds;
         builtTime = worldTime;
         built = true;
         serial++;
