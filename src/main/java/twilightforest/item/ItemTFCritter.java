@@ -88,7 +88,7 @@ public class ItemTFCritter extends ItemArmor {
                     if (!world.setBlock(x, y, z, block, 6 - direction, 3)) {
                         return false;
                     }
-                    world.playSound(x, y, z, "mob.slime.big", 0.25F, 0.6F, true);
+                    world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "mob.slime.big", 0.25F, 0.6F);
                     if (!player.capabilities.isCreativeMode) {
                         --itemStack.stackSize;
                     }

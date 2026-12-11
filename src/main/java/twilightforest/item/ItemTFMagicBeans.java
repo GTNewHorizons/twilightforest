@@ -41,9 +41,6 @@ public class ItemTFMagicBeans extends ItemTF {
         if (!makeHugeStalk(world, player, stack, x, z, minY, maxY)) {
             return false;
         }
-        if (!player.capabilities.isCreativeMode) {
-            --stack.stackSize;
-        }
         return true;
     }
 

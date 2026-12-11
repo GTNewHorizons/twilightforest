@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -82,35 +82,31 @@ public class ItemTFOreMeter extends ItemTF {
             }
         }
         // this tool previously scanned all nearby chunks but never displayed the results
+        int diameter = 2 * radius + 1;
+
         player.addChatMessage(
-                new ChatComponentText(
-                        "Ore Meter: " + (2 * radius + 1)
-                                + "x"
-                                + (2 * radius + 1)
-                                + " chunks, "
-                                + counts.total()
-                                + " measured blocks"));
+                new ChatComponentTranslation(
+                        "twilightforest.oremeter.summary",
+                        diameter,
+                        diameter,
+                        String.format("%,d", counts.total())));
+
         player.addChatMessage(
-                new ChatComponentText(
-                        "Coal " + counts.coal
-                                + " | Iron "
-                                + counts.iron
-                                + " | Gold "
-                                + counts.gold
-                                + " | Diamond "
-                                + counts.diamond
-                                + " (exposed "
-                                + counts.exposedDiamond
-                                + ")"));
+                new ChatComponentTranslation(
+                        "twilightforest.oremeter.ores",
+                        String.format("%,d", counts.coal),
+                        String.format("%,d", counts.iron),
+                        String.format("%,d", counts.gold),
+                        String.format("%,d", counts.diamond),
+                        String.format("%,d", counts.exposedDiamond)));
+
         player.addChatMessage(
-                new ChatComponentText(
-                        "Lapis " + counts.lapis
-                                + " | Redstone "
-                                + counts.redstone
-                                + " | Roots "
-                                + counts.roots
-                                + " | Ore roots "
-                                + counts.oreRoots));
+                new ChatComponentTranslation(
+                        "twilightforest.oremeter.additional",
+                        String.format("%,d", counts.lapis),
+                        String.format("%,d", counts.redstone),
+                        String.format("%,d", counts.roots),
+                        String.format("%,d", counts.oreRoots)));
     }
 
     public float percent(int count, int total) {
