@@ -20,7 +20,7 @@ public class ComponentTFIceTowerRoof extends ComponentTFTowerRoof {
         // the farthest corner is sqrt(2) * (size - 1) blocks high
         // the roof bounding box must include that corner for chunk generation to visit it
         int edge = size - 1;
-        height = Math.round((float) Math.sqrt(2 * edge * edge));
+        height = (int) Math.sqrt(2 * edge * edge);
 
         deco = wing.deco;
 
