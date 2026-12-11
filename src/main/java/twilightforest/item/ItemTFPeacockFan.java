@@ -37,11 +37,7 @@ public class ItemTFPeacockFan extends ItemTF {
         if (!world.isRemote) {
             if (!player.onGround) {
                 if (!player.isPotionActive(Potion.jump.id)) {
-                    player.motionX *= 3F;
-                    player.motionY = 1.5F;
-                    player.motionZ *= 3F;
                     player.fallDistance = 0.0F;
-                    player.velocityChanged = true;
                     player.addPotionEffect(new PotionEffect(Potion.jump.id, 45, 0));
                 }
             } else {
@@ -58,7 +54,11 @@ public class ItemTFPeacockFan extends ItemTF {
         } else {
 
             // Movement is applied by the server; the client only plays the fan effect.
-            if (player.onGround || player.isPotionActive(Potion.jump.id)) {
+            if (!player.onGround && !player.isPotionActive(Potion.jump.id)) {
+                player.motionX *= 3F;
+                player.motionY = 1.5F;
+                player.motionZ *= 3F;
+            } else {
                 AxisAlignedBB fanBox = getEffectAABB(world, player);
                 Vec3 lookVec = player.getLookVec();
 
