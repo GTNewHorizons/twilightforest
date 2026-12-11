@@ -11,6 +11,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 
+import com.github.bsideup.jabel.Desugar;
+
 import twilightforest.biomes.TFBiomeBase;
 import twilightforest.biomes.TFBiomeDarkForest;
 import twilightforest.biomes.TFBiomeFinalPlateau;
@@ -130,6 +132,7 @@ public final class TFWeatherColumns {
     private boolean keyEnforced;
     private BoxBounds keyBoxBounds;
 
+    @Desugar
     private record BoxBounds(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
 
         private static BoxBounds from(StructureBoundingBox box) {
