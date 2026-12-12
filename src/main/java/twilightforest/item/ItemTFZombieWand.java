@@ -42,12 +42,8 @@ public class ItemTFZombieWand extends ItemTF {
                 if (mop != null) {
                     // make a zombie there
                     EntityTFLoyalZombie zombie = new EntityTFLoyalZombie(worldObj);
-                    zombie.setPositionAndRotation(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord, 1.0F, 1.0F); /// NPE
-                    /// here
-                    /// needs
-                    /// to
-                    /// be
-                    /// fixed
+                    // TODO: fix possible NPE when setting the zombie's position
+                    zombie.setPositionAndRotation(mop.hitVec.xCoord, mop.hitVec.yCoord, mop.hitVec.zCoord, 1.0F, 1.0F);
                     zombie.setTamed(true);
                     try {
                         zombie.func_152115_b(player.getUniqueID().toString());

@@ -58,7 +58,7 @@ public class ItemTFMeta extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamage(int meta) {
-        // corrupt or legacy metadata musnt crash inventory and NEI rendering
+        // corrupt or legacy metadata musn't crash inventory and NEI rendering
         return icons != null && meta >= 0 && meta < icons.length ? icons[meta] : itemIcon;
     }
 
