@@ -42,7 +42,7 @@ public class EntityAITFPanicOnFlockDeath extends EntityAIBase {
             --scanCooldown;
             return false;
         }
-        scanCooldown = 10;
+        scanCooldown = 5;
         List<? extends EntityLiving> nearby = flockCreature.worldObj
                 .getEntitiesWithinAABB(flockCreature.getClass(), flockCreature.boundingBox.expand(4.0D, 2.0D, 4.0D));
         EntityLiving casualty = null;
