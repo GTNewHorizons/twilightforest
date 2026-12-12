@@ -250,7 +250,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                         default:
                         case EAST:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WS:
@@ -341,7 +341,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 case W:
                                 case triE:
                                     if (!te.neighbourSouth) {
@@ -454,7 +454,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case WEST:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WS:
@@ -545,7 +545,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 case W:
                                 case triE:
                                     if (!te.neighbourSouth) {
@@ -658,7 +658,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case NORTH:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WN:
@@ -729,7 +729,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 case N:
                                 case triS:
                                     if (!te.neighbourEast) {
@@ -864,7 +864,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case SOUTH:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WN:
@@ -935,7 +935,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 case N:
                                 case triS:
                                     if (!te.neighbourEast) {
@@ -1077,7 +1077,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                         default:
                         case EAST:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WS:
@@ -1168,7 +1168,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 case W:
                                 case triE:
                                     if (!te.neighbourSouth) {
@@ -1281,7 +1281,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case WEST:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WS:
@@ -1372,7 +1372,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 case W:
                                 case triE:
                                     if (!te.neighbourSouth) {
@@ -1485,7 +1485,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case NORTH:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WN:
@@ -1556,7 +1556,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 case N:
                                 case triS:
                                     if (!te.neighbourEast) {
@@ -1691,7 +1691,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             break;
                         case SOUTH:
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     break;
                                 case WN:
@@ -1762,7 +1762,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 case N:
                                 case triS:
                                     if (!te.neighbourEast) {
@@ -1925,7 +1925,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 3;
                             renderer.uvRotateTop = 3;
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     if (!(te.neighbourEast && te.neighbourWest)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
@@ -2063,7 +2063,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXPos = block.CROSS_SECTION;
                             iconXNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 default:
                                     break;
                                 case UN:
@@ -2172,7 +2172,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             }
 
                             // Northern & southern faces
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 default:
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
@@ -2384,7 +2384,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 0;
                             renderer.uvRotateTop = 0;
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     if (!(te.neighbourEast && te.neighbourWest)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
@@ -2522,7 +2522,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXPos = block.CROSS_SECTION;
                             iconXNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 default:
                                     break;
                                 case UN:
@@ -2631,7 +2631,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             }
 
                             // Northern & southern faces
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 default:
                                 case E:
                                 case W:
@@ -2847,7 +2847,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 2;
                             renderer.uvRotateTop = 2;
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
@@ -2982,7 +2982,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             }
 
                             // Eastern & western faces
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 default:
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
@@ -3194,7 +3194,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZPos = block.CROSS_SECTION;
                             iconZNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 default:
                                     break;
                                 case UW:
@@ -3306,7 +3306,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 1;
                             renderer.uvRotateTop = 1;
-                            switch (te.GetConnectionType(0)) {
+                            switch (te.getConnectionType(0)) {
                                 default:
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
@@ -3431,7 +3431,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             }
 
                             // Eastern & western faces
-                            switch (te.GetConnectionType(2)) {
+                            switch (te.getConnectionType(2)) {
                                 default:
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
@@ -3643,7 +3643,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZPos = block.CROSS_SECTION;
                             iconZNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(4)) {
+                            switch (te.getConnectionType(4)) {
                                 default:
                                     break;
                                 case UW:

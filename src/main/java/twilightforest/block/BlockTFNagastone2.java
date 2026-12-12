@@ -215,7 +215,7 @@ public class BlockTFNagastone2 extends Block {
         te.neighbourWest = CanConnectTo(world, x, y, z, 3);
         te.neighbourNorth = CanConnectTo(world, x, y, z, 4);
         te.neighbourSouth = CanConnectTo(world, x, y, z, 5);
-        te.UpdateNeighbourCount();
+        te.updateNeighbourCount();
     }
 
     public boolean CanConnectTo(World world, int x, int y, int z, int direction) {

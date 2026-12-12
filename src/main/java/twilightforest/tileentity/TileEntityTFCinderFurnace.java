@@ -213,8 +213,8 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
      * cooked
      */
     @SideOnly(Side.CLIENT)
-    public int getCookProgressScaled(int p_145953_1_) {
-        return this.furnaceCookTime * p_145953_1_ / COOK_TIME;
+    public int getCookProgressScaled(int scale) {
+        return this.furnaceCookTime * scale / COOK_TIME;
     }
 
     /**
@@ -222,12 +222,12 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
      * item, where 0 means that the item is exhausted and the passed value means that the item is fresh
      */
     @SideOnly(Side.CLIENT)
-    public int getBurnTimeRemainingScaled(int p_145955_1_) {
+    public int getBurnTimeRemainingScaled(int scale) {
         if (this.currentItemBurnTime == 0) {
             this.currentItemBurnTime = COOK_TIME;
         }
 
-        return this.furnaceBurnTime * p_145955_1_ / this.currentItemBurnTime;
+        return this.furnaceBurnTime * scale / this.currentItemBurnTime;
     }
 
     /**
@@ -519,11 +519,11 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
      * Returns the number of ticks that the supplied fuel item will keep the furnace burning, or 0 if the item isn't
      * fuel
      */
-    public static int getItemBurnTime(ItemStack p_145952_0_) {
-        if (p_145952_0_ == null) {
+    public static int getItemBurnTime(ItemStack fuelStack) {
+        if (fuelStack == null) {
             return 0;
         } else {
-            Item item = p_145952_0_.getItem();
+            Item item = fuelStack.getItem();
 
             if (item instanceof ItemBlock && Block.getBlockFromItem(item) != Blocks.air) {
                 Block block = Block.getBlockFromItem(item);
@@ -549,7 +549,7 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
             if (item == Items.lava_bucket) return 20000;
             if (item == Item.getItemFromBlock(Blocks.sapling)) return 100;
             if (item == Items.blaze_rod) return 2400;
-            return GameRegistry.getFuelValue(p_145952_0_);
+            return GameRegistry.getFuelValue(fuelStack);
         }
     }
 
@@ -581,8 +581,8 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
     }
 
     @Override
-    public int[] getAccessibleSlotsFromSide(int p_94128_1_) {
-        return p_94128_1_ == 0 ? slotsBottom : (p_94128_1_ == 1 ? slotsTop : slotsSides);
+    public int[] getAccessibleSlotsFromSide(int side) {
+        return side == 0 ? slotsBottom : (side == 1 ? slotsTop : slotsSides);
     }
 
     /**
