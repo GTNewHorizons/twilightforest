@@ -455,9 +455,6 @@ public abstract class TFBiomeBase extends BiomeGenBase {
                             }
                         }
                     }
-                } else {
-                    // air pockets end the surface layer, dont continue filler below caves
-                    currentFillerDepth = -1;
                 }
             }
         }
