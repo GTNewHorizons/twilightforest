@@ -67,17 +67,18 @@ public class TileEntityTFChestRenderer extends TileEntitySpecialRenderer {
         }
 
         WoodType type = WoodType.CANOPY;
-        if (tileEntity instanceof TileEntityTFChest) {
-            if (((TileEntityTFChest) tileEntity).cachedMaterial == WoodType.NULL) {
+        if (tileEntity instanceof TileEntityTFChest chest) {
+            if (chest.cachedMaterial == WoodType.NULL) {
                 if (tileEntity.hasWorldObj()) {
                     Block block = tileEntity.getWorldObj()
                             .getBlock(tileEntity.xCoord, tileEntity.yCoord, tileEntity.zCoord);
-
-                    if (block instanceof BlockTFChest chest) {
-                        type = chest.getWoodType();
+                    if (block instanceof BlockTFChest tfChest) {
+                        type = tfChest.getWoodType();
                     }
                 }
-            } else type = ((TileEntityTFChest) tileEntity).cachedMaterial;
+            } else {
+                type = chest.cachedMaterial;
+            }
         }
 
         if (tileEntity.adjacentChestZNeg == null && tileEntity.adjacentChestXNeg == null) {
