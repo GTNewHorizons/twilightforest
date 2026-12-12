@@ -37,7 +37,7 @@ public class RenderTFNaga extends RenderLiving {
         if (entity instanceof EntityTFNaga naga && entity.getParts() != null) {
 
             for (int i = 0; i < naga.getParts().length; i++) {
-                if (!naga.getParts()[i].isDead) {
+                if (!naga.getParts()[i].isDead && !naga.getParts()[i].addedToChunk) {
                     RenderManager.instance.renderEntitySimple(naga.getParts()[i], f1);
                 }
             }
