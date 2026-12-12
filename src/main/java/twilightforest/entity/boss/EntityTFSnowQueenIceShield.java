@@ -40,6 +40,11 @@ public class EntityTFSnowQueenIceShield extends Entity {
     @Override
     public void onUpdate() {
         super.onUpdate();
+        this.ticksExisted++;
+
+        lastTickPosX = posX;
+        lastTickPosY = posY;
+        lastTickPosZ = posZ;
 
         // System.out.println("Updating " + this + " with angles " + rotationYawHead + ", " +
         // rotationPitch);
