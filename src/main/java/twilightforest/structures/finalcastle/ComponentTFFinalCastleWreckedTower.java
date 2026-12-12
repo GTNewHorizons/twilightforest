@@ -62,9 +62,8 @@ public class ComponentTFFinalCastleWreckedTower extends ComponentTFFinalCastleDa
     protected ArrayList<DestroyArea> makeInitialDestroyList(Random rand) {
         ArrayList<DestroyArea> areas = new ArrayList<>(4);
         for (int i = 0; i < 4; i++) {
-            DestroyArea area = DestroyArea
-                    .createNonIntersecting(this.getBoundingBox(), rand, this.getBoundingBox().maxY - 1, areas);
-            if (area != null) {
+            DestroyArea area = createDestroyArea(rand, getBoundingBox().maxY - 1, areas);
+            if (!fixedDestroyAreas || area != null) {
                 areas.add(area);
             }
         }
