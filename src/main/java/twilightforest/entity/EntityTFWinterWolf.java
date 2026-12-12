@@ -1,7 +1,6 @@
 package twilightforest.entity;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackOnCollide;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
@@ -10,8 +9,6 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -140,19 +137,7 @@ public class EntityTFWinterWolf extends EntityTFHostileWolf implements IBreathAt
     }
 
     @Override
-    public void doBreathAttack(Entity target) {
-        if (this.worldObj.isRemote || !(target instanceof EntityLivingBase)
-                || target == this
-                || this.breathHitCooldown > 0) {
-            return;
-        }
-
-        if (target.attackEntityFrom(DamageSource.causeMobDamage(this), BREATH_DAMAGE)) {
-            ((EntityLivingBase) target)
-                    .addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, BREATH_DURATION * 20, 0));
-            this.breathHitCooldown = BREATH_HIT_INTERVAL;
-        }
-    }
+    public void doBreathAttack(Entity target) {}
 
     @Override
     protected boolean isValidLightLevel() {
