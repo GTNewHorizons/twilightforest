@@ -230,7 +230,7 @@ public class EntityTFSkeletonDruid extends EntityMob implements IRangedAttackMob
         this.worldObj.playSoundAtEntity(this, "mob.ghast.fireball", 1.0F, 1.0F / (rand.nextFloat() * 0.4F + 0.8F));
 
         double tx = attackTarget.posX - this.posX;
-        double ty = attackTarget.posY + attackTarget.getEyeHeight() - (this.posY + getEyeHeight());
+        double ty = attackTarget.posY + attackTarget.getEyeHeight() - 2.699999988079071D - this.posY;
         double tz = attackTarget.posZ - this.posZ;
         float heightOffset = MathHelper.sqrt_double(tx * tx + tz * tz) * 0.2F;
         natureBolt.setThrowableHeading(tx, ty + heightOffset, tz, 0.6F, 6.0F); // 0.6 speed, 6.0 inaccuracy

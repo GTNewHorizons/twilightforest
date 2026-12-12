@@ -40,7 +40,7 @@ public class EntityTFProtectionBox extends Entity {
     public void onUpdate() {
         super.onUpdate();
 
-        if (!worldObj.isRemote && --lifeTime <= 0) {
+        if (--lifeTime <= 0) {
             setDead();
         }
 

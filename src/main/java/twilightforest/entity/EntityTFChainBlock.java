@@ -231,20 +231,32 @@ public class EntityTFChainBlock extends EntityThrowable implements IEntityMultiP
                             continue;
                         }
                         boolean canHarvest = block.canHarvestBlock(player, currentMeta);
-                        // trophy drops need their TE, capture them before removing the block
-                        int fortune = 0;
-                        ArrayList<ItemStack> trophyDrops = null;
-                        if (canHarvest && block == TFBlocks.trophy) {
-                            fortune = EnchantmentHelper.getFortuneModifier(player);
-                            trophyDrops = block.getDrops(this.worldObj, dx, dy, dz, currentMeta, fortune);
-                        }
-                        if (!this.worldObj.setBlockToAir(dx, dy, dz)) {
-                            continue;
-                        }
-                        if (trophyDrops != null) {
-                            dropHarvestedTrophy(player, block, dx, dy, dz, currentMeta, fortune, trophyDrops);
-                        } else if (canHarvest) {
-                            block.harvestBlock(this.worldObj, player, dx, dy, dz, currentMeta);
+
+                        if (block == TFBlocks.trophy || block == Blocks.skull) {
+                            int fortune = EnchantmentHelper.getFortuneModifier(player);
+                            ArrayList<ItemStack> drops = canHarvest
+                                    ? block.getDrops(this.worldObj, dx, dy, dz, currentMeta, fortune)
+                                    : null;
+
+                            if (!this.worldObj.setBlockToAir(dx, dy, dz)) {
+                                continue;
+                            }
+
+                            if (drops != null) {
+                                dropCapturedDrops(player, block, dx, dy, dz, currentMeta, fortune, drops);
+                            }
+                        } else {
+                            block.onBlockHarvested(this.worldObj, dx, dy, dz, currentMeta, player);
+
+                            if (!block.removedByPlayer(this.worldObj, player, dx, dy, dz, canHarvest)) {
+                                continue;
+                            }
+
+                            block.onBlockDestroyedByPlayer(this.worldObj, dx, dy, dz, currentMeta);
+
+                            if (canHarvest) {
+                                block.harvestBlock(this.worldObj, player, dx, dy, dz, currentMeta);
+                            }
                         }
                         worldObj.playAuxSFX(2001, dx, dy, dz, Block.getIdFromBlock(block) + (currentMeta << 12));
                         ++this.blocksSmashed;
@@ -257,7 +269,7 @@ public class EntityTFChainBlock extends EntityThrowable implements IEntityMultiP
         return hitBlock;
     }
 
-    private void dropHarvestedTrophy(EntityPlayer player, Block block, int x, int y, int z, int meta, int fortune,
+    private void dropCapturedDrops(EntityPlayer player, Block block, int x, int y, int z, int meta, int fortune,
             ArrayList<ItemStack> drops) {
         player.addStat(StatList.mineBlockStatArray[Block.getIdFromBlock(block)], 1);
         player.addExhaustion(0.025F);
