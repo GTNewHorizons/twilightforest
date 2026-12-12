@@ -5,6 +5,7 @@
 package twilightforest.world;
 
 import java.util.List;
+import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockFalling;
@@ -115,6 +116,7 @@ public class ChunkProviderTwilightForest implements IChunkProvider {
 
     @Override
     public Chunk provideChunk(int chunkX, int chunkZ) {
+        TFWorldgenVersion.getVersion(worldObj);
         rand.setSeed(chunkX * 0x4f9939f508L + chunkZ * 0x1ef1565bd5L);
 
         Block[] blocks = new Block[CHUNK_SIZE * CHUNK_SIZE * TFWorld.CHUNKHEIGHT];
@@ -537,11 +539,13 @@ public class ChunkProviderTwilightForest implements IChunkProvider {
     }
 
     private void generateTrollClouds(Block[] blocks, int chunkX, int chunkZ, int centerX, int centerZ) {
-        FastRandom cloudRandom = new FastRandom(
-                worldObj.getSeed() ^ (chunkX * 0x4f9939f508L) ^ (chunkZ * 0x1ef1565bd5L));
+        boolean legacy = TFWorldgenVersion.getVersion(worldObj) == TFWorldgenVersion.LEGACY;
+
+        Random cloudRandom = legacy ? worldObj.rand
+                : new FastRandom(worldObj.getSeed() ^ (chunkX * 0x4f9939f508L) ^ (chunkZ * 0x1ef1565bd5L));
 
         int regionX = (chunkX + 8) >> 4;
-        int regionZ = (chunkZ + 8) >> 4;
+        int regionZ = legacy ? regionX : (chunkZ + 8) >> 4;
         long seed = (regionX * 3129871L) ^ (long) regionZ * 116129781L;
         seed = seed * seed * 42317861L + seed * 7L;
 
