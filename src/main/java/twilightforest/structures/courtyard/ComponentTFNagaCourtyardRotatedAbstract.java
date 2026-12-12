@@ -56,19 +56,7 @@ public class ComponentTFNagaCourtyardRotatedAbstract extends StructureTFComponen
      */
     private void initRotation() {
         switch (coordBaseMode) {
-            default:
-            case 0:
-                horizontalColumnsOrient4 = 8;
-                horizontalColumnsOrient8 = 4;
-                setStairs(3, 2, 0, 1, 7, 6, 4, 5);
-                setEtchedDirections(
-                        ForgeDirection.WEST,
-                        ForgeDirection.EAST,
-                        ForgeDirection.SOUTH,
-                        ForgeDirection.NORTH);
-                setNagastoneYaws(Yaw.WEST, Yaw.EAST, Yaw.SOUTH, Yaw.NORTH);
-                break;
-            case 1:
+            case 1 -> {
                 horizontalColumnsOrient4 = 4;
                 horizontalColumnsOrient8 = 8;
                 setStairs(0, 1, 2, 3, 4, 5, 6, 7);
@@ -78,8 +66,8 @@ public class ComponentTFNagaCourtyardRotatedAbstract extends StructureTFComponen
                         ForgeDirection.EAST,
                         ForgeDirection.WEST);
                 setNagastoneYaws(Yaw.NORTH, Yaw.SOUTH, Yaw.WEST, Yaw.EAST);
-                break;
-            case 2:
+            }
+            case 2 -> {
                 horizontalColumnsOrient4 = 8;
                 horizontalColumnsOrient8 = 4;
                 setStairs(2, 3, 1, 0, 6, 7, 5, 4);
@@ -89,8 +77,8 @@ public class ComponentTFNagaCourtyardRotatedAbstract extends StructureTFComponen
                         ForgeDirection.NORTH,
                         ForgeDirection.SOUTH);
                 setNagastoneYaws(Yaw.EAST, Yaw.WEST, Yaw.NORTH, Yaw.SOUTH);
-                break;
-            case 3:
+            }
+            case 3 -> {
                 horizontalColumnsOrient4 = 4;
                 horizontalColumnsOrient8 = 8;
                 setStairs(1, 0, 3, 2, 5, 4, 7, 6);
@@ -100,7 +88,18 @@ public class ComponentTFNagaCourtyardRotatedAbstract extends StructureTFComponen
                         ForgeDirection.WEST,
                         ForgeDirection.EAST);
                 setNagastoneYaws(Yaw.SOUTH, Yaw.NORTH, Yaw.EAST, Yaw.WEST);
-                break;
+            }
+            default -> {
+                horizontalColumnsOrient4 = 8;
+                horizontalColumnsOrient8 = 4;
+                setStairs(3, 2, 0, 1, 7, 6, 4, 5);
+                setEtchedDirections(
+                        ForgeDirection.WEST,
+                        ForgeDirection.EAST,
+                        ForgeDirection.SOUTH,
+                        ForgeDirection.NORTH);
+                setNagastoneYaws(Yaw.WEST, Yaw.EAST, Yaw.SOUTH, Yaw.NORTH);
+            }
         }
     }
 

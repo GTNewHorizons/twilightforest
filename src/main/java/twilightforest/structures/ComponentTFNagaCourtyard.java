@@ -65,48 +65,28 @@ public class ComponentTFNagaCourtyard extends StructureTFComponent {
 
             // make nagastone pattern!
             switch (fx % 23) {
-                case 2:
-                case 5:
-                case 9:
-                case 13:
-                case 17:
+                case 2, 5, 9, 13, 17 -> {
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 4, fx, 3, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 4, fx, 2, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 4, fx, 1, sbb);
-                    break;
-                case 3:
+                }
+                case 3 -> {
                     placeOppositeZEdges(world, TFBlocks.nagastoneHead, 8, fx, 3, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 9, fx, 1, sbb);
-                    break;
-                case 4:
-                case 8:
-                    placeOppositeZEdges(world, TFBlocks.nagastoneBody, 9, fx, 1, sbb);
-                    break;
-                case 6:
-                case 10:
-                    placeOppositeZEdges(world, TFBlocks.nagastoneBody, 9, fx, 3, sbb);
-                    break;
-                case 7:
-                case 11:
-                case 15:
-                case 19:
-                case 22:
+                }
+                case 4, 8 -> placeOppositeZEdges(world, TFBlocks.nagastoneBody, 9, fx, 1, sbb);
+                case 6, 10 -> placeOppositeZEdges(world, TFBlocks.nagastoneBody, 9, fx, 3, sbb);
+                case 7, 11, 15, 19, 22 -> {
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 5, fx, 3, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 5, fx, 2, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 5, fx, 1, sbb);
-                    break;
-                case 14:
-                case 18:
-                    placeOppositeZEdges(world, TFBlocks.nagastoneBody, 8, fx, 3, sbb);
-                    break;
-                case 16:
-                case 20:
-                    placeOppositeZEdges(world, TFBlocks.nagastoneBody, 8, fx, 1, sbb);
-                    break;
-                case 21:
+                }
+                case 14, 18 -> placeOppositeZEdges(world, TFBlocks.nagastoneBody, 8, fx, 3, sbb);
+                case 16, 20 -> placeOppositeZEdges(world, TFBlocks.nagastoneBody, 8, fx, 1, sbb);
+                case 21 -> {
                     placeOppositeZEdges(world, TFBlocks.nagastoneHead, 9, fx, 3, sbb);
                     placeOppositeZEdges(world, TFBlocks.nagastoneBody, 8, fx, 1, sbb);
-                    break;
+                }
             }
 
             // if (fx % 2 == 0) {
@@ -129,50 +109,30 @@ public class ComponentTFNagaCourtyard extends StructureTFComponent {
 
             // make nagastone pattern!
             switch (fz % 23) {
-                case 2:
-                case 5:
-                case 9:
-                case 13:
-                case 17:
+                case 2, 5, 9, 13, 17 -> {
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 7, fz, 3, sbb);
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 7, fz, 2, sbb);
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 7, fz, 1, sbb);
-                    break;
-                case 3:
+                }
+                case 3 -> {
                     placeBlockAtCurrentPosition(world, TFBlocks.nagastoneHead, 11, DIAMETER, 3, fz, sbb);
                     placeBlockAtCurrentPosition(world, TFBlocks.nagastoneHead, 10, 0, 3, fz, sbb);
                     placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, 11, DIAMETER, 1, fz, sbb);
                     placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, 10, 0, 1, fz, sbb);
-                    break;
-                case 4:
-                case 8:
-                    placeOppositeXEdges(world, TFBlocks.nagastoneBody, 10, fz, 1, sbb);
-                    break;
-                case 6:
-                case 10:
-                    placeOppositeXEdges(world, TFBlocks.nagastoneBody, 10, fz, 3, sbb);
-                    break;
-                case 7:
-                case 11:
-                case 15:
-                case 19:
-                case 22:
+                }
+                case 4, 8 -> placeOppositeXEdges(world, TFBlocks.nagastoneBody, 10, fz, 1, sbb);
+                case 6, 10 -> placeOppositeXEdges(world, TFBlocks.nagastoneBody, 10, fz, 3, sbb);
+                case 7, 11, 15, 19, 22 -> {
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 6, fz, 3, sbb);
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 6, fz, 2, sbb);
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 6, fz, 1, sbb);
-                    break;
-                case 14:
-                case 18:
-                    placeOppositeXEdges(world, TFBlocks.nagastoneBody, 11, fz, 3, sbb);
-                    break;
-                case 16:
-                case 20:
-                    placeOppositeXEdges(world, TFBlocks.nagastoneBody, 11, fz, 1, sbb);
-                    break;
-                case 21:
+                }
+                case 14, 18 -> placeOppositeXEdges(world, TFBlocks.nagastoneBody, 11, fz, 3, sbb);
+                case 16, 20 -> placeOppositeXEdges(world, TFBlocks.nagastoneBody, 11, fz, 1, sbb);
+                case 21 -> {
                     placeOppositeXEdges(world, TFBlocks.nagastoneHead, 10, fz, 3, sbb);
                     placeOppositeXEdges(world, TFBlocks.nagastoneBody, 11, fz, 1, sbb);
-                    break;
+                }
             }
 
             // if (fz % 2 == 0) {
