@@ -5,6 +5,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.MapGenCaves;
 
 import twilightforest.biomes.TFBiomeHighlands;
@@ -14,6 +15,7 @@ public class TFGenCaves extends MapGenCaves {
 
     // cave water checks must use the same column stride as the chunk block array
     private static final int WATER_SCAN_LIMIT = 128;
+    private int waterScanStride;
 
     private final FastRandom caveRNG = new FastRandom(0L);
     private final FastRandom mossRNG = new FastRandom(0L);
@@ -24,6 +26,15 @@ public class TFGenCaves extends MapGenCaves {
 
     public TFGenCaves() {
         this.rand = new FastRandom(0L);
+    }
+
+    @Override
+    public void func_151539_a(IChunkProvider provider, World world, int chunkX, int chunkZ, Block[] blocks) {
+        waterScanStride = TFWorldgenVersion.getVersion(world) == TFWorldgenVersion.LEGACY
+                ? 128
+                : TFWorld.CHUNKHEIGHT;
+
+        super.func_151539_a(provider, world, chunkX, chunkZ, blocks);
     }
 
     /**
@@ -203,7 +214,7 @@ public class TFGenCaves extends MapGenCaves {
                     for (genX = minX; !hasHitWater && genX < maxX; ++genX) {
                         for (genZ = minZ; !hasHitWater && genZ < maxZ; ++genZ) {
                             for (int genY = minY + 1; !hasHitWater && genY >= maxY - 1; --genY) {
-                                int waterIndex = (genX * 16 + genZ) * TFWorld.CHUNKHEIGHT + genY;
+                                int waterIndex = (genX * 16 + genZ) * waterScanStride + genY;
 
                                 if (genY >= 0 && genY < WATER_SCAN_LIMIT) {
                                     if (isOceanBlock(blockStorage, waterIndex, genX, genY, genZ, centerX, centerZ)) {
