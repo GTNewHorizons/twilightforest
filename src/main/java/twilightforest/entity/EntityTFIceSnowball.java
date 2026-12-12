@@ -59,14 +59,7 @@ public class EntityTFIceSnowball extends EntityThrowable {
      */
     @Override
     protected void onImpact(MovingObjectPosition impact) {
-        if (this.isDead || this.popped) {
-            return;
-        }
-        if (!this.worldObj.isRemote && impact.entityHit instanceof EntityLivingBase target
-                && impact.entityHit != this.getThrower()) {
-            target.attackEntityFrom(DamageSource.causeThrownDamage(this, this.getThrower()), DAMAGE);
-        }
-        this.pop();
+        pop();
     }
 
     /**
