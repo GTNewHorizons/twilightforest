@@ -127,7 +127,7 @@ public class TFTreasure {
     public boolean generateBossReward(World world, int x, int y, int z) {
         if (world.isRemote) return false;
         for (int radius = 0; radius <= 4; radius++) {
-            for (int dy = 0; dy <= 3; dy++) {
+            for (int dy = -2; dy <= 3; dy++) {
                 for (int dx = -radius; dx <= radius; dx++) {
                     for (int dz = -radius; dz <= radius; dz++) {
                         if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
