@@ -89,6 +89,14 @@ public class TFBaublesIntegration {
         return retained;
     }
 
+    /**
+     * Restores retained items to the player's bauble inventory or falls back
+     * to their main inventory if the original slot is unavailable.
+     * Successfully restored stacks are removed from the provided array.
+     *
+     * @param player the player receiving the retained items
+     * @param baublesInventory the retained bauble item stacks
+     */
     public static void restoreBaubles(EntityPlayer player, ItemStack[] baublesInventory) {
         if (!TwilightForestMod.areBaublesLoaded || baublesInventory == null || player.worldObj.isRemote) {
             return;
