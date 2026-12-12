@@ -171,6 +171,7 @@ public class EntityTFQuestRam extends EntityAnimal {
             // par1EntityPlayer.inventory.setInventorySlotContents(par1EntityPlayer.inventory.currentItem, new
             // ItemStack(Items.bucketMilk));
             if (this.worldObj.isRemote) {
+                this.animateAddColor(currentItem.getItemDamage(), 50);
                 return true;
             }
 
