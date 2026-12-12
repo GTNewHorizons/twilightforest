@@ -137,7 +137,7 @@ public class ComponentTFHollowTreeTrunk extends StructureTFComponent {
 
         // 3-5 couple branches on the way up...
         int numBranches = rand.nextInt(SMALL_BRANCH_COUNT_VARIATION) + SMALL_BRANCH_MIN_COUNT;
-        for (int i = 0; i < numBranches; i++) {
+        for (int i = 0; i <= numBranches; i++) {
             int branchHeight = (int) (height * rand.nextDouble() * BRANCH_HEIGHT_RANGE)
                     + height / BRANCH_MIN_HEIGHT_DIVISOR;
             double branchRotation = rand.nextDouble();
@@ -273,7 +273,7 @@ public class ComponentTFHollowTreeTrunk extends StructureTFComponent {
         double branchRotation = 1.0 / numBranches;
         double branchOffset = rand.nextDouble();
 
-        for (int i = 0; i < numBranches; i++) {
+        for (int i = 0; i <= numBranches; i++) {
             int dHeight = heightVar > 0 ? branchHeight - heightVar + rand.nextInt(2 * heightVar) : branchHeight;
 
             if (size == BRANCH_SIZE_LARGE) {

@@ -203,17 +203,10 @@ public class ComponentTFFinalCastleMazeTower13 extends ComponentTFTowerWing {
     private int findThirdDirectionTowards(ChunkCoordinates dest) {
         int first = findBestDirectionTowards(dest);
         int second = findSecondDirectionTowards(dest);
-        int oppositeSecond = (second + 2) % 4;
-        if (oppositeSecond != 0 && oppositeSecond != first) {
-            return oppositeSecond;
-        }
 
-        for (int direction = 1; direction < 4; direction++) {
-            if (direction != first && direction != second) {
-                return direction;
-            }
-        }
-        return (first + 2) % 4;
+        if (first == 0 && second == 1) return 3;
+        if (first == 1 && second == 3) return 0;
+        return 1;
     }
 
     private boolean buildContinueTowerTowards(List<StructureComponent> list, Random rand, ChunkCoordinates dest,

@@ -75,7 +75,7 @@ public class ComponentTFHollowTreeLargeBranch extends ComponentTFHollowTreeMedBr
         int randomRange = Math.max(1, (int) (length / MEDIUM_BRANCH_RANDOM_DIVISOR));
         int numMedBranches = rand.nextInt(randomRange) + (int) (length / MEDIUM_BRANCH_BASE_DIVISOR);
 
-        for (int i = 0; i < numMedBranches; i++) {
+        for (int i = 0; i <= numMedBranches; i++) {
             double outVar = rand.nextDouble() * MEDIUM_BRANCH_ORIGIN_VARIATION + MEDIUM_BRANCH_ORIGIN_MIN;
             double angleVar = rand.nextDouble() * MEDIUM_BRANCH_ANGLE_VARIATION * ((i & 1) == 0 ? 1.0D : -1.0D);
             ChunkCoordinates branchSource = TFGenerator
@@ -169,7 +169,7 @@ public class ComponentTFHollowTreeLargeBranch extends ComponentTFHollowTreeMedBr
         // make 1-2 small branches near the base
         Random decoRNG = createDecorationRandom(world);
         int numSmallBranches = decoRNG.nextInt(SMALL_BRANCH_COUNT_VARIATIONS) + MIN_SMALL_BRANCH_COUNT;
-        for (int i = 0; i < numSmallBranches; i++) {
+        for (int i = 0; i <= numSmallBranches; i++) {
             double outVar = decoRNG.nextFloat() * SMALL_BRANCH_ORIGIN_VARIATION + SMALL_BRANCH_ORIGIN_MIN;
             double angleVar = decoRNG.nextFloat() * SMALL_BRANCH_ANGLE_VARIATION * ((i & 1) == 0 ? 1.0F : -1.0F);
             ChunkCoordinates branchSource = TFGenerator
