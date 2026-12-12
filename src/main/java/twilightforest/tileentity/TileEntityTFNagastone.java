@@ -64,7 +64,7 @@ public class TileEntityTFNagastone extends TileEntity {
         neighbourCount = 0;
     }
 
-    public int UpdateNeighbourCount() {
+    public int updateNeighbourCount() {
         neighbourCount = (neighbourDown ? 1 : 0) + (neighbourUp ? 1 : 0)
                 + (neighbourEast ? 1 : 0)
                 + (neighbourWest ? 1 : 0)
@@ -91,31 +91,30 @@ public class TileEntityTFNagastone extends TileEntity {
             ConnectionType.EW, ConnectionType.triU, ConnectionType.triD, ConnectionType.CROSS };
 
     // keep this legacy public method name for callers in the block renderer
-    public ConnectionType GetConnectionType(int side) {
-        switch (side) {
-            case 0:
-            case 1:
-                UpdateNeighbourCount();
-                return HORIZONTAL_CONNECTIONS[connectionMask(
+    public ConnectionType getConnectionType(int side) {
+        return switch (side) {
+            case 0, 1 -> {
+                updateNeighbourCount();
+                yield HORIZONTAL_CONNECTIONS[connectionMask(
                         neighbourEast,
                         neighbourWest,
                         neighbourNorth,
                         neighbourSouth)];
-            case 2:
-            case 3:
-                UpdateNeighbourCount();
-                return NORTH_SOUTH_CONNECTIONS[connectionMask(
+            }
+            case 2, 3 -> {
+                updateNeighbourCount();
+                yield NORTH_SOUTH_CONNECTIONS[connectionMask(
                         neighbourDown,
                         neighbourUp,
                         neighbourNorth,
                         neighbourSouth)];
-            case 4:
-            case 5:
-                UpdateNeighbourCount();
-                return EAST_WEST_CONNECTIONS[connectionMask(neighbourDown, neighbourUp, neighbourEast, neighbourWest)];
-            default:
-                return ConnectionType.NO;
-        }
+            }
+            case 4, 5 -> {
+                updateNeighbourCount();
+                yield EAST_WEST_CONNECTIONS[connectionMask(neighbourDown, neighbourUp, neighbourEast, neighbourWest)];
+            }
+            default -> ConnectionType.NO;
+        };
     }
 
     private static int connectionMask(boolean first, boolean second, boolean third, boolean fourth) {
