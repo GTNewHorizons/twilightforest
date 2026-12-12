@@ -53,4 +53,31 @@ public class DestroyArea {
                 otherArea.destroyBox.maxX + 1,
                 otherArea.destroyBox.maxZ + 1);
     }
+
+    public static DestroyArea createLegacyNonIntersecting(StructureBoundingBox tower, Random rand, int y,
+            List<DestroyArea> otherAreas) {
+        DestroyArea area = null;
+        for (int i = 0; i < MAX_ATTEMPTS && area == null; i++) {
+            DestroyArea candidate = new DestroyArea(tower, rand, y);
+            if (otherAreas.isEmpty()) {
+                area = candidate;
+            } else {
+                for (DestroyArea other : otherAreas) {
+                    if (other == null || !candidate.intersectsWithLegacy(other)) {
+                        area = candidate;
+                    }
+                }
+            }
+        }
+        return area;
+    }
+
+    private boolean intersectsWithLegacy(DestroyArea otherArea) {
+        // the duplicated maxX is intentional for legacy world gen compatibility
+        return this.destroyBox.intersectsWith(
+                otherArea.destroyBox.minX - 1,
+                otherArea.destroyBox.minZ - 1,
+                otherArea.destroyBox.maxX + 1,
+                otherArea.destroyBox.maxX + 1);
+    }
 }
