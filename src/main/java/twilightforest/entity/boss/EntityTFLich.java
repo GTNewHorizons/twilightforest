@@ -799,13 +799,13 @@ public class EntityTFLich extends EntityMob implements IBossDisplayData, IMobInf
      * A method on the clones that despawns this clone if we are too far from the master
      */
     protected void checkForMaster() {
-        if (this.worldObj.isRemote) {
-            return;
-        }
         if (masterLich == null) {
             if (masterSearchTicks++ % 10 == 0) findNewMaster();
-            if (masterLich == null && masterSearchTicks >= 100) setDead();
-        } else if (!masterLich.isEntityAlive() || masterLich.getPhase() != 1) {
+
+            if (!worldObj.isRemote && masterLich == null && masterSearchTicks >= 100) {
+                setDead();
+            }
+        } else if (!worldObj.isRemote && (!masterLich.isEntityAlive() || masterLich.getPhase() != 1)) {
             setDead();
         }
     }
@@ -846,7 +846,9 @@ public class EntityTFLich extends EntityMob implements IBossDisplayData, IMobInf
                 // animate our new linkage!
                 makeTeleportTrail(posX, posY, posZ, nearbyLich.posX, nearbyLich.posY, nearbyLich.posZ);
                 // become angry at our masters target
-                setAttackTarget(masterLich.getAttackTarget());
+                if (!worldObj.isRemote) {
+                    setAttackTarget(masterLich.getAttackTarget());
+                }
 
                 // quit looking
                 break;

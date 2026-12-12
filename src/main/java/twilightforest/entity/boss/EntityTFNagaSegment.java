@@ -153,6 +153,10 @@ public class EntityTFNagaSegment extends Entity {
         setRotation(yaw, pitch);
         motionX = motionY = motionZ = 0;
         hasFollowPosition = true;
+
+        if (worldObj.isRemote && ticksExisted == 0) {
+            ticksExisted = 1;
+        }
     }
 
     protected void collideWithOthers() {

@@ -72,14 +72,16 @@ public class EntityTFLichMinion extends EntityZombie {
      */
     @Override
     public void onLivingUpdate() {
-        if (!this.worldObj.isRemote) {
-            if (master == null) {
-                if (masterSearchTicks++ % 10 == 0) findNewMaster();
-                if (master == null && masterSearchTicks >= 100) setHealth(0);
-            } else if (!master.isEntityAlive()) {
+        if (master == null) {
+            if (masterSearchTicks++ % 10 == 0) findNewMaster();
+
+            if (!worldObj.isRemote && master == null && masterSearchTicks >= 100) {
                 setHealth(0);
             }
+        } else if (!worldObj.isRemote && !master.isEntityAlive()) {
+            setHealth(0);
         }
+
         super.onLivingUpdate();
     }
 
@@ -135,7 +137,9 @@ public class EntityTFLichMinion extends EntityZombie {
                         master.posZ);
 
                 // become angry at our masters target
-                setAttackTarget(master.getAttackTarget());
+                if (!worldObj.isRemote) {
+                    setAttackTarget(master.getAttackTarget());
+                }
 
                 // quit looking
                 break;
