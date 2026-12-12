@@ -509,9 +509,7 @@ public class EntityTFYetiAlpha extends EntityMob implements IRangedAttackMob {
         if (!this.worldObj.isRemote && this.getDataWatcher().getWatchableObjectByte(TIRED_FLAG) != newState) {
             this.getDataWatcher().updateObject(TIRED_FLAG, newState);
         }
-        if (par1) {
-            this.canRampage = false;
-        }
+        this.canRampage = false;
     }
 
     /**
