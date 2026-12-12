@@ -276,18 +276,18 @@ public class EntityTFNaga extends EntityMob implements IMob, IBossDisplayData, I
         ensureBodySegments();
         moveSegments();
 
+        for (int i = 0; i < this.currentSegments; i++) {
+            EntityTFNagaSegment segment = this.body[i];
+            if (!segment.addedToChunk) {
+                this.worldObj.spawnEntityInWorld(segment);
+            }
+        }
+
         if (this.worldObj.isRemote) {
             for (int i = this.currentSegments; i < this.body.length; i++) {
                 EntityTFNagaSegment segment = this.body[i];
-                if (segment != null && !segment.isDead && segment.isDetaching()) {
+                if (segment != null && !segment.isDead && segment.isDetaching() && !segment.addedToChunk) {
                     segment.onUpdate();
-                }
-            }
-        } else {
-            for (int i = 0; i < this.currentSegments; i++) {
-                EntityTFNagaSegment segment = this.body[i];
-                if (!segment.addedToChunk) {
-                    this.worldObj.spawnEntityInWorld(segment);
                 }
             }
         }
