@@ -30,9 +30,7 @@ public class TFGenCaves extends MapGenCaves {
 
     @Override
     public void func_151539_a(IChunkProvider provider, World world, int chunkX, int chunkZ, Block[] blocks) {
-        waterScanStride = TFWorldgenVersion.getVersion(world) == TFWorldgenVersion.LEGACY
-                ? 128
-                : TFWorld.CHUNKHEIGHT;
+        waterScanStride = TFWorldgenVersion.getVersion(world) == TFWorldgenVersion.LEGACY ? 128 : TFWorld.CHUNKHEIGHT;
 
         super.func_151539_a(provider, world, chunkX, chunkZ, blocks);
     }
