@@ -31,9 +31,9 @@ public class ComponentTFMazeDeadEndPainting extends ComponentTFMazeDeadEnd {
 
         // place the painting only when its anchor is in the chunk currently generating
         if (!paintingPlaced) {
-            int x = getXWithOffset(2, 4);
+            int x = getXWithOffset(2, 5);
             int y = getYWithOffset(2);
-            int z = getZWithOffset(2, 4);
+            int z = getZWithOffset(2, 5);
             if (sbb.isVecInside(x, y, z)) {
                 // try the inward facing side first, the art must have a solid backing
                 for (int i = 0; i < 4; i++) {
