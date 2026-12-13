@@ -27,6 +27,7 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
 
     protected int size;
     protected int height;
+    private boolean fixedStalactiteFloorCheck;
 
     public static final TFGenMyceliumBlob uberousGen = new TFGenMyceliumBlob(TFBlocks.uberousSoil, 4);
 
@@ -34,10 +35,12 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
 
     public ComponentTFTrollCaveMain(int index) {
         super(index);
+        this.fixedStalactiteFloorCheck = true;
     }
 
     public ComponentTFTrollCaveMain(World world, Random rand, int i, int x, int y, int z) {
         super(i);
+        this.fixedStalactiteFloorCheck = true;
         this.setCoordBaseMode(0);
 
         // adjust y
@@ -70,6 +73,7 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
 
         par1NBTTagCompound.setInteger("size", this.size);
         par1NBTTagCompound.setInteger("height", this.height);
+        par1NBTTagCompound.setBoolean("fixedStalactiteFloorCheck", this.fixedStalactiteFloorCheck);
     }
 
     /**
@@ -80,6 +84,7 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
         super.func_143011_b(par1NBTTagCompound);
         this.size = par1NBTTagCompound.getInteger("size");
         this.height = par1NBTTagCompound.getInteger("height");
+        this.fixedStalactiteFloorCheck = par1NBTTagCompound.getBoolean("fixedStalactiteFloorCheck");
     }
 
     @Override
@@ -292,7 +297,8 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
         int dy = getYWithOffset(y);
         int dz = getZWithOffset(x, z);
         if (sbb.isVecInside(dx, dy, dz)) {
-            (new TFGenCaveStalactite(blockToGenerate, length, up)).generate(world, rand, dx, dy, dz);
+            new TFGenCaveStalactite(blockToGenerate, length, up)
+                    .generate(world, rand, dx, dy, dz, this.fixedStalactiteFloorCheck);
         }
     }
 

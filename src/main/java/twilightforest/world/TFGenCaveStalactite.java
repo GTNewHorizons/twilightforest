@@ -94,6 +94,10 @@ public class TFGenCaveStalactite extends TFGenerator {
      * if it can't find a valid ceiling and floor, or if there are other errors.
      */
     public boolean generate(World world, Random random, int x, int y, int z) {
+        return generate(world, random, x, y, z, true);
+    }
+
+    public boolean generate(World world, Random random, int x, int y, int z, boolean fixedFloorCheck) {
         int ceiling = Integer.MAX_VALUE;
         int floor = -1;
 
@@ -126,7 +130,11 @@ public class TFGenCaveStalactite extends TFGenerator {
             }
             // if we get something that's not cave material, fail!
             // actually stalactites can hang above water or lava
-            if (m != Material.ground && m != Material.rock && (!hang || (m != Material.water && m != Material.lava))) {
+            // preserve the original floor validation for saved troll caves
+            boolean invalidFloor = fixedFloorCheck ? (!hang || (m != Material.water && m != Material.lava))
+                    : (!hang && m != Material.water && m != Material.lava);
+
+            if (m != Material.ground && m != Material.rock && invalidFloor) {
                 return false;
             }
             // okay, we found a valid floor.
