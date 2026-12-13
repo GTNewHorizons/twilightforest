@@ -90,11 +90,10 @@ public class TFBaublesIntegration {
     }
 
     /**
-     * Restores retained items to the player's bauble inventory or falls back
-     * to their main inventory if the original slot is unavailable.
-     * Successfully restored stacks are removed from the provided array.
+     * Restores retained items to the player's bauble inventory or falls back to their main inventory if the original
+     * slot is unavailable. Array entries corresponding to successfully restored stacks are set to {@code null}.
      *
-     * @param player the player receiving the retained items
+     * @param player           the player receiving the retained items
      * @param baublesInventory the retained bauble item stacks
      */
     public static void restoreBaubles(EntityPlayer player, ItemStack[] baublesInventory) {

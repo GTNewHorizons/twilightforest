@@ -24,6 +24,7 @@ import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ChatComponentText;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -717,9 +718,7 @@ public class TFEventListener {
             }
 
             if (!restoreKeptBaubles(player)) {
-                player.addChatMessage(
-                        new ChatComponentText(
-                                "[TwilightForest] Some kept accessories are waiting for free inventory space."));
+                player.addChatMessage(new ChatComponentTranslation("chat.tf.keptaccessoriespending"));
             }
 
             // spawn effect thingers
