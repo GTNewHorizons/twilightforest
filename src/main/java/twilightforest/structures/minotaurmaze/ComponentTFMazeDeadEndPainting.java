@@ -29,20 +29,18 @@ public class ComponentTFMazeDeadEndPainting extends ComponentTFMazeDeadEnd {
         this.placeBlockAtCurrentPosition(world, Blocks.torch, 0, 1, 3, 3, sbb);
         this.placeBlockAtCurrentPosition(world, Blocks.torch, 0, 4, 3, 3, sbb);
 
-        // place the painting only when its anchor is in the chunk currently generating
+        // place the painting when the interior in front of the wall is generated
         if (!paintingPlaced) {
             int x = getXWithOffset(2, 5);
             int y = getYWithOffset(2);
             int z = getZWithOffset(2, 5);
-            if (sbb.isVecInside(x, y, z)) {
-                // try the inward facing side first, the art must have a solid backing
-                for (int i = 0; i < 4; i++) {
-                    int direction = (getCoordBaseMode() + 2 + i) & 3;
-                    EntityPainting painting = new EntityPainting(world, x, y, z, direction);
-                    if (painting.onValidSurface() && world.spawnEntityInWorld(painting)) {
-                        paintingPlaced = true;
-                        break;
-                    }
+
+            if (sbb.isVecInside(getXWithOffset(2, 4), y, getZWithOffset(2, 4))) {
+                int direction = (getCoordBaseMode() + 2) & 3;
+                EntityPainting painting = new EntityPainting(world, x, y, z, direction);
+
+                if (painting.onValidSurface() && world.spawnEntityInWorld(painting)) {
+                    paintingPlaced = true;
                 }
             }
         }
