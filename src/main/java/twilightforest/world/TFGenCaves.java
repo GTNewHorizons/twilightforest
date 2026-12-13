@@ -1,5 +1,7 @@
 package twilightforest.world;
 
+import java.util.BitSet;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
@@ -16,6 +18,7 @@ public class TFGenCaves extends MapGenCaves {
     // cave water checks must use the same column stride as the chunk block array
     private static final int WATER_SCAN_LIMIT = 128;
     private int waterScanStride;
+    private final BitSet caveFillWater = new BitSet();
 
     private final FastRandom caveRNG = new FastRandom(0L);
     private final FastRandom mossRNG = new FastRandom(0L);
@@ -30,10 +33,9 @@ public class TFGenCaves extends MapGenCaves {
 
     @Override
     public void func_151539_a(IChunkProvider provider, World world, int chunkX, int chunkZ, Block[] blocks) {
-        waterScanStride = TFWorldgenVersion.getVersion(world) == TFWorldgenVersion.LEGACY
-                ? 128
-                : TFWorld.CHUNKHEIGHT;
+        waterScanStride = TFWorldgenVersion.getVersion(world) == TFWorldgenVersion.LEGACY ? 128 : TFWorld.CHUNKHEIGHT;
 
+        caveFillWater.clear();
         super.func_151539_a(provider, world, chunkX, chunkZ, blocks);
     }
 
@@ -217,7 +219,15 @@ public class TFGenCaves extends MapGenCaves {
                                 int waterIndex = (genX * 16 + genZ) * waterScanStride + genY;
 
                                 if (genY >= 0 && genY < WATER_SCAN_LIMIT) {
-                                    if (isOceanBlock(blockStorage, waterIndex, genX, genY, genZ, centerX, centerZ)) {
+                                    if ((waterScanStride != TFWorld.CHUNKHEIGHT || !caveFillWater.get(waterIndex))
+                                            && isOceanBlock(
+                                                    blockStorage,
+                                                    waterIndex,
+                                                    genX,
+                                                    genY,
+                                                    genZ,
+                                                    centerX,
+                                                    centerZ)) {
                                         hasHitWater = true;
                                     }
 
@@ -257,7 +267,12 @@ public class TFGenCaves extends MapGenCaves {
                                                             || blockAt.getMaterial() == Material.ground
                                                             || blockAt.getMaterial() == Material.grass)) {
                                                 if (var59 * var59 + var51 * var51 + var46 * var46 < 0.85D) {
-                                                    blockStorage[caveIndex] = caveY < 10 ? Blocks.water : Blocks.air;
+                                                    if (caveY < 10) {
+                                                        blockStorage[caveIndex] = Blocks.water;
+                                                        caveFillWater.set(caveIndex);
+                                                    } else {
+                                                        blockStorage[caveIndex] = Blocks.air;
+                                                    }
                                                 } else {
                                                     Block localBlock = isHighlands
                                                             ? (mossRNG.nextInt(6) == 0 ? TFBlocks.trollSteinn
