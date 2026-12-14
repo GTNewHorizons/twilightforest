@@ -35,6 +35,7 @@ public class EntityTFGoblinKnightUpper extends EntityMob {
     private static final int SHIELD_DAMAGE_THRESHOLD = 10;
 
     private static final int DATA_EQUIP = 17;
+    private static final byte EQUIPMENT_BREAK_EVENT = 40;
 
     public int shieldHits;
 
@@ -238,13 +239,18 @@ public class EntityTFGoblinKnightUpper extends EntityMob {
         }
     }
 
+    @Override
     @SideOnly(Side.CLIENT)
-    public void handleHealthUpdate(byte par1) {
-        if (par1 == 4) {
+    public void handleHealthUpdate(byte state) {
+        if (state == 4) {
             this.heavySpearTimer = 60;
+        } else if (state == EQUIPMENT_BREAK_EVENT) {
+            for (int i = 0; i < 3; i++) {
+                this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
+            }
             // this.playSound("mob.irongolem.throw", 1.0F, 1.0F);
         } else {
-            super.handleHealthUpdate(par1);
+            super.handleHealthUpdate(state);
         }
     }
 
@@ -341,10 +347,12 @@ public class EntityTFGoblinKnightUpper extends EntityMob {
         if (!this.hasArmor() || this.worldObj.isRemote) {
             return;
         }
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
 
+        for (int i = 0; i < 3; i++) {
+            this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
+        }
+
+        this.worldObj.setEntityState(this, EQUIPMENT_BREAK_EVENT);
         this.setHasArmor(false);
     }
 
@@ -355,10 +363,12 @@ public class EntityTFGoblinKnightUpper extends EntityMob {
         if (!this.hasShield() || this.worldObj.isRemote) {
             return;
         }
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
-        this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
 
+        for (int i = 0; i < 3; i++) {
+            this.renderBrokenItemStack(new ItemStack(Items.iron_chestplate));
+        }
+
+        this.worldObj.setEntityState(this, EQUIPMENT_BREAK_EVENT);
         this.setHasShield(false);
     }
 
