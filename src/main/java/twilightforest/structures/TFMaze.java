@@ -293,7 +293,7 @@ public class TFMaze {
             StructureBoundingBox sbb) {
         for (int x = 0; x < rawWidth; x++) {
             for (int z = 0; z < rawDepth; z++) {
-                // only draw walls. if the data is 0 the there's a wall
+                // only draw walls. if then data is 0 the there's a wall
                 int cell = getRaw(x, z);
                 if (cell != 0 && cell != DOOR) continue;
 
@@ -338,10 +338,8 @@ public class TFMaze {
                             int offsetX = evenX ? even : odd;
                             int offsetZ = evenX ? odd : even;
                             if (cell == DOOR) {
-                                // make a | vertical | door! / - horizontal - door!
                                 makeDoorThing(world, dy, component, sbb, mdx, mdz, offsetX, offsetZ);
                             } else {
-                                // make a | vertical | wall! / - horizontal - wall!
                                 makeWallThing(world, dy, component, sbb, mdx, mdz, offsetX, offsetZ);
                             }
                         }
@@ -489,7 +487,7 @@ public class TFMaze {
      * I'm not sure why I made a function of this simple thing. Maybe I need like... a macro?
      */
     public final boolean isEven(int n) {
-        return (n & 1) == 0;
+        return n % 2 == 0;
     }
 
     /**
