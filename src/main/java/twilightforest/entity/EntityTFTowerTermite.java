@@ -13,7 +13,6 @@ import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
@@ -155,20 +154,7 @@ public class EntityTFTowerTermite extends EntityMob {
                     Block blockID = this.worldObj.getBlock(sx + dx, sy + dy, sz + dz);
                     if (blockID == TFBlocks.towerWood && this.worldObj.getBlockMetadata(sx + dx, sy + dy, sz + dz)
                             == BlockTFTowerWood.META_INFESTED) {
-                        int blockMeta = BlockTFTowerWood.META_INFESTED;
-                        this.worldObj.playAuxSFX(
-                                2001,
-                                sx + dx,
-                                sy + dy,
-                                sz + dz,
-                                Block.getIdFromBlock(blockID) + (blockMeta << 12));
-                        this.worldObj.setBlock(sx + dx, sy + dy, sz + dz, Blocks.air, 0, 3);
-                        TFBlocks.towerWood.onBlockDestroyedByPlayer(
-                                this.worldObj,
-                                sx + dx,
-                                sy + dy,
-                                sz + dz,
-                                BlockTFTowerWood.META_INFESTED);
+                        this.worldObj.func_147480_a(sx + dx, sy + dy, sz + dz, true);
 
                         if (this.rand.nextBoolean()) {
                             stopSummoning = true;
