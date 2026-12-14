@@ -25,8 +25,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
@@ -54,7 +52,6 @@ public class EntityTFSnowQueen extends EntityMob implements IBossDisplayData, IE
     private static final int BEAM_FLAG = 21;
     private static final int PHASE_FLAG = 22;
     private static final int MAX_DAMAGE_WHILE_BEAMING = 25;
-    private static final float BREATH_DAMAGE = 4.0F;
 
     public enum Phase {
         SUMMON,
@@ -712,18 +709,6 @@ public class EntityTFSnowQueen extends EntityMob implements IBossDisplayData, IE
     }
 
     @Override
-    public void doBreathAttack(Entity target) {
-        if (this.worldObj.isRemote || !this.isBreathing()
-                || !this.isEntityAlive()
-                || !(target instanceof EntityLivingBase victim)
-                || target == this
-                || target instanceof EntityTFIceCrystal
-                || !victim.isEntityAlive()) {
-            return;
-        }
-        if (victim.attackEntityFrom(DamageSource.causeMobDamage(this), BREATH_DAMAGE)) {
-            victim.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 40, 1));
-        }
-    }
+    public void doBreathAttack(Entity target) {}
 
 }

@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
@@ -67,7 +68,8 @@ public class EntityTFIceBomb extends EntityThrowable {
      * Called when this EntityThrowable hits a block or entity.
      */
     private void doTerrainEffects() {
-        if (!this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+        if (!(this.getThrower() instanceof EntityPlayer)
+                && !this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
             return;
         }
         int range = 3;
@@ -183,7 +185,8 @@ public class EntityTFIceBomb extends EntityThrowable {
                     int iy = MathHelper.floor_double(entity.lastTickPosY);
                     int iz = MathHelper.floor_double(entity.lastTickPosZ);
 
-                    if (this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+                    if (this.getThrower() instanceof EntityPlayer
+                            || this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
                         if (this.worldObj.isAirBlock(ix, iy, iz)) {
                             worldObj.setBlock(ix, iy, iz, Blocks.ice);
                         }

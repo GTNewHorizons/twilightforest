@@ -259,10 +259,11 @@ public class EntityTFUrGhast extends EntityTFTowerGhast implements IBossDisplayD
         int rainTime = 300 * 20;
         WorldInfo worldInfo = worldObj.getWorldInfo();
         if (!(worldInfo instanceof DerivedWorldInfo)) {
+            worldInfo.setRainTime(worldInfo.isRaining() ? Math.max(worldInfo.getRainTime(), rainTime) : rainTime);
+            worldInfo.setThunderTime(
+                    worldInfo.isThundering() ? Math.max(worldInfo.getThunderTime(), rainTime) : rainTime);
             worldInfo.setRaining(true);
             worldInfo.setThundering(true);
-            worldInfo.setRainTime(Math.max(worldInfo.getRainTime(), rainTime));
-            worldInfo.setThunderTime(Math.max(worldInfo.getThunderTime(), rainTime));
         }
 
         spawnGhastsAtTraps();
