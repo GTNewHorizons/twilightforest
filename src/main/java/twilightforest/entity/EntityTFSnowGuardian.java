@@ -84,8 +84,6 @@ public class EntityTFSnowGuardian extends EntityMob {
         int type = rand.nextInt(4);
 
         this.setCurrentItemOrArmor(0, new ItemStack(this.makeItemForSlot(0, type)));
-        this.setCurrentItemOrArmor(1, new ItemStack(this.makeItemForSlot(1, type)));
-        this.setCurrentItemOrArmor(2, new ItemStack(this.makeItemForSlot(2, type)));
         this.setCurrentItemOrArmor(3, new ItemStack(this.makeItemForSlot(3, type)));
         this.setCurrentItemOrArmor(4, new ItemStack(this.makeItemForSlot(4, type)));
     }

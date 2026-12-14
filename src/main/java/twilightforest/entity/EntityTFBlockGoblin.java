@@ -18,14 +18,12 @@ import net.minecraft.entity.boss.EntityDragonPart;
 import net.minecraft.entity.item.EntityTNTPrimed;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import twilightforest.TFAchievementPage;
 import twilightforest.TwilightForestMod;
-import twilightforest.item.TFItems;
 
 public class EntityTFBlockGoblin extends EntityMob implements IEntityMultiPart {
 
@@ -104,14 +102,6 @@ public class EntityTFBlockGoblin extends EntityMob implements IEntityMultiPart {
     @Override
     protected String getDeathSound() {
         return TwilightForestMod.ID + ":mob.redcap.die";
-    }
-
-    /**
-     * Returns the item ID for the item the mob drops on death.
-     */
-    @Override
-    protected Item getDropItem() {
-        return TFItems.armorShard;
     }
 
     /**
