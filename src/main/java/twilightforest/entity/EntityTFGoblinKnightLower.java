@@ -14,7 +14,6 @@ import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
@@ -24,7 +23,6 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import twilightforest.entity.ai.EntityAITFRiderSpearAttack;
-import twilightforest.item.TFItems;
 
 public class EntityTFGoblinKnightLower extends EntityMob {
 
@@ -253,13 +251,4 @@ public class EntityTFGoblinKnightLower extends EntityMob {
 
         return armor;
     }
-
-    /**
-     * Returns the item ID for the item the mob drops on death.
-     */
-    @Override
-    protected Item getDropItem() {
-        return TFItems.armorShard;
-    }
-
 }
