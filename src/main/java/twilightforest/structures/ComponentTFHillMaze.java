@@ -12,9 +12,8 @@ import twilightforest.block.TFBlocks;
 public class ComponentTFHillMaze extends StructureTFComponent {
 
     private static final int FLOOR_LEVEL = 1;
-    private static final int SMALL_MAZE_SIZE = 11;
-    private static final int MEDIUM_MAZE_SIZE = 19;
-    private static final int LARGE_MAZE_SIZE = 27;
+    private static final int MIN_MAZE_SIZE = 11;
+    private static final int MAZE_SIZE_DIFF = 8;
     private static final int ROOM_SPACING = 3;
     private static final int ROOM_BLOCK_SPACING = 4;
     private static final int ROOM_BLOCK_OFFSET = 2;
@@ -84,11 +83,7 @@ public class ComponentTFHillMaze extends StructureTFComponent {
     }
 
     public int getMazeSize() {
-        return switch (hillSize) {
-            case 1 -> SMALL_MAZE_SIZE;
-            case 2 -> MEDIUM_MAZE_SIZE;
-            default -> LARGE_MAZE_SIZE;
-        };
+        return MIN_MAZE_SIZE + (hillSize - 1) * MAZE_SIZE_DIFF;
     }
 
     public int getRadius() {

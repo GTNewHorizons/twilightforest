@@ -16,9 +16,7 @@ import twilightforest.world.TFGenCaveStalactite;
 
 public class ComponentTFHollowHill extends StructureTFComponent {
 
-    private static final int[] STALACTITE_COUNTS = { 0, 128, 256, 512 };
-    private static final int[] SPAWNER_COUNTS = { 0, 1, 4, 9 };
-    private static final int[] TREASURE_COUNTS = { 0, 2, 6, 12 };
+    private static final int STALACTITE_AMOUNT = 128;
 
     int hillSize;
     int radius;
@@ -86,10 +84,11 @@ public class ComponentTFHollowHill extends StructureTFComponent {
     public boolean addComponentParts(World world, Random rand, StructureBoundingBox sbb) {
         // int area = (int)(Math.PI * radius * radius);
         // int sn = area / 16; // number of stalactites (there will actually be around twice this number)
-        int sn = STALACTITE_COUNTS[hillSize]; // number of stalactites mga = {0, 3, 9, 18}
-        int mg = SPAWNER_COUNTS[hillSize]; // number of monster generators mga = {0, 3, 9, 18} (reduced due to "natural"
+        int sn = hillSize == 0 ? 0 : STALACTITE_AMOUNT * (1 << (hillSize - 1)); // number of stalactites mga = {0, 3, 9,
+                                                                                // 18}
+        int mg = hillSize * hillSize; // number of monster generators mga = {0, 3, 9, 18} (reduced due to "natural"
         // spawning)
-        int tc = TREASURE_COUNTS[hillSize]; // number of treasure chests tca = {0, 2, 6, 12}
+        int tc = hillSize * (hillSize + 1); // number of treasure chests tca = {0, 2, 6, 12}
 
         // fill in features
 
@@ -233,9 +232,8 @@ public class ComponentTFHollowHill extends StructureTFComponent {
      */
     boolean isInHill(int mapX, int mapY, int mapZ) {
         int dx = boundingBox.minX + radius - mapX;
-        int dy = (boundingBox.minY - mapY) * 2; // hill is half as high as it is wide, thus we just double y distance
-        // from center. I *think* that
-        // math works!
+        // the hill is half as high as it is wide, so double the vertical distance from the centre
+        int dy = (boundingBox.minY - mapY) * 2;
         int dz = boundingBox.minZ + radius - mapZ;
         int dist = dx * dx + dy * dy + dz * dz;
         return dist < radius * radius;
