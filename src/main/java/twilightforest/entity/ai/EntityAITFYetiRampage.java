@@ -63,10 +63,6 @@ public class EntityAITFYetiRampage extends EntityAIBase {
             this.yeti.motionY = 0.4D;
         }
 
-        if (!this.yeti.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
-            return;
-        }
-
         if (this.remainingDuration % 4 == 0) {
             this.yeti.destroyBlocksInAABB(this.yeti.boundingBox.expand(1, 2, 1).offset(0, 2, 0));
         }

@@ -398,11 +398,10 @@ public class EntityTFYetiAlpha extends EntityMob implements IRangedAttackMob {
     }
 
     private void makeBlockFallAbove(int bx, int bz, int by) {
-        if (this.worldObj.isRemote || !this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")
-                || !this.worldObj.blockExists(bx, by, bz)
-                || !this.worldObj.isAirBlock(bx, by, bz)) {
+        if (this.worldObj.isRemote || !this.worldObj.blockExists(bx, by, bz) || !this.worldObj.isAirBlock(bx, by, bz)) {
             return;
         }
+
         for (int y = by + 1; y < Math.min(by + 30, MAX_WORLD_HEIGHT); ++y) {
             if (!this.worldObj.blockExists(bx, y, bz)) {
                 break;
@@ -431,21 +430,24 @@ public class EntityTFYetiAlpha extends EntityMob implements IRangedAttackMob {
     }
 
     private void makeBlockFall(int bx, int by, int bz) {
-        if (this.worldObj.isRemote || !this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")
-                || by < 1
-                || by >= MAX_WORLD_HEIGHT
-                || !this.worldObj.blockExists(bx, by, bz)) {
+        if (this.worldObj.isRemote || by < 1 || by >= MAX_WORLD_HEIGHT || !this.worldObj.blockExists(bx, by, bz)) {
             return;
         }
+
         Block block = this.worldObj.getBlock(bx, by, bz);
         if (!canDestroyBlock(bx, by, bz, block)) {
             return;
         }
-        int metadata = this.worldObj.getBlockMetadata(bx, by, bz);
-        if (block != Blocks.packed_ice && !this.worldObj.setBlock(bx, by, bz, Blocks.packed_ice)) {
-            return;
+
+        if (this.worldObj.getGameRules().getGameRuleBooleanValue("mobGriefing")) {
+            int metadata = this.worldObj.getBlockMetadata(bx, by, bz);
+            if (block != Blocks.packed_ice && !this.worldObj.setBlock(bx, by, bz, Blocks.packed_ice)) {
+                return;
+            }
+
+            this.worldObj.playAuxSFX(2001, bx, by, bz, Block.getIdFromBlock(block) + (metadata << 12));
         }
-        this.worldObj.playAuxSFX(2001, bx, by, bz, Block.getIdFromBlock(block) + (metadata << 12));
+
         this.worldObj.spawnEntityInWorld(new EntityTFFallingIce(this.worldObj, bx, by - 3, bz));
     }
 
