@@ -13,8 +13,6 @@ import twilightforest.TFTreasure;
 
 public class ComponentTFStrongholdDeadEnd extends StructureTFStrongholdComponent {
 
-    private static final String NBT_CHEST_TRAPPED = "chestTrapped";
-
     private boolean chestTrapped;
 
     public ComponentTFStrongholdDeadEnd() {}

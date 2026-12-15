@@ -17,6 +17,10 @@ import twilightforest.structures.StructureTFComponent;
 
 public abstract class StructureTFStrongholdComponent extends StructureTFComponent {
 
+    protected static final String NBT_CHEST_TRAPPED = "chestTrapped";
+    protected static final String NBT_HAS_TREASURE = "hasTreasure";
+    protected static final String NBT_ENTER_BOTTOM = "enterBottom";
+
     public List<ChunkCoordinates> doors = new ArrayList<>();
 
     public StructureTFStrongholdComponent() {

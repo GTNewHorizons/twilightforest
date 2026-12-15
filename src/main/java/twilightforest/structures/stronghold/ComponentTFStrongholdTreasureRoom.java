@@ -14,8 +14,6 @@ import twilightforest.entity.TFCreatures;
 
 public class ComponentTFStrongholdTreasureRoom extends StructureTFStrongholdComponent {
 
-    private static final String NBT_ENTER_BOTTOM = "enterBottom";
-
     private static final int EAST_WALL_X = 8;
 
     private boolean enterBottom;

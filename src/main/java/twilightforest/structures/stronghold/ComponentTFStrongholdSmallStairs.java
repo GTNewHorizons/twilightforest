@@ -13,12 +13,6 @@ import twilightforest.TFTreasure;
 
 public class ComponentTFStrongholdSmallStairs extends StructureTFStrongholdComponent {
 
-    private static final String NBT_CHEST_TRAPPED = "chestTrapped";
-
-    private static final String NBT_HAS_TREASURE = "hasTreasure";
-
-    private static final String NBT_ENTER_BOTTOM = "enterBottom";
-
     private boolean enterBottom;
     public boolean hasTreasure;
     public boolean chestTrapped;

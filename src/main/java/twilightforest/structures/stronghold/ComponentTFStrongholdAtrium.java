@@ -16,8 +16,6 @@ import twilightforest.world.TFGenSmallTwilightOak;
 
 public class ComponentTFStrongholdAtrium extends StructureTFStrongholdComponent {
 
-    private static final String NBT_ENTER_BOTTOM = "enterBottom";
-
     private boolean enterBottom;
 
     public ComponentTFStrongholdAtrium() {}

@@ -11,8 +11,6 @@ import net.minecraft.world.gen.structure.StructureComponent;
 
 public class ComponentTFStrongholdBalconyRoom extends StructureTFStrongholdComponent {
 
-    private static final String NBT_ENTER_BOTTOM = "enterBottom";
-
     boolean enterBottom;
 
     public ComponentTFStrongholdBalconyRoom() {}
