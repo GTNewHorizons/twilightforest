@@ -14,16 +14,19 @@ import twilightforest.structures.StructureTFComponent;
 
 public class ComponentTFTrollVault extends StructureTFComponent {
 
+    private static final int GIANT_BLOCK_SHIFT = 2;
+
     public ComponentTFTrollVault() {}
 
     public ComponentTFTrollVault(int index, int x, int y, int z) {
         super(index);
         this.setCoordBaseMode(0);
 
-        // adjust x, y, z
-        x = (x >> 2) << 2;
-        y = (y / 4) * 4;
-        z = (z >> 2) << 2;
+        // align coordinates to the giant block grid
+        final int mask = ~0b11;
+        x &= mask;
+        y &= mask;
+        z &= mask;
 
         // spawn list!
         this.spawnListIndex = -1;
