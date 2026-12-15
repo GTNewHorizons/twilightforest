@@ -3934,7 +3934,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderYNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4046,7 +4046,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderYPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4153,7 +4153,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderXNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4326,7 +4326,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderXPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4499,7 +4499,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderZNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4672,7 +4672,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderZPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
