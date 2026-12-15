@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
@@ -14,10 +15,27 @@ import twilightforest.structures.StructureTFComponent;
 
 public class ComponentTFFinalCastleDamagedTower extends ComponentTFFinalCastleMazeTower13 {
 
+    private static final String NBT_FIXED_DESTROY_AREAS = "fixedDestroyAreas";
+
+    protected boolean fixedDestroyAreas;
+
     public ComponentTFFinalCastleDamagedTower() {}
 
     public ComponentTFFinalCastleDamagedTower(Random rand, int i, int x, int y, int z, int direction) {
         super(rand, i, x, y, z, 2, direction); // TODO: change rune type
+        fixedDestroyAreas = true;
+    }
+
+    @Override
+    protected void func_143012_a(NBTTagCompound nbt) {
+        super.func_143012_a(nbt);
+        nbt.setBoolean(NBT_FIXED_DESTROY_AREAS, fixedDestroyAreas);
+    }
+
+    @Override
+    protected void func_143011_b(NBTTagCompound nbt) {
+        super.func_143011_b(nbt);
+        fixedDestroyAreas = nbt.getBoolean(NBT_FIXED_DESTROY_AREAS);
     }
 
     @Override
@@ -69,7 +87,7 @@ public class ComponentTFFinalCastleDamagedTower extends ComponentTFFinalCastleMa
 
     public void destroyTower(World world, Random rand, StructureBoundingBox sbb) {
 
-        // make list of destroyed areas
+        // each region is replaced when its destruction has passed the current layer
         ArrayList<DestroyArea> areas = makeInitialDestroyList(rand);
 
         boolean hitDeadRock = false;
@@ -88,31 +106,44 @@ public class ComponentTFFinalCastleDamagedTower extends ComponentTFFinalCastleMa
                 }
             }
 
-            // check to see if any of our DestroyAreas are entirely above the current y value
-            DestroyArea removeArea = null;
-
-            for (DestroyArea dArea : areas) {
-                if (dArea == null || dArea.isEntirelyAbove(y)) {
-                    removeArea = dArea;
+            if (fixedDestroyAreas) {
+                // descending indices prevent newly created areas from being processed twice
+                for (int i = areas.size() - 1; i >= 0; i--) {
+                    DestroyArea area = areas.get(i);
+                    if (area == null || area.isEntirelyAbove(y)) {
+                        areas.remove(i);
+                        DestroyArea replacement = createDestroyArea(rand, y, areas);
+                        if (replacement != null) {
+                            areas.add(replacement);
+                        }
+                    }
                 }
-            }
-            // if so, replace them with new ones
-            if (removeArea != null) {
-                areas.remove(removeArea);
-                areas.add(DestroyArea.createNonIntersecting(this.getBoundingBox(), rand, y, areas));
+            } else {
+                // preserve the original area selection and random sequence for saved towers
+                DestroyArea removeArea = null;
+                for (DestroyArea area : areas) {
+                    if (area == null || area.isEntirelyAbove(y)) {
+                        removeArea = area;
+                    }
+                }
+                if (removeArea != null) {
+                    areas.remove(removeArea);
+                    areas.add(createDestroyArea(rand, y, areas));
+                }
             }
         }
     }
 
-    protected ArrayList<DestroyArea> makeInitialDestroyList(Random rand) {
-        ArrayList<DestroyArea> areas = new ArrayList<>(2);
+    protected DestroyArea createDestroyArea(Random rand, int y, List<DestroyArea> areas) {
+        return fixedDestroyAreas ? DestroyArea.createNonIntersecting(getBoundingBox(), rand, y, areas)
+                : DestroyArea.createLegacyNonIntersecting(getBoundingBox(), rand, y, areas);
+    }
 
-        areas.add(
-                DestroyArea.createNonIntersecting(this.getBoundingBox(), rand, this.getBoundingBox().maxY - 1, areas));
-        areas.add(
-                DestroyArea.createNonIntersecting(this.getBoundingBox(), rand, this.getBoundingBox().maxY - 1, areas));
-        areas.add(
-                DestroyArea.createNonIntersecting(this.getBoundingBox(), rand, this.getBoundingBox().maxY - 1, areas));
+    protected ArrayList<DestroyArea> makeInitialDestroyList(Random rand) {
+        ArrayList<DestroyArea> areas = new ArrayList<>(3);
+        for (int i = 0; i < 3; i++) {
+            areas.add(createDestroyArea(rand, getBoundingBox().maxY - 1, areas));
+        }
         return areas;
     }
 
@@ -120,6 +151,7 @@ public class ComponentTFFinalCastleDamagedTower extends ComponentTFFinalCastleMa
         for (DestroyArea dArea : areas) {
             if (dArea != null && dArea.isVecInside(x, y, z)) {
                 world.setBlockToAir(x, y, z);
+                return;
             }
         }
     }
