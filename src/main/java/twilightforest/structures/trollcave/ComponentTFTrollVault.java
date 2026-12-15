@@ -22,11 +22,11 @@ public class ComponentTFTrollVault extends StructureTFComponent {
         super(index);
         this.setCoordBaseMode(0);
 
-        // adjust x, y, z
-        x = (x >> GIANT_BLOCK_SHIFT) << GIANT_BLOCK_SHIFT;
-        // arithmetic shifting also aligns negative Y coordinates correctly
-        y = (y >> GIANT_BLOCK_SHIFT) << GIANT_BLOCK_SHIFT;
-        z = (z >> GIANT_BLOCK_SHIFT) << GIANT_BLOCK_SHIFT;
+        // align coordinates to the giant block grid
+        final int mask = ~0b11;
+        x &= mask;
+        y &= mask;
+        z &= mask;
 
         // spawn list!
         this.spawnListIndex = -1;
