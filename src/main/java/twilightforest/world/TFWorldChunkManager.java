@@ -35,19 +35,19 @@ public class TFWorldChunkManager extends WorldChunkManager {
     private GenLayer zoomedBiomes;
 
     /** The BiomeCache object for this world. */
-    private final BiomeCache myBiomeCache;
+    private final BiomeCache biomeCache;
 
     /** A list of biomes that the player can spawn in. */
-    private final List<BiomeGenBase> myBiomesToSpawnIn;
+    private final List<BiomeGenBase> biomesToSpawnIn;
 
     protected TFWorldChunkManager() {
-        myBiomeCache = new BiomeCache(this);
-        myBiomesToSpawnIn = new ArrayList<>();
-        myBiomesToSpawnIn.add(TFBiomeBase.twilightForest);
-        myBiomesToSpawnIn.add(TFBiomeBase.twilightForest2);
-        myBiomesToSpawnIn.add(TFBiomeBase.clearing);
-        myBiomesToSpawnIn.add(TFBiomeBase.tfSwamp);
-        myBiomesToSpawnIn.add(TFBiomeBase.mushrooms);
+        biomeCache = new BiomeCache(this);
+        biomesToSpawnIn = new ArrayList<>();
+        biomesToSpawnIn.add(TFBiomeBase.twilightForest);
+        biomesToSpawnIn.add(TFBiomeBase.twilightForest2);
+        biomesToSpawnIn.add(TFBiomeBase.clearing);
+        biomesToSpawnIn.add(TFBiomeBase.tfSwamp);
+        biomesToSpawnIn.add(TFBiomeBase.mushrooms);
     }
 
     public TFWorldChunkManager(long seed, WorldType worldType) {
@@ -68,7 +68,7 @@ public class TFWorldChunkManager extends WorldChunkManager {
      */
     @Override
     public List<BiomeGenBase> getBiomesToSpawnIn() {
-        return myBiomesToSpawnIn;
+        return biomesToSpawnIn;
     }
 
     /**
@@ -76,7 +76,7 @@ public class TFWorldChunkManager extends WorldChunkManager {
      */
     @Override
     public BiomeGenBase getBiomeGenAt(int x, int z) {
-        BiomeGenBase biome = myBiomeCache.getBiomeGenAt(x, z);
+        BiomeGenBase biome = biomeCache.getBiomeGenAt(x, z);
         return biome != null ? biome : TFBiomeBase.twilightForest;
     }
 
@@ -162,7 +162,7 @@ public class TFWorldChunkManager extends WorldChunkManager {
                 && length == CHUNK_SIZE
                 && (x & (CHUNK_SIZE - 1)) == 0
                 && (z & (CHUNK_SIZE - 1)) == 0) {
-            BiomeGenBase[] cachedBiomes = myBiomeCache.getCachedBiomes(x, z);
+            BiomeGenBase[] cachedBiomes = biomeCache.getCachedBiomes(x, z);
             System.arraycopy(cachedBiomes, 0, biomes, 0, area);
             return biomes;
         }
@@ -240,7 +240,7 @@ public class TFWorldChunkManager extends WorldChunkManager {
      */
     @Override
     public void cleanupCache() {
-        myBiomeCache.cleanupCache();
+        biomeCache.cleanupCache();
     }
 
     /**

@@ -48,8 +48,8 @@ public class GenLayerTFStream extends GenLayer {
 
     boolean shouldStream(int center, int left, int top, int right, int bottom) {
         return shouldStream(center, left) || shouldStream(center, right)
-                || shouldStream(center, top)
-                || shouldStream(center, bottom);
+                || shouldStream(center, bottom)
+                || shouldStream(center, top);
     }
 
     boolean shouldStream(int biome1, int biome2) {
