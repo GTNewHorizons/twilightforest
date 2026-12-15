@@ -17,10 +17,9 @@ public class ComponentTFIceTowerRoof extends ComponentTFTowerRoof {
 
         setCoordBaseMode(wing.getCoordBaseMode());
         size = wing.size;
-        // the farthest corner is sqrt(2) * (size - 1) blocks high
-        // the roof bounding box must include that corner for chunk generation to visit it
+        // the bounding box ends at the highest generated roof layer
         int edge = size - 1;
-        height = (int) Math.sqrt(2 * edge * edge);
+        height = Math.round((float) Math.sqrt(2 * edge * edge)) - 1;
 
         deco = wing.deco;
 
