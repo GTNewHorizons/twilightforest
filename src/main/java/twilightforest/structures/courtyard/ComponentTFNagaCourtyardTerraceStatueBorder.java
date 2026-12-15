@@ -98,7 +98,7 @@ public class ComponentTFNagaCourtyardTerraceStatueBorder extends ComponentTFNaga
                 1,
                 true);
 
-        int westMetadata = BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneWest);
+        int westMetadata = BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneWest);
         for (int i = 1; i <= 7; i++) {
             placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, westMetadata, 1, 1, i, box);
         }
@@ -107,7 +107,7 @@ public class ComponentTFNagaCourtyardTerraceStatueBorder extends ComponentTFNaga
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneSouth),
+                BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneSouth),
                 1,
                 1,
                 1,
@@ -117,7 +117,7 @@ public class ComponentTFNagaCourtyardTerraceStatueBorder extends ComponentTFNaga
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneSouth),
+                BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneSouth),
                 1,
                 1,
                 7,

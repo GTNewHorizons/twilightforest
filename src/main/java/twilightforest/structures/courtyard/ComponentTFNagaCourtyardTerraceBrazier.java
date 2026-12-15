@@ -119,7 +119,7 @@ public class ComponentTFNagaCourtyardTerraceBrazier extends ComponentTFNagaCourt
             placeBlockAtCurrentPosition(
                     world,
                     TFBlocks.nagastoneBody,
-                    BlockTFNagastone2.GetMetadata(Direction.UP, yaw),
+                    BlockTFNagastone2.getMetadata(Direction.UP, yaw),
                     x,
                     y,
                     z,

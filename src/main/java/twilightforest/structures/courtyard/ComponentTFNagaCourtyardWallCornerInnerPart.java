@@ -117,7 +117,7 @@ public class ComponentTFNagaCourtyardWallCornerInnerPart extends ComponentTFNaga
 
     private void buildNagastoneOrnament(World world, StructureBoundingBox box) {
         // Nagastone ornament
-        int bodyMeta = BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneNorth);
+        int bodyMeta = BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneNorth);
         for (int x = 0; x <= 2; x++) {
             placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, bodyMeta, x, 2, 1, box);
         }
@@ -125,7 +125,7 @@ public class ComponentTFNagaCourtyardWallCornerInnerPart extends ComponentTFNaga
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneBody,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.UP, NagastoneSouth),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.UP, NagastoneSouth),
                 0,
                 3,
                 1,
@@ -133,7 +133,7 @@ public class ComponentTFNagaCourtyardWallCornerInnerPart extends ComponentTFNaga
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneSouth),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneSouth),
                 1,
                 3,
                 1,

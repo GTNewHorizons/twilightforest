@@ -225,7 +225,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
             placeBlockAtCurrentPosition(
                     world,
                     TFBlocks.nagastoneBody,
-                    BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneSouth),
+                    BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneSouth),
                     x,
                     2,
                     1,
@@ -234,7 +234,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneBody,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.UP, NagastoneNorth),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.UP, NagastoneNorth),
                 4,
                 3,
                 1,
@@ -242,7 +242,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneNorth),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneNorth),
                 3,
                 3,
                 1,
@@ -253,7 +253,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
             placeBlockAtCurrentPosition(
                     world,
                     TFBlocks.nagastoneBody,
-                    BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneWest),
+                    BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneWest),
                     1,
                     2,
                     z,
@@ -262,7 +262,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneBody,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.UP, NagastoneEast),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.UP, NagastoneEast),
                 1,
                 3,
                 4,
@@ -270,7 +270,7 @@ public class ComponentTFNagaCourtyardWallCornerOuter extends ComponentTFNagaCour
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneEast),
+                BlockTFNagastone2.getMetadata(BlockTFNagastone2.Direction.SIDE, NagastoneEast),
                 1,
                 3,
                 3,

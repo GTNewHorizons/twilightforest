@@ -95,27 +95,27 @@ public class ComponentTFNagaCourtyardTerraceDuctPart extends ComponentTFNagaCour
 
     private void buildSnakes(World world, StructureBoundingBox box) {
         // sneks
-        int westBody = BlockTFNagastone2.GetMetadata(Direction.UP, NagastoneWest);
+        int westBody = BlockTFNagastone2.getMetadata(Direction.UP, NagastoneWest);
         for (int y = 0; y <= 2; y++) {
             placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, westBody, 0, y, 0, box);
         }
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneWest),
+                BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneWest),
                 0,
                 2,
                 1,
                 box);
 
-        int eastBody = BlockTFNagastone2.GetMetadata(Direction.UP, NagastoneEast);
+        int eastBody = BlockTFNagastone2.getMetadata(Direction.UP, NagastoneEast);
         for (int y = 0; y <= 2; y++) {
             placeBlockAtCurrentPosition(world, TFBlocks.nagastoneBody, eastBody, 0, y, 4, box);
         }
         placeBlockAtCurrentPosition(
                 world,
                 TFBlocks.nagastoneHead,
-                BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneEast),
+                BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneEast),
                 0,
                 2,
                 3,

@@ -127,6 +127,6 @@ public class ComponentTFNagaCourtyardTerraceStatue extends ComponentTFNagaCourty
 
     private void placeNagastone(World world, StructureBoundingBox box, Block block, Direction direction, Yaw yaw, int x,
             int y, int z) {
-        placeBlockAtCurrentPosition(world, block, BlockTFNagastone2.GetMetadata(direction, yaw), x, y, z, box);
+        placeBlockAtCurrentPosition(world, block, BlockTFNagastone2.getMetadata(direction, yaw), x, y, z, box);
     }
 }

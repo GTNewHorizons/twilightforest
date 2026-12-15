@@ -91,7 +91,7 @@ public class ComponentTFNagaCourtyardTerraceDuct extends ComponentTFNagaCourtyar
             placeBlockAtCurrentPosition(
                     world,
                     TFBlocks.nagastoneBody,
-                    BlockTFNagastone2.GetMetadata(Direction.SIDE, yaw),
+                    BlockTFNagastone2.getMetadata(Direction.SIDE, yaw),
                     x,
                     -1,
                     z,
