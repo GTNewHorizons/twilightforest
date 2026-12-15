@@ -97,25 +97,15 @@ public class ComponentTFTowerMain extends ComponentTFTowerWing {
      * Gets a random position in the specified direction that we can make an outbuilding at
      */
     public int[] getOutbuildingOpening(Random rand, int rotation) {
-        switch (rotation) {
-            case 0 -> {
-                // for directions 0 or 2, the wall lies along the z axis
-                return new int[] { size - 1, 1, 6 + rand.nextInt(8) };
-            }
-            case 1 -> {
-                // for directions 1 or 3, the wall lies along the x axis
-                return new int[] { 1 + rand.nextInt(11), 1, size - 1 };
-            }
-            case 2 -> {
-                return new int[] { 0, 1, 1 + rand.nextInt(8) };
-            }
-            case 3 -> {
-                return new int[] { 3 + rand.nextInt(11), 1, 0 };
-            }
-            default -> {
-                return new int[] { 0, 1, 0 };
-            }
-        }
+        return switch (rotation) {
+            // for directions 0 or 2, the wall lies along the z axis
+            case 0 -> new int[] { size - 1, 1, 6 + rand.nextInt(8) };
+            // for directions 1 or 3, the wall lies along the x axis
+            case 1 -> new int[] { 1 + rand.nextInt(11), 1, size - 1 };
+            case 2 -> new int[] { 0, 1, 1 + rand.nextInt(8) };
+            case 3 -> new int[] { 3 + rand.nextInt(11), 1, 0 };
+            default -> new int[] { 0, 1, 0 };
+        };
     }
 
     public boolean makeTowerOutbuilding(List<StructureComponent> list, Random rand, int index, int x, int y, int z,
