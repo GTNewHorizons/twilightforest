@@ -229,75 +229,45 @@ public class BlockTFNagastone2 extends Block {
             int dy = 0;
             int dz = 0;
             switch (direction) {
-                case 0:
-                    dy = -1;
-                    break;
-                case 1:
-                    dy = 1;
-                    break;
-                case 2:
-                    dx = 1;
-                    break;
-                case 3:
-                    dx = -1;
-                    break;
-                case 4:
-                    dz = -1;
-                    break;
-                case 5:
-                    dz = 1;
-                    break;
-                default:
+                case 0 -> dy = -1;
+                case 1 -> dy = 1;
+                case 2 -> dx = 1;
+                case 3 -> dx = -1;
+                case 4 -> dz = -1;
+                case 5 -> dz = 1;
+                default -> {
                     return false;
+                }
             }
             int neighbourMeta = world.getBlockMetadata(x + dx, y + dy, z + dz);
 
             Direction neighbourDirection = DirectionFromMeta(neighbourMeta);
-            Yaw neighbourFacing = FacingFromMeta(neighbourMeta);
+            Yaw neighbourFacing = facingFromMeta(neighbourMeta);
 
             if (world.getBlock(x + dx, y + dy, z + dz) == TFBlocks.nagastoneHead) {
-                switch (direction) {
-                    case 0:
-                        if (neighbourDirection != Direction.DOWN) return false;
-                        else {
-                            if (currentDirection == Direction.SIDE) switch (currentFacing) {
-                                case EAST:
-                                case WEST:
-                                    return neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
-                                case NORTH:
-                                case SOUTH:
-                                    return neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
-                            }
-                            else {
-                                return neighbourFacing == currentFacing;
-                            }
-                        }
-                        break;
-                    case 1:
-                        if (neighbourDirection != Direction.UP) return false;
-                        else {
-                            if (currentDirection == Direction.SIDE) switch (currentFacing) {
-                                case EAST:
-                                case WEST:
-                                    return neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
-                                case NORTH:
-                                case SOUTH:
-                                    return neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
-                            }
-                            else {
-                                return neighbourFacing == currentFacing;
-                            }
-                        }
-                        break;
-                    case 2:
-                        return neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.EAST;
-                    case 3:
-                        return neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.WEST;
-                    case 4:
-                        return neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.NORTH;
-                    case 5:
-                        return neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.SOUTH;
-                }
+                return switch (direction) {
+                    case 0 -> {
+                        if (neighbourDirection != Direction.DOWN) yield false;
+                        if (currentDirection == Direction.SIDE) yield switch (currentFacing) {
+                            case EAST, WEST -> neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
+                            case NORTH, SOUTH -> neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
+                        };
+                        yield false;
+                    }
+                    case 1 -> {
+                        if (neighbourDirection != Direction.UP) yield false;
+                        if (currentDirection == Direction.SIDE) yield switch (currentFacing) {
+                            case EAST, WEST -> neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
+                            case NORTH, SOUTH -> neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
+                        };
+                        yield false;
+                    }
+                    case 2 -> neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.EAST;
+                    case 3 -> neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.WEST;
+                    case 4 -> neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.NORTH;
+                    case 5 -> neighbourDirection == Direction.SIDE && neighbourFacing == Yaw.SOUTH;
+                    default -> false;
+                };
             } else {
                 switch (direction) {
                     case 0:
@@ -306,15 +276,11 @@ public class BlockTFNagastone2 extends Block {
                                 || (currentDirection != Direction.SIDE && neighbourDirection != Direction.SIDE
                                         && neighbourFacing != currentFacing)) {
                             return false;
-                        } else switch (currentFacing) {
-                            case EAST:
-                            case WEST:
-                                return neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
-                            case NORTH:
-                            case SOUTH:
-                                return neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
                         }
-                        break;
+                        return switch (currentFacing) {
+                            case EAST, WEST -> neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
+                            case NORTH, SOUTH -> neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
+                        };
                     case 2:
                     case 3:
                         if (currentDirection == Direction.SIDE) {
@@ -322,24 +288,18 @@ public class BlockTFNagastone2 extends Block {
                                 case EAST:
                                 case WEST:
                                     if (neighbourDirection == Direction.SIDE) return true;
-                                    else return (neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST);
+                                    return (neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST);
                                 case NORTH:
                                 case SOUTH:
                                     if (neighbourDirection != Direction.SIDE) return false;
-                                    else return (neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST);
+                                    return (neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST);
                             }
                         } else {
                             if (neighbourDirection != Direction.SIDE) return false;
-                            else {
-                                switch (currentFacing) {
-                                    case EAST:
-                                    case WEST:
-                                        return neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
-                                    case NORTH:
-                                    case SOUTH:
-                                        return false;
-                                }
-                            }
+                            return switch (currentFacing) {
+                                case EAST, WEST -> neighbourFacing == Yaw.EAST || neighbourFacing == Yaw.WEST;
+                                case NORTH, SOUTH -> false;
+                            };
                         }
                         break;
                     case 4:
@@ -357,16 +317,10 @@ public class BlockTFNagastone2 extends Block {
                             }
                         } else {
                             if (neighbourDirection != Direction.SIDE) return false;
-                            else {
-                                switch (currentFacing) {
-                                    case EAST:
-                                    case WEST:
-                                        return false;
-                                    case NORTH:
-                                    case SOUTH:
-                                        return neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
-                                }
-                            }
+                            return switch (currentFacing) {
+                                case EAST, WEST -> false;
+                                case NORTH, SOUTH -> neighbourFacing == Yaw.NORTH || neighbourFacing == Yaw.SOUTH;
+                            };
                         }
                         break;
                 }
@@ -399,22 +353,15 @@ public class BlockTFNagastone2 extends Block {
      * Is there nagastone in the following direction? 0 = d, 1 = u, 2 = e, 3 = w, 4 = n, 5 = s;
      */
     public boolean isNagaStoneInDirection(World par1World, int x, int y, int z, int direction) {
-        switch (direction) {
-            case 0:
-                return par1World.getBlock(x, y - 1, z) instanceof BlockTFNagastone2;
-            case 1:
-                return par1World.getBlock(x, y + 1, z) instanceof BlockTFNagastone2;
-            case 2:
-                return par1World.getBlock(x + 1, y, z) instanceof BlockTFNagastone2;
-            case 3:
-                return par1World.getBlock(x - 1, y, z) instanceof BlockTFNagastone2;
-            case 4:
-                return par1World.getBlock(x, y, z - 1) instanceof BlockTFNagastone2;
-            case 5:
-                return par1World.getBlock(x, y, z + 1) instanceof BlockTFNagastone2;
-        }
-        // welp,
-        return false;
+        return switch (direction) {
+            case 0 -> par1World.getBlock(x, y - 1, z) instanceof BlockTFNagastone2;
+            case 1 -> par1World.getBlock(x, y + 1, z) instanceof BlockTFNagastone2;
+            case 2 -> par1World.getBlock(x + 1, y, z) instanceof BlockTFNagastone2;
+            case 3 -> par1World.getBlock(x - 1, y, z) instanceof BlockTFNagastone2;
+            case 4 -> par1World.getBlock(x, y, z - 1) instanceof BlockTFNagastone2;
+            case 5 -> par1World.getBlock(x, y, z + 1) instanceof BlockTFNagastone2;
+            default -> false; // welp,
+        };
     }
 
     /**
@@ -430,38 +377,26 @@ public class BlockTFNagastone2 extends Block {
 
         if (this.isHead) {
             // Head
-            switch (side) {
-                case 0:
-                    return BOTTOM_TIP;
-                case 1:
-                    return TOP_TIP;
-                case 2:
-                    return FACE_FRONT;
-                case 3:
-                    return CROSS_SECTION;
-                case 4:
-                    return FACE_LEFT;
-                case 5:
-                    return FACE_RIGHT;
-            }
+            return switch (side) {
+                case 0 -> BOTTOM_TIP;
+                case 1 -> TOP_TIP;
+                case 2 -> FACE_FRONT;
+                case 3 -> CROSS_SECTION;
+                case 4 -> FACE_LEFT;
+                case 5 -> FACE_RIGHT;
+                default -> null;
+            };
         } else {
             // Tail
-            switch (side) {
-                case 0:
-                    return BOTTOM_LONG;
-                case 1:
-                    return TOP_LONG;
-                case 2:
-                    return CROSS_SECTION;
-                case 3:
-                    return CROSS_SECTION;
-                case 4:
-                    return LEFT_SIDE;
-                case 5:
-                    return RIGHT_SIDE;
-            }
+            return switch (side) {
+                case 0 -> BOTTOM_LONG;
+                case 1 -> TOP_LONG;
+                case 2, 3 -> CROSS_SECTION;
+                case 4 -> LEFT_SIDE;
+                case 5 -> RIGHT_SIDE;
+                default -> null;
+            };
         }
-        return null;
     }
 
     /**
@@ -603,21 +538,12 @@ public class BlockTFNagastone2 extends Block {
             } else facing = Yaw.SOUTH;
         }
         if (invertFacing) {
-            switch (facing) {
-                default:
-                case EAST:
-                    facing = Yaw.WEST;
-                    break;
-                case WEST:
-                    facing = Yaw.EAST;
-                    break;
-                case SOUTH:
-                    facing = Yaw.NORTH;
-                    break;
-                case NORTH:
-                    facing = Yaw.SOUTH;
-                    break;
-            }
+            facing = switch (facing) {
+                case WEST -> Yaw.EAST;
+                case SOUTH -> Yaw.NORTH;
+                case NORTH -> Yaw.SOUTH;
+                default -> Yaw.WEST;
+            };
         }
         return GetMetadata(direction, facing);
     }
@@ -638,15 +564,11 @@ public class BlockTFNagastone2 extends Block {
     }
 
     private Direction GetDirection(int d) {
-        switch (d) {
-            case 0:
-                return Direction.DOWN;
-            case 1:
-                return Direction.UP;
-            default:
-            case 2:
-                return Direction.SIDE;
-        }
+        return switch (d) {
+            case 0 -> Direction.DOWN;
+            case 1 -> Direction.UP;
+            default -> Direction.SIDE;
+        };
     }
 
     public Direction DirectionFromMeta(int meta) {
@@ -654,17 +576,12 @@ public class BlockTFNagastone2 extends Block {
     }
 
     private Yaw GetFacing(int f) {
-        switch (f) {
-            default:
-            case 0:
-                return Yaw.EAST;
-            case 1:
-                return Yaw.WEST;
-            case 2:
-                return Yaw.NORTH;
-            case 3:
-                return Yaw.SOUTH;
-        }
+        return switch (f) {
+            case 1 -> Yaw.WEST;
+            case 2 -> Yaw.NORTH;
+            case 3 -> Yaw.SOUTH;
+            default -> Yaw.EAST;
+        };
     }
 
     public Yaw FacingFromMeta(int meta) {
