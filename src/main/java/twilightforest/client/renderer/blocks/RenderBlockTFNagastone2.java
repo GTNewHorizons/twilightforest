@@ -33,7 +33,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId,
             RenderBlocks renderer) {
-        RenderRotatedBlock(renderer, (BlockTFNagastone2) block, x, y, z);
+        renderRotatedBlock(renderer, (BlockTFNagastone2) block, x, y, z);
         return true;
     }
 
@@ -46,13 +46,13 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         renderer.uvRotateBottom = 0;
     }
 
-    private void RenderRotatedBlock(RenderBlocks renderer, BlockTFNagastone2 block, int x, int y, int z) {
+    private void renderRotatedBlock(RenderBlocks renderer, BlockTFNagastone2 block, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
         int meta = world.getBlockMetadata(x, y, z);
-        block.Check4Neighbours(world, x, y, z);
+        block.checkForNeighbor(world, x, y, z);
         TileEntityTFNagastone te = (TileEntityTFNagastone) world.getTileEntity(x, y, z);
-        Direction dir = block.DirectionFromMeta(meta);
-        Yaw face = block.FacingFromMeta(meta);
+        Direction dir = block.directionFromMeta(meta);
+        Yaw face = block.facingFromMeta(meta);
 
         IIcon iconXPos = block.getIcon(2, meta);
         IIcon iconXNeg = block.getIcon(3, meta);
@@ -1795,8 +1795,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                     if (te.neighbourUp) {
                         upperTE = (TileEntityTFNagastone) world.getTileEntity(x, y + 1, z);
                         int upperMeta = world.getBlockMetadata(x, y + 1, z);
-                        upperDirection = block.DirectionFromMeta(upperMeta);
-                        upperFacing = block.FacingFromMeta(upperMeta);
+                        upperDirection = block.directionFromMeta(upperMeta);
+                        upperFacing = block.facingFromMeta(upperMeta);
                     }
                     TileEntityTFNagastone lowerTE = null;
                     Direction lowerDirection = null;
@@ -1804,8 +1804,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                     if (te.neighbourDown) {
                         lowerTE = (TileEntityTFNagastone) world.getTileEntity(x, y - 1, z);
                         int lowerMeta = world.getBlockMetadata(x, y - 1, z);
-                        lowerDirection = block.DirectionFromMeta(lowerMeta);
-                        lowerFacing = block.FacingFromMeta(lowerMeta);
+                        lowerDirection = block.directionFromMeta(lowerMeta);
+                        lowerFacing = block.facingFromMeta(lowerMeta);
                     }
                     switch (face) {
                         default:
@@ -3882,12 +3882,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
         float brightness = 1.0f;
 
-        RenderXPos(renderer, block, x, y, z, brightness, brightness, brightness, iconXPos);
-        RenderXNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconXNeg);
-        RenderZPos(renderer, block, x, y, z, brightness, brightness, brightness, iconZPos);
-        RenderZNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconZNeg);
-        RenderYPos(renderer, block, x, y, z, brightness, brightness, brightness, iconYPos);
-        RenderYNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconYNeg);
+        renderXPos(renderer, block, x, y, z, brightness, brightness, brightness, iconXPos);
+        renderXNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconXNeg);
+        renderZPos(renderer, block, x, y, z, brightness, brightness, brightness, iconZPos);
+        renderZNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconZNeg);
+        renderYPos(renderer, block, x, y, z, brightness, brightness, brightness, iconYPos);
+        renderYNeg(renderer, block, x, y, z, brightness, brightness, brightness, iconYNeg);
 
         renderer.uvRotateEast = 0;
         renderer.uvRotateWest = 0;
@@ -3933,8 +3933,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         tessellator.draw();
     }
 
-    public boolean RenderYNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderYNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4045,8 +4045,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         return flag;
     }
 
-    public boolean RenderYPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderYPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4152,8 +4152,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         return flag;
     }
 
-    public boolean RenderXNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderXNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4325,8 +4325,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         return flag;
     }
 
-    public boolean RenderXPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderXPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4498,8 +4498,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         return flag;
     }
 
-    public boolean RenderZNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderZNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4671,8 +4671,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         return flag;
     }
 
-    public boolean RenderZPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-            float blue, IIcon iicon) {
+    public boolean renderZPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
+                              float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;

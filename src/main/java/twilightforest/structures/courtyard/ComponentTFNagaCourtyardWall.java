@@ -186,10 +186,10 @@ public class ComponentTFNagaCourtyardWall extends ComponentTFNagaCourtyardRotate
     }
 
     private void buildNagastoneOrnaments(World world, StructureBoundingBox box) {
-        int northSide = BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneNorth);
-        int southSide = BlockTFNagastone2.GetMetadata(Direction.SIDE, NagastoneSouth);
-        int northUp = BlockTFNagastone2.GetMetadata(Direction.UP, NagastoneNorth);
-        int southUp = BlockTFNagastone2.GetMetadata(Direction.UP, NagastoneSouth);
+        int northSide = BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneNorth);
+        int southSide = BlockTFNagastone2.getMetadata(Direction.SIDE, NagastoneSouth);
+        int northUp = BlockTFNagastone2.getMetadata(Direction.UP, NagastoneNorth);
+        int southUp = BlockTFNagastone2.getMetadata(Direction.UP, NagastoneSouth);
 
         for (int x = 0; x <= 3; x++) {
             placeOrnament(world, box, TFBlocks.nagastoneBody, northSide, x, 2);

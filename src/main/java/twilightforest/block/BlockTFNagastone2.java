@@ -178,7 +178,7 @@ public class BlockTFNagastone2 extends Block {
                 x,
                 y,
                 z,
-                GetMetadata(
+                getMetadata(
                         side,
                         x,
                         z,
@@ -202,27 +202,27 @@ public class BlockTFNagastone2 extends Block {
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighborID) {
         if (!this.isHead) {
-            Check4Neighbours(world, x, y, z);
+            checkForNeighbor(world, x, y, z);
         }
     }
 
-    public void Check4Neighbours(World world, int x, int y, int z) {
+    public void checkForNeighbor(World world, int x, int y, int z) {
         if (!(world.getTileEntity(x, y, z) instanceof TileEntityTFNagastone te)) return;
         te.NoNeighbours();
-        te.neighbourDown = CanConnectTo(world, x, y, z, 0);
-        te.neighbourUp = CanConnectTo(world, x, y, z, 1);
-        te.neighbourEast = CanConnectTo(world, x, y, z, 2);
-        te.neighbourWest = CanConnectTo(world, x, y, z, 3);
-        te.neighbourNorth = CanConnectTo(world, x, y, z, 4);
-        te.neighbourSouth = CanConnectTo(world, x, y, z, 5);
+        te.neighbourDown = canConnectTo(world, x, y, z, 0);
+        te.neighbourUp = canConnectTo(world, x, y, z, 1);
+        te.neighbourEast = canConnectTo(world, x, y, z, 2);
+        te.neighbourWest = canConnectTo(world, x, y, z, 3);
+        te.neighbourNorth = canConnectTo(world, x, y, z, 4);
+        te.neighbourSouth = canConnectTo(world, x, y, z, 5);
         te.updateNeighbourCount();
     }
 
-    public boolean CanConnectTo(World world, int x, int y, int z, int direction) {
+    public boolean canConnectTo(World world, int x, int y, int z, int direction) {
         int currentMeta = world.getBlockMetadata(x, y, z);
 
-        Direction currentDirection = DirectionFromMeta(currentMeta);
-        Yaw currentFacing = FacingFromMeta(currentMeta);
+        Direction currentDirection = directionFromMeta(currentMeta);
+        Yaw currentFacing = facingFromMeta(currentMeta);
 
         if (world.getBlock(x, y, z) == TFBlocks.nagastoneBody && isNagaStoneInDirection(world, x, y, z, direction)) {
             int dx = 0;
@@ -241,7 +241,7 @@ public class BlockTFNagastone2 extends Block {
             }
             int neighbourMeta = world.getBlockMetadata(x + dx, y + dy, z + dz);
 
-            Direction neighbourDirection = DirectionFromMeta(neighbourMeta);
+            Direction neighbourDirection = directionFromMeta(neighbourMeta);
             Yaw neighbourFacing = facingFromMeta(neighbourMeta);
 
             if (world.getBlock(x + dx, y + dy, z + dz) == TFBlocks.nagastoneHead) {
@@ -500,11 +500,11 @@ public class BlockTFNagastone2 extends Block {
                 .registerIcon(TwilightForestMod.ID + ":nagastone/nagastone_bottom_cross");
     }
 
-    public int GetMetadata(int side, float hitX, float hitZ) {
-        Direction direction = GetDirection(side);
+    public int getMetadata(int side, float hitX, float hitZ) {
+        Direction direction = getDirection(side);
         Yaw facing;
         if (direction == Direction.SIDE) {
-            facing = GetFacing(side - 2);
+            facing = getFacing(side - 2);
         } else {
             double vecX = hitX - 0.5f;
             double vecZ = hitZ - 0.5f;
@@ -517,14 +517,14 @@ public class BlockTFNagastone2 extends Block {
                 facing = Yaw.WEST;
             } else facing = Yaw.SOUTH;
         }
-        return GetMetadata(direction, facing);
+        return getMetadata(direction, facing);
     }
 
-    public int GetMetadata(int side, int x, int z, float hitX, float hitZ, boolean invertFacing) {
-        Direction direction = GetDirection(side);
+    public int getMetadata(int side, int x, int z, float hitX, float hitZ, boolean invertFacing) {
+        Direction direction = getDirection(side);
         Yaw facing;
         if (direction == Direction.SIDE) {
-            facing = GetFacing(side - 2);
+            facing = getFacing(side - 2);
         } else {
             double vecX = hitX - (x + 0.5f);
             double vecZ = hitZ - (z + 0.5f);
@@ -545,25 +545,25 @@ public class BlockTFNagastone2 extends Block {
                 default -> Yaw.WEST;
             };
         }
-        return GetMetadata(direction, facing);
+        return getMetadata(direction, facing);
     }
 
-    public int GetMetadata(int side) {
-        Direction direction = GetDirection(side);
+    public int getMetadata(int side) {
+        Direction direction = getDirection(side);
         Yaw facing;
         if (direction == Direction.SIDE) {
-            facing = GetFacing(side - 2);
+            facing = getFacing(side - 2);
         } else {
             facing = Yaw.EAST;
         }
-        return GetMetadata(direction, facing);
+        return getMetadata(direction, facing);
     }
 
-    public static int GetMetadata(Direction direction, Yaw facing) {
+    public static int getMetadata(Direction direction, Yaw facing) {
         return direction.ordinal() * 4 + facing.ordinal();
     }
 
-    private Direction GetDirection(int d) {
+    private Direction getDirection(int d) {
         return switch (d) {
             case 0 -> Direction.DOWN;
             case 1 -> Direction.UP;
@@ -571,11 +571,11 @@ public class BlockTFNagastone2 extends Block {
         };
     }
 
-    public Direction DirectionFromMeta(int meta) {
-        return GetDirection(meta / 4);
+    public Direction directionFromMeta(int meta) {
+        return getDirection(meta / 4);
     }
 
-    private Yaw GetFacing(int f) {
+    private Yaw getFacing(int f) {
         return switch (f) {
             case 1 -> Yaw.WEST;
             case 2 -> Yaw.NORTH;
@@ -584,8 +584,8 @@ public class BlockTFNagastone2 extends Block {
         };
     }
 
-    public Yaw FacingFromMeta(int meta) {
-        return GetFacing(meta % 4);
+    public Yaw facingFromMeta(int meta) {
+        return getFacing(meta % 4);
     }
 
 }
