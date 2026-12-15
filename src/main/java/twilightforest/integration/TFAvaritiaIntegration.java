@@ -3,10 +3,10 @@ package twilightforest.integration;
 import java.util.ArrayList;
 import java.util.List;
 
-import cpw.mods.fml.common.Optional.Method;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.FMLLog;
+import cpw.mods.fml.common.Optional.Method;
 import fox.spiteful.avaritia.items.ItemMatterCluster;
 import twilightforest.compat.Mods;
 
