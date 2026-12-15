@@ -10,7 +10,6 @@ public class ComponentTFMazeDeadEndFountainLava extends ComponentTFMazeDeadEndFo
 
     public ComponentTFMazeDeadEndFountainLava() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
     public ComponentTFMazeDeadEndFountainLava(int i, int x, int y, int z, int rotation) {
@@ -22,11 +21,10 @@ public class ComponentTFMazeDeadEndFountainLava extends ComponentTFMazeDeadEndFo
         // normal fountain
         super.addComponentParts(world, rand, sbb);
 
-        // remove water
+        // clear both water outlets before placing lava to prevent obsidian
         this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 2, 3, 4, sbb);
         this.placeBlockAtCurrentPosition(world, Blocks.air, 0, 3, 3, 4, sbb);
 
-        // lava instead of water
         this.placeBlockAtCurrentPosition(world, Blocks.flowing_lava, 0, 2, 3, 4, sbb);
         this.placeBlockAtCurrentPosition(world, Blocks.flowing_lava, 0, 3, 3, 4, sbb);
 
