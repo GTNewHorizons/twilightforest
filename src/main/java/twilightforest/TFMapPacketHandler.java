@@ -82,6 +82,7 @@ public class TFMapPacketHandler {
             TFMazeMapData data = ItemTFMazeMap.getMPMapData(mapPacket.func_149188_c(), world);
             if (data != null) {
                 data.updateMPMapData(mapPacket.func_149187_d());
+                // maze maps require an explicit refresh of the vanilla map renderer
                 Minecraft.getMinecraft().entityRenderer.getMapItemRenderer().func_148246_a(data);
             }
         }

@@ -1,7 +1,6 @@
 package twilightforest;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 import net.minecraft.nbt.NBTTagCompound;
@@ -108,15 +107,8 @@ public class TFMagicMapData extends MapData {
             return;
         }
 
-        boolean changed = false;
-        for (Iterator<MapCoord> iterator = featuresVisibleOnMap.iterator(); iterator.hasNext();) {
-            MapCoord coord = iterator.next();
-            // System.out.printf("Existing feature at %d, %d.\n", coord.centerX, coord.centerZ);
-            if (coord.iconSize == 0) {
-                iterator.remove();
-                changed = true;
-                continue;
-            }
+        boolean changed = featuresVisibleOnMap.removeIf(coord -> coord.iconSize == 0);
+        for (MapCoord coord : featuresVisibleOnMap) {
 
             // map icons use twice the map pixel coordinate, division also handles scale zero safely
             int worldX = this.xCenter + Math.floorDiv(coord.centerX * (1 << this.scale), 2);

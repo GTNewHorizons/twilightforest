@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 
@@ -108,8 +109,7 @@ public class TFPlayerHandler {
 
             if (makeBackup && primaryFile.isFile() && backupFile != null) {
                 try {
-                    java.nio.file.Files
-                            .copy(primaryFile.toPath(), backupFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    Files.copy(primaryFile.toPath(), backupFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 } catch (IOException e) {
                     FMLLog.warning(
                             "[TwilightForest] Could not back up keep inventory for %s: %s",
@@ -119,13 +119,13 @@ public class TFPlayerHandler {
             }
 
             try {
-                java.nio.file.Files.move(
+                Files.move(
                         temporary.toPath(),
                         primaryFile.toPath(),
                         StandardCopyOption.ATOMIC_MOVE,
                         StandardCopyOption.REPLACE_EXISTING);
             } catch (AtomicMoveNotSupportedException e) {
-                java.nio.file.Files.move(temporary.toPath(), primaryFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                Files.move(temporary.toPath(), primaryFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException | RuntimeException e) {
             FMLLog.warning(

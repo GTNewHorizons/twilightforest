@@ -216,7 +216,7 @@ public class TFGenericPacketHandler {
         return payload;
     }
 
-    private static FMLProxyPacket wrapPacket(PacketBuffer payload) {
+    private static FMLProxyPacket wrapAsPacket(PacketBuffer payload) {
         return new FMLProxyPacket(payload, TwilightForestMod.ID);
     }
 
@@ -229,7 +229,7 @@ public class TFGenericPacketHandler {
         payload.writeInt(z);
         payload.writeInt(biomeID);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -241,7 +241,7 @@ public class TFGenericPacketHandler {
         payload.writeFloat(motionY);
         payload.writeFloat(motionZ);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -262,7 +262,7 @@ public class TFGenericPacketHandler {
         payload.writeInt(blockY);
         payload.writeInt(blockZ);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -278,7 +278,7 @@ public class TFGenericPacketHandler {
         payload.writeInt(sbb.maxY);
         payload.writeInt(sbb.maxZ);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -288,7 +288,7 @@ public class TFGenericPacketHandler {
 
         PacketBuffer payload = newPayload(STRUCTURE_PROTECTION_CLEAR);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -299,7 +299,7 @@ public class TFGenericPacketHandler {
 
         payload.writeBoolean(isEnforced);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 
     /**
@@ -312,6 +312,6 @@ public class TFGenericPacketHandler {
         payload.writeInt(blockY);
         payload.writeInt(blockZ);
 
-        return wrapPacket(payload);
+        return wrapAsPacket(payload);
     }
 }
