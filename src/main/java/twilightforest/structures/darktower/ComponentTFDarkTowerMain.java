@@ -34,6 +34,8 @@ import twilightforest.world.TFGenSmallTwilightOak;
 
 public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
 
+    private static final String NBT_PLACED_KEYS = "placedKeys";
+
     private boolean placedKeys = false;
 
     public ComponentTFDarkTowerMain() {
@@ -43,13 +45,13 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
     @Override
     protected void func_143012_a(NBTTagCompound tag) {
         super.func_143012_a(tag);
-        tag.setBoolean("placedKeys", placedKeys);
+        tag.setBoolean(NBT_PLACED_KEYS, placedKeys);
     }
 
     @Override
     protected void func_143011_b(NBTTagCompound tag) {
         super.func_143011_b(tag);
-        placedKeys = tag.getBoolean("placedKeys");
+        placedKeys = tag.getBoolean(NBT_PLACED_KEYS);
     }
 
     public ComponentTFDarkTowerMain(World world, Random rand, int index, int x, int y, int z) {

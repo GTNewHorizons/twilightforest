@@ -13,6 +13,9 @@ import twilightforest.structures.lichtower.ComponentTFTowerWing;
 
 public class ComponentTFDarkTowerBridge extends ComponentTFTowerWing {
 
+    private static final String NBT_BRIDGE_TARGET_SIZE = "bridgeTargetSize";
+    private static final String NBT_BRIDGE_TARGET_HEIGHT = "bridgeTargetHeight";
+
     public ComponentTFDarkTowerBridge() {
         super();
     }
@@ -30,15 +33,15 @@ public class ComponentTFDarkTowerBridge extends ComponentTFTowerWing {
     @Override
     protected void func_143012_a(NBTTagCompound tag) {
         super.func_143012_a(tag);
-        tag.setInteger("bridgeTargetSize", dSize);
-        tag.setInteger("bridgeTargetHeight", dHeight);
+        tag.setInteger(NBT_BRIDGE_TARGET_SIZE, dSize);
+        tag.setInteger(NBT_BRIDGE_TARGET_HEIGHT, dHeight);
     }
 
     @Override
     protected void func_143011_b(NBTTagCompound tag) {
         super.func_143011_b(tag);
-        dSize = tag.getInteger("bridgeTargetSize");
-        dHeight = tag.getInteger("bridgeTargetHeight");
+        dSize = tag.getInteger(NBT_BRIDGE_TARGET_SIZE);
+        dHeight = tag.getInteger(NBT_BRIDGE_TARGET_HEIGHT);
     }
 
     @Override
