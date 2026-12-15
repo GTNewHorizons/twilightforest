@@ -3,6 +3,7 @@ package twilightforest.structures.darktower;
 import java.util.List;
 import java.util.Random;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
@@ -11,6 +12,9 @@ import twilightforest.structures.StructureTFComponent;
 import twilightforest.structures.lichtower.ComponentTFTowerWing;
 
 public class ComponentTFDarkTowerBridge extends ComponentTFTowerWing {
+
+    private static final String NBT_BRIDGE_TARGET_SIZE = "bridgeTargetSize";
+    private static final String NBT_BRIDGE_TARGET_HEIGHT = "bridgeTargetHeight";
 
     public ComponentTFDarkTowerBridge() {
         super();
@@ -24,6 +28,20 @@ public class ComponentTFDarkTowerBridge extends ComponentTFTowerWing {
 
         this.dSize = pSize;
         this.dHeight = pHeight;
+    }
+
+    @Override
+    protected void func_143012_a(NBTTagCompound tag) {
+        super.func_143012_a(tag);
+        tag.setInteger(NBT_BRIDGE_TARGET_SIZE, dSize);
+        tag.setInteger(NBT_BRIDGE_TARGET_HEIGHT, dHeight);
+    }
+
+    @Override
+    protected void func_143011_b(NBTTagCompound tag) {
+        super.func_143011_b(tag);
+        dSize = tag.getInteger(NBT_BRIDGE_TARGET_SIZE);
+        dHeight = tag.getInteger(NBT_BRIDGE_TARGET_HEIGHT);
     }
 
     @Override
@@ -95,7 +113,7 @@ public class ComponentTFDarkTowerBridge extends ComponentTFTowerWing {
 
     /**
      * Gets the bounding box of the tower wing we would like to make.
-     * 
+     *
      * @return
      */
     public StructureBoundingBox getWingBB() {
