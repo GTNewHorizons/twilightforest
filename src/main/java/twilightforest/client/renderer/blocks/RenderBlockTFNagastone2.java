@@ -62,463 +62,269 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         IIcon iconYNeg = block.getIcon(0, meta);
 
         // heads
-        if (((BlockTFNagastone2) block).isHead) {
+        if (block.isHead) {
             switch (dir) {
-                case DOWN:
+                case DOWN -> {
                     switch (face) {
-                        default:
-                        case EAST:
-                            renderer.uvRotateEast = 1;
-                            renderer.uvRotateWest = 2;
-                            renderer.uvRotateSouth = 1;
-                            renderer.uvRotateNorth = 2;
-                            renderer.uvRotateTop = 2;
-                            renderer.uvRotateBottom = 1;
-                            iconXPos = block.BOTTOM_TIP;
-                            iconXNeg = block.TOP_TIP;
-                            iconZPos = block.FACE_LEFT;
-                            iconZNeg = block.FACE_LEFT;
-                            break;
-                        case WEST:
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
                             renderer.uvRotateNorth = 2;
                             renderer.uvRotateTop = 1;
                             renderer.uvRotateBottom = 2;
-                            iconXPos = block.TOP_TIP;
-                            iconXNeg = block.BOTTOM_TIP;
-                            iconZPos = block.FACE_RIGHT;
-                            iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case NORTH:
+                            iconXPos = BlockTFNagastone2.TOP_TIP;
+                            iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
+                            iconZPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconZNeg = BlockTFNagastone2.FACE_RIGHT;
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 2;
                             renderer.uvRotateNorth = 1;
                             renderer.uvRotateTop = 0;
                             renderer.uvRotateBottom = 3;
-                            iconXPos = block.FACE_RIGHT;
-                            iconXNeg = block.FACE_RIGHT;
-                            iconZPos = block.TOP_TIP;
-                            iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                            iconXPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconXNeg = BlockTFNagastone2.FACE_RIGHT;
+                            iconZPos = BlockTFNagastone2.TOP_TIP;
+                            iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 1;
                             renderer.uvRotateNorth = 2;
                             renderer.uvRotateTop = 3;
                             renderer.uvRotateBottom = 0;
-                            iconXPos = block.FACE_LEFT;
-                            iconXNeg = block.FACE_LEFT;
-                            iconZPos = block.BOTTOM_TIP;
-                            iconZNeg = block.TOP_TIP;
-                            break;
+                            iconXPos = BlockTFNagastone2.FACE_LEFT;
+                            iconXNeg = BlockTFNagastone2.FACE_LEFT;
+                            iconZPos = BlockTFNagastone2.BOTTOM_TIP;
+                            iconZNeg = BlockTFNagastone2.TOP_TIP;
+                        }
+                        default -> {
+                            renderer.uvRotateEast = 1;
+                            renderer.uvRotateWest = 2;
+                            renderer.uvRotateSouth = 1;
+                            renderer.uvRotateNorth = 2;
+                            renderer.uvRotateTop = 2;
+                            renderer.uvRotateBottom = 1;
+                            iconXPos = BlockTFNagastone2.BOTTOM_TIP;
+                            iconXNeg = BlockTFNagastone2.TOP_TIP;
+                            iconZPos = BlockTFNagastone2.FACE_LEFT;
+                            iconZNeg = BlockTFNagastone2.FACE_LEFT;
+                        }
                     }
 
-                    iconYPos = block.CROSS_SECTION;
-                    iconYNeg = block.FACE_FRONT;
-                    break;
-                case UP:
+                    iconYPos = BlockTFNagastone2.CROSS_SECTION;
+                    iconYNeg = BlockTFNagastone2.FACE_FRONT;
+                }
+                case UP -> {
                     switch (face) {
-                        default:
-                        case EAST:
-                            renderer.uvRotateEast = 1;
-                            renderer.uvRotateWest = 2;
-                            renderer.uvRotateSouth = 2;
-                            renderer.uvRotateNorth = 1;
-                            renderer.uvRotateTop = 2;
-                            renderer.uvRotateBottom = 1;
-                            iconXPos = block.BOTTOM_TIP;
-                            iconXNeg = block.TOP_TIP;
-                            iconZPos = block.FACE_RIGHT;
-                            iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case WEST:
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
                             renderer.uvRotateNorth = 1;
                             renderer.uvRotateTop = 1;
                             renderer.uvRotateBottom = 2;
-                            iconXPos = block.TOP_TIP;
-                            iconXNeg = block.BOTTOM_TIP;
-                            iconZPos = block.FACE_LEFT;
-                            iconZNeg = block.FACE_LEFT;
-                            break;
-                        case NORTH:
+                            iconXPos = BlockTFNagastone2.TOP_TIP;
+                            iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
+                            iconZPos = BlockTFNagastone2.FACE_LEFT;
+                            iconZNeg = BlockTFNagastone2.FACE_LEFT;
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
                             renderer.uvRotateNorth = 1;
                             renderer.uvRotateTop = 3;
                             renderer.uvRotateBottom = 0;
-                            iconXPos = block.FACE_LEFT;
-                            iconXNeg = block.FACE_LEFT;
-                            iconZPos = block.TOP_TIP;
-                            iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                            iconXPos = BlockTFNagastone2.FACE_LEFT;
+                            iconXNeg = BlockTFNagastone2.FACE_LEFT;
+                            iconZPos = BlockTFNagastone2.TOP_TIP;
+                            iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
                             renderer.uvRotateNorth = 2;
                             renderer.uvRotateTop = 0;
                             renderer.uvRotateBottom = 3;
-                            iconXPos = block.FACE_RIGHT;
-                            iconXNeg = block.FACE_RIGHT;
-                            iconZPos = block.BOTTOM_TIP;
-                            iconZNeg = block.TOP_TIP;
-                            break;
+                            iconXPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconXNeg = BlockTFNagastone2.FACE_RIGHT;
+                            iconZPos = BlockTFNagastone2.BOTTOM_TIP;
+                            iconZNeg = BlockTFNagastone2.TOP_TIP;
+                        }
+                        default -> {
+                            renderer.uvRotateEast = 1;
+                            renderer.uvRotateWest = 2;
+                            renderer.uvRotateSouth = 2;
+                            renderer.uvRotateNorth = 1;
+                            renderer.uvRotateTop = 2;
+                            renderer.uvRotateBottom = 1;
+                            iconXPos = BlockTFNagastone2.BOTTOM_TIP;
+                            iconXNeg = BlockTFNagastone2.TOP_TIP;
+                            iconZPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconZNeg = BlockTFNagastone2.FACE_RIGHT;
+                        }
                     }
 
-                    iconYPos = block.FACE_FRONT;
-                    iconYNeg = block.CROSS_SECTION;
-                    break;
-                default:
-                case SIDE:
+                    iconYPos = BlockTFNagastone2.FACE_FRONT;
+                    iconYNeg = BlockTFNagastone2.CROSS_SECTION;
+                }
+                default -> {
                     switch (face) {
-                        default:
-                        case EAST:
-                            renderer.uvRotateEast = 0;
-                            renderer.uvRotateWest = 0;
-                            renderer.uvRotateSouth = 0;
-                            renderer.uvRotateNorth = 0;
-                            renderer.uvRotateTop = 3;
-                            renderer.uvRotateBottom = 3;
-                            iconXPos = block.FACE_FRONT;
-                            iconXNeg = block.CROSS_SECTION;
-                            iconZPos = block.FACE_RIGHT;
-                            iconZNeg = block.FACE_LEFT;
-                            iconYPos = block.TOP_TIP;
-                            iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case WEST:
+                        case WEST -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
                             renderer.uvRotateNorth = 0;
                             renderer.uvRotateTop = 0;
                             renderer.uvRotateBottom = 0;
-                            iconXPos = block.CROSS_SECTION;
-                            iconXNeg = block.FACE_FRONT;
-                            iconZPos = block.FACE_LEFT;
-                            iconZNeg = block.FACE_RIGHT;
-                            iconYPos = block.TOP_TIP;
-                            iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case NORTH:
+                            iconXPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconXNeg = BlockTFNagastone2.FACE_FRONT;
+                            iconZPos = BlockTFNagastone2.FACE_LEFT;
+                            iconZNeg = BlockTFNagastone2.FACE_RIGHT;
+                            iconYPos = BlockTFNagastone2.TOP_TIP;
+                            iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
                             renderer.uvRotateNorth = 0;
                             renderer.uvRotateTop = 1;
                             renderer.uvRotateBottom = 2;
-                            iconXPos = block.FACE_RIGHT;
-                            iconXNeg = block.FACE_LEFT;
-                            iconZPos = block.CROSS_SECTION;
-                            iconZNeg = block.FACE_FRONT;
-                            iconYPos = block.TOP_TIP;
-                            iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                            iconXPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconXNeg = BlockTFNagastone2.FACE_LEFT;
+                            iconZPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconZNeg = BlockTFNagastone2.FACE_FRONT;
+                            iconYPos = BlockTFNagastone2.TOP_TIP;
+                            iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
                             renderer.uvRotateNorth = 0;
                             renderer.uvRotateTop = 2;
                             renderer.uvRotateBottom = 1;
-                            iconXPos = block.FACE_LEFT;
-                            iconXNeg = block.FACE_RIGHT;
-                            iconZPos = block.FACE_FRONT;
-                            iconZNeg = block.CROSS_SECTION;
-                            iconYPos = block.TOP_TIP;
-                            iconYNeg = block.BOTTOM_TIP;
-                            break;
+                            iconXPos = BlockTFNagastone2.FACE_LEFT;
+                            iconXNeg = BlockTFNagastone2.FACE_RIGHT;
+                            iconZPos = BlockTFNagastone2.FACE_FRONT;
+                            iconZNeg = BlockTFNagastone2.CROSS_SECTION;
+                            iconYPos = BlockTFNagastone2.TOP_TIP;
+                            iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
+                        default -> {
+                            renderer.uvRotateEast = 0;
+                            renderer.uvRotateWest = 0;
+                            renderer.uvRotateSouth = 0;
+                            renderer.uvRotateNorth = 0;
+                            renderer.uvRotateTop = 3;
+                            renderer.uvRotateBottom = 3;
+                            iconXPos = BlockTFNagastone2.FACE_FRONT;
+                            iconXNeg = BlockTFNagastone2.CROSS_SECTION;
+                            iconZPos = BlockTFNagastone2.FACE_RIGHT;
+                            iconZNeg = BlockTFNagastone2.FACE_LEFT;
+                            iconYPos = BlockTFNagastone2.TOP_TIP;
+                            iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                        }
                     }
-                    break;
+                }
             }
         }
         // Tails
         else {
             switch (dir) {
-                case DOWN:
-                    iconYNeg = block.CROSS_SECTION;
-                    iconYPos = block.CROSS_SECTION;
+                case DOWN -> {
+                    iconYNeg = BlockTFNagastone2.CROSS_SECTION;
+                    iconYPos = BlockTFNagastone2.CROSS_SECTION;
                     switch (face) {
-                        default:
-                        case EAST:
+                        case WEST -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WS, WN, triE, W -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_LONG;
-                                    }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
+                                    }
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case ES, EN, triW, E -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                    }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_LONG;
-                                    }
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
-                                    }
-                                }
-                            }
-
-                            // Eastern & western faces
-                            if (te.neighbourEast) iconXPos = block.CROSS_SECTION;
-                            else {
-                                if (!te.neighbourUp && te.neighbourDown && te.neighbourWest) {
-                                    renderer.uvRotateSouth = 2;
-                                    iconXPos = block.BOTTOM_TIP;
-                                } else {
-                                    renderer.uvRotateSouth = 1;
-                                    iconXPos = block.BOTTOM_LONG;
-                                }
-                            }
-                            if (te.neighbourWest) iconXNeg = block.CROSS_SECTION;
-                            else {
-                                if (!te.neighbourDown && te.neighbourUp && te.neighbourEast) {
-                                    renderer.uvRotateNorth = 2;
-                                    iconXNeg = block.TOP_TIP;
-                                } else {
-                                    renderer.uvRotateNorth = 1;
-                                    iconXNeg = block.TOP_LONG;
-                                }
-                            }
-
-                            // Northern & southern faces
-
-                            switch (te.getConnectionType(4)) {
-                                case W, triE -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 2;
-                                        iconZPos = block.TRIPLE_RIGHT_UP_RB;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 1;
-                                        iconZNeg = block.TRIPLE_RIGHT_UP_RB;
-                                    }
-                                }
-                                case E, triW -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 2;
-                                        iconZPos = block.TRIPLE_RIGHT_DOWN_RB;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 1;
-                                        iconZNeg = block.TRIPLE_RIGHT_DOWN_RB;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
                                 default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 2;
-                                        iconZPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 1;
-                                        iconZNeg = block.RIGHT_SIDE;
-                                    }
-                                }
-                                case UW -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_UP_CLEAR;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_UP_CLEAR;
-                                    }
-                                }
-                                case UE -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_UP_ORNATED;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_UP_ORNATED;
-                                    }
-                                }
-                                case DW -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_DOWN_CLEAR;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_DOWN_CLEAR;
-                                    }
-                                }
-                                case DE -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_DOWN_ORNATED;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_DOWN_ORNATED;
-                                    }
-                                }
-                                case EW, CROSS -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 2;
-                                        iconZPos = block.LEFT_CROSS;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 1;
-                                        iconZNeg = block.LEFT_CROSS;
-                                    }
-                                }
-                                case triU -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
-                                    }
-                                }
-                                case triD -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_RIGHT_UP_LB;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_LEFT_UP_RB;
-                                    }
-                                }
-                            }
-
-                            break;
-                        case WEST:
-                            // Lower & upper faces
-                            switch (te.getConnectionType(0)) {
-                                default -> {}
-                                case WS, WN, triE, W -> {
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_LONG;
-                                    }
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TIP;
-                                    }
-                                }
-                                case ES, EN, triW, E -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_LONG;
-                                    }
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TIP;
-                                    }
-                                }
-                                case EW -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_LONG;
-                                    }
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_LONG;
-                                    }
-                                }
-                                case triN -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case triS -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case CROSS -> {
-                                    if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
-                                    }
-                                    if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
-                                    }
                                 }
                             }
 
                             // Eastern & western faces
-                            if (te.neighbourEast) iconXPos = block.CROSS_SECTION;
+                            if (te.neighbourEast) iconXPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourWest) {
                                     renderer.uvRotateSouth = 1;
-                                    iconXPos = block.TOP_TIP;
+                                    iconXPos = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateSouth = 2;
-                                    iconXPos = block.TOP_LONG;
+                                    iconXPos = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
-                            if (te.neighbourWest) iconXNeg = block.CROSS_SECTION;
+                            if (te.neighbourWest) iconXNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourEast) {
                                     renderer.uvRotateNorth = 1;
-                                    iconXNeg = block.BOTTOM_TIP;
+                                    iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateNorth = 2;
-                                    iconXNeg = block.BOTTOM_LONG;
+                                    iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
 
@@ -528,167 +334,167 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
-                                        iconZPos = block.TRIPLE_LEFT_DOWN_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 2;
-                                        iconZNeg = block.TRIPLE_LEFT_DOWN_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                     }
                                 }
                                 case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
-                                        iconZPos = block.TRIPLE_LEFT_UP_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 2;
-                                        iconZNeg = block.TRIPLE_LEFT_UP_LB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 1;
-                                        iconZPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 2;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                     }
                                 }
                                 case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_UP_ORNATED;
+                                        iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_UP_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                 }
                                 case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_UP_CLEAR;
+                                        iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_UP_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                 }
                                 case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_DOWN_ORNATED;
+                                        iconZPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_DOWN_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                 }
                                 case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_DOWN_CLEAR;
+                                        iconZPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_DOWN_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                 }
                                 case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_CROSS;
+                                        iconZPos = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_CROSS;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_RIGHT_UP_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 1;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 2;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                             }
-
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WN, EN, triS, N -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case WS, ES, triN, S -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
@@ -698,189 +504,189 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
-                                        iconXPos = block.TRIPLE_LEFT_DOWN_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.TRIPLE_LEFT_DOWN_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                     }
                                 }
                                 case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
-                                        iconXPos = block.TRIPLE_LEFT_UP_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.TRIPLE_LEFT_UP_LB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 2;
-                                        iconXPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.LEFT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                     }
                                 }
                                 case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_UP_ORNATED;
+                                        iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_UP_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                 }
                                 case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_UP_CLEAR;
+                                        iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_UP_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                 }
                                 case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_DOWN_ORNATED;
+                                        iconXPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_DOWN_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                 }
                                 case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_DOWN_CLEAR;
+                                        iconXPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_DOWN_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                 }
                                 case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_CROSS;
+                                        iconXPos = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_CROSS;
+                                        iconXNeg = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 2;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 1;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            if (te.neighbourSouth) iconZPos = block.CROSS_SECTION;
+                            if (te.neighbourSouth) iconZPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourNorth) {
                                     renderer.uvRotateWest = 2;
-                                    iconZPos = block.TOP_TIP;
+                                    iconZPos = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateWest = 2;
-                                    iconZPos = block.TOP_LONG;
+                                    iconZPos = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
-                            if (te.neighbourNorth) iconZNeg = block.CROSS_SECTION;
+                            if (te.neighbourNorth) iconZNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourSouth) {
                                     renderer.uvRotateEast = 2;
-                                    iconZNeg = block.BOTTOM_TIP;
+                                    iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateEast = 1;
-                                    iconZNeg = block.BOTTOM_LONG;
+                                    iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
-
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WN, EN, triS, N -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case WS, ES, triN, S -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
@@ -890,216 +696,209 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
-                                        iconXPos = block.TRIPLE_RIGHT_UP_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.TRIPLE_RIGHT_UP_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                     }
                                 }
                                 case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
-                                        iconXPos = block.TRIPLE_RIGHT_DOWN_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.TRIPLE_RIGHT_DOWN_RB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 1;
-                                        iconXPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.RIGHT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                     }
                                 }
                                 case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_UP_CLEAR;
+                                        iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_UP_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                 }
                                 case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_UP_ORNATED;
+                                        iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_UP_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                 }
                                 case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_DOWN_CLEAR;
+                                        iconXPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_DOWN_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                 }
                                 case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_DOWN_ORNATED;
+                                        iconXPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_DOWN_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                 }
                                 case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_CROSS;
+                                        iconXPos = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_CROSS;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 1;
+                                        iconXPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 2;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            if (te.neighbourSouth) iconZPos = block.CROSS_SECTION;
+                            if (te.neighbourSouth) iconZPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourNorth) {
                                     renderer.uvRotateWest = 1;
-                                    iconZPos = block.BOTTOM_TIP;
+                                    iconZPos = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateWest = 2;
-                                    iconZPos = block.BOTTOM_LONG;
+                                    iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
-                            if (te.neighbourNorth) iconZNeg = block.CROSS_SECTION;
+                            if (te.neighbourNorth) iconZNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourSouth) {
                                     renderer.uvRotateEast = 1;
-                                    iconZNeg = block.TOP_TIP;
+                                    iconZNeg = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateEast = 2;
-                                    iconZNeg = block.TOP_LONG;
+                                    iconZNeg = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
-
-                            break;
-                    }
-                    break;
-                case UP:
-                    iconYNeg = block.CROSS_SECTION;
-                    iconYPos = block.CROSS_SECTION;
-                    switch (face) {
-                        default:
-                        case EAST:
+                        }
+                        default -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WS, WN, triE, W -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case ES, EN, triW, E -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
                             // Eastern & western faces
-                            if (te.neighbourEast) iconXPos = block.CROSS_SECTION;
+                            if (te.neighbourEast) iconXPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourWest) {
                                     renderer.uvRotateSouth = 2;
-                                    iconXPos = block.BOTTOM_TIP;
+                                    iconXPos = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
-                                    renderer.uvRotateSouth = 2;
-                                    iconXPos = block.BOTTOM_LONG;
+                                    renderer.uvRotateSouth = 1;
+                                    iconXPos = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
-                            if (te.neighbourWest) iconXNeg = block.CROSS_SECTION;
+                            if (te.neighbourWest) iconXNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourEast) {
                                     renderer.uvRotateNorth = 2;
-                                    iconXNeg = block.TOP_TIP;
+                                    iconXNeg = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateNorth = 1;
-                                    iconXNeg = block.TOP_LONG;
+                                    iconXNeg = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
 
@@ -1109,187 +908,193 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
-                                        iconZPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 1;
-                                        iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                     }
                                 }
                                 case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
-                                        iconZPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 1;
-                                        iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 2;
-                                        iconZPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 1;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                     }
                                 }
                                 case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_UP_CLEAR;
+                                        iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_UP_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                 }
                                 case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_UP_ORNATED;
+                                        iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_UP_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                 }
                                 case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_DOWN_CLEAR;
+                                        iconZPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_DOWN_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                 }
                                 case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_DOWN_ORNATED;
+                                        iconZPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_DOWN_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                 }
                                 case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
-                                        iconZPos = block.LEFT_CROSS;
+                                        iconZPos = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 1;
-                                        iconZNeg = block.LEFT_CROSS;
+                                        iconZNeg = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 2;
+                                        iconZPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 1;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                             }
-
-                            break;
-                        case WEST:
+                        }
+                    }
+                }
+                case UP -> {
+                    iconYNeg = BlockTFNagastone2.CROSS_SECTION;
+                    iconYPos = BlockTFNagastone2.CROSS_SECTION;
+                    switch (face) {
+                        case WEST -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WS, WN, triE, W -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case ES, EN, triW, E -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
                             // Eastern & western faces
-                            if (te.neighbourEast) iconXPos = block.CROSS_SECTION;
+                            if (te.neighbourEast) iconXPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourWest) {
                                     renderer.uvRotateSouth = 1;
-                                    iconXPos = block.TOP_TIP;
+                                    iconXPos = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateSouth = 2;
-                                    iconXPos = block.TOP_LONG;
+                                    iconXPos = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
-                            if (te.neighbourWest) iconXNeg = block.CROSS_SECTION;
+                            if (te.neighbourWest) iconXNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourEast) {
                                     renderer.uvRotateNorth = 1;
-                                    iconXNeg = block.BOTTOM_TIP;
+                                    iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateNorth = 1;
-                                    iconXNeg = block.BOTTOM_LONG;
+                                    iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
 
@@ -1299,167 +1104,167 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
-                                        iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 2;
-                                        iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
-                                        iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 2;
-                                        iconZNeg = block.TRIPLE_RIGHT_UP_LB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 1;
-                                        iconZPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 2;
-                                        iconZNeg = block.RIGHT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                 }
                                 case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_UP_ORNATED;
+                                        iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_UP_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                 }
                                 case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_UP_CLEAR;
+                                        iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_UP_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                 }
                                 case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_DOWN_ORNATED;
+                                        iconZPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_DOWN_ORNATED;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                 }
                                 case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_DOWN_CLEAR;
+                                        iconZPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_DOWN_CLEAR;
+                                        iconZNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                 }
                                 case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_CROSS;
+                                        iconZPos = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_CROSS;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                     if (!te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.TRIPLE_RIGHT_UP_LB;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 1;
+                                        iconZPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 2;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                             }
-
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WN, EN, triS, N -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case WS, ES, triN, S -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
@@ -1469,189 +1274,189 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
-                                        iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
-                                        iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.TRIPLE_RIGHT_UP_LB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 2;
-                                        iconXPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 1;
-                                        iconXNeg = block.RIGHT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                 }
                                 case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_UP_ORNATED;
+                                        iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_UP_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                 }
                                 case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_UP_CLEAR;
+                                        iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_UP_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                 }
                                 case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_DOWN_ORNATED;
+                                        iconXPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_DOWN_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                 }
                                 case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_DOWN_CLEAR;
+                                        iconXPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_DOWN_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                 }
                                 case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_CROSS;
+                                        iconXPos = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_CROSS;
+                                        iconXNeg = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 2;
+                                        iconXPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 1;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            if (te.neighbourSouth) iconZPos = block.CROSS_SECTION;
+                            if (te.neighbourSouth) iconZPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourNorth) {
                                     renderer.uvRotateWest = 2;
-                                    iconZPos = block.TOP_TIP;
+                                    iconZPos = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateWest = 2;
-                                    iconZPos = block.TOP_LONG;
+                                    iconZPos = BlockTFNagastone2.TOP_LONG;
                                 }
                             }
-                            if (te.neighbourNorth) iconZNeg = block.CROSS_SECTION;
+                            if (te.neighbourNorth) iconZNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourSouth) {
                                     renderer.uvRotateEast = 2;
-                                    iconZNeg = block.BOTTOM_TIP;
+                                    iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateEast = 2;
-                                    iconZNeg = block.BOTTOM_LONG;
+                                    iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
-
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             switch (te.getConnectionType(0)) {
-                                default -> {}
                                 case WN, EN, triS, N -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TIP;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
                                     }
                                 }
                                 case WS, ES, triN, S -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TIP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                     }
                                 }
                                 case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_LONG;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_LONG;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
                                     }
                                 }
                                 case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
@@ -1661,134 +1466,322 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
-                                        iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                 }
                                 case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
-                                        iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
-                                    }
-                                }
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 1;
-                                        iconXPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 2;
-                                        iconXNeg = block.LEFT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                 }
                                 case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_UP_CLEAR;
+                                        iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_UP_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                     }
                                 }
                                 case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_UP_ORNATED;
+                                        iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_UP_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                     }
                                 }
                                 case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_DOWN_CLEAR;
+                                        iconXPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_DOWN_CLEAR;
+                                        iconXNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                     }
                                 }
                                 case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_DOWN_ORNATED;
+                                        iconXPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_DOWN_ORNATED;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                     }
                                 }
                                 case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_CROSS;
+                                        iconXPos = BlockTFNagastone2.LEFT_CROSS;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_CROSS;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_CROSS;
                                     }
                                 }
                                 case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                     }
                                 }
                                 case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                        iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                     }
                                     if (!te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                        iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 1;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 2;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            if (te.neighbourSouth) iconZPos = block.CROSS_SECTION;
+                            if (te.neighbourSouth) iconZPos = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourUp && te.neighbourDown && te.neighbourNorth) {
                                     renderer.uvRotateWest = 1;
-                                    iconZPos = block.BOTTOM_TIP;
+                                    iconZPos = BlockTFNagastone2.BOTTOM_TIP;
                                 } else {
                                     renderer.uvRotateWest = 1;
-                                    iconZPos = block.BOTTOM_LONG;
+                                    iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                 }
                             }
-                            if (te.neighbourNorth) iconZNeg = block.CROSS_SECTION;
+                            if (te.neighbourNorth) iconZNeg = BlockTFNagastone2.CROSS_SECTION;
                             else {
                                 if (!te.neighbourDown && te.neighbourUp && te.neighbourSouth) {
                                     renderer.uvRotateEast = 1;
-                                    iconZNeg = block.TOP_TIP;
+                                    iconZNeg = BlockTFNagastone2.TOP_TIP;
                                 } else {
                                     renderer.uvRotateEast = 2;
-                                    iconZNeg = block.TOP_LONG;
+                                    iconZNeg = BlockTFNagastone2.TOP_LONG;
+                                }
+                            }
+                        }
+                        default -> {
+                            // Lower & upper faces
+                            switch (te.getConnectionType(0)) {
+                                case WS, WN, triE, W -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                    }
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_TIP;
+                                    }
+                                }
+                                case ES, EN, triW, E -> {
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
+                                    }
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                                    }
+                                }
+                                case EW -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                    }
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        iconYPos = BlockTFNagastone2.TOP_LONG;
+                                    }
+                                }
+                                case triN -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case triS -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case CROSS -> {
+                                    if (!te.neighbourDown && te.neighbourUp) {
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
+                                    }
+                                    if (te.neighbourDown && !te.neighbourUp) {
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
+                                    }
+                                }
+                                default -> {
                                 }
                             }
 
-                            break;
+                            // Eastern & western faces
+                            if (te.neighbourEast) iconXPos = BlockTFNagastone2.CROSS_SECTION;
+                            else {
+                                if (!te.neighbourUp && te.neighbourDown && te.neighbourWest) {
+                                    renderer.uvRotateSouth = 2;
+                                    iconXPos = BlockTFNagastone2.BOTTOM_TIP;
+                                } else {
+                                    renderer.uvRotateSouth = 2;
+                                    iconXPos = BlockTFNagastone2.BOTTOM_LONG;
+                                }
+                            }
+                            if (te.neighbourWest) iconXNeg = BlockTFNagastone2.CROSS_SECTION;
+                            else {
+                                if (!te.neighbourDown && te.neighbourUp && te.neighbourEast) {
+                                    renderer.uvRotateNorth = 2;
+                                    iconXNeg = BlockTFNagastone2.TOP_TIP;
+                                } else {
+                                    renderer.uvRotateNorth = 1;
+                                    iconXNeg = BlockTFNagastone2.TOP_LONG;
+                                }
+                            }
+
+                            // Northern & southern faces
+
+                            switch (te.getConnectionType(4)) {
+                                case W, triE -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 2;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 1;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                }
+                                case E, triW -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 2;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 1;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                    }
+                                }
+                                case UW -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
+                                    }
+                                }
+                                case UE -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
+                                    }
+                                }
+                                case DW -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
+                                    }
+                                }
+                                case DE -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
+                                    }
+                                }
+                                case EW, CROSS -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 2;
+                                        iconZPos = BlockTFNagastone2.LEFT_CROSS;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 1;
+                                        iconZNeg = BlockTFNagastone2.LEFT_CROSS;
+                                    }
+                                }
+                                case triU -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                    }
+                                }
+                                case triD -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 2;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 1;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                }
+                            }
+                        }
                     }
-                    break;
-                default:
-                case SIDE:
-                    iconYNeg = block.BOTTOM_LONG;
-                    iconYPos = block.TOP_LONG;
+                }
+                default -> {
+                    iconYNeg = BlockTFNagastone2.BOTTOM_LONG;
+                    iconYPos = BlockTFNagastone2.TOP_LONG;
                     TileEntityTFNagastone upperTE = null;
                     Direction upperDirection = null;
                     Yaw upperFacing = null;
@@ -1808,538 +1801,106 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                         lowerFacing = block.facingFromMeta(lowerMeta);
                     }
                     switch (face) {
-                        default:
-                        case EAST:
+                        case WEST -> {
                             // Lower & upper faces
-                            renderer.uvRotateBottom = 3;
-                            renderer.uvRotateTop = 3;
+                            renderer.uvRotateBottom = 0;
+                            renderer.uvRotateTop = 0;
                             switch (te.getConnectionType(0)) {
-                                default -> {
-                                    if (!(te.neighbourEast && te.neighbourWest)) {
-                                        if (te.neighbourUp && !te.neighbourDown) {
-                                            if (upperFacing == Yaw.EAST) {
-                                                if (te.neighbourEast) {
-                                                    renderer.uvRotateBottom = 0;
-                                                    iconYNeg = block.BOTTOM_TIP;
-                                                }
-                                                if (te.neighbourWest) renderer.uvRotateBottom = 3;
-                                            } else {
-                                                if (te.neighbourEast) {
-                                                    renderer.uvRotateBottom = 3;
-                                                }
-                                                if (te.neighbourWest) {
-                                                    renderer.uvRotateBottom = 3;
-                                                    iconYNeg = block.BOTTOM_TIP;
-                                                }
-                                            }
-                                        }
-                                        if (!te.neighbourUp && te.neighbourDown) {
-                                            if (lowerFacing == Yaw.EAST) {
-                                                if (te.neighbourEast) {
-                                                    renderer.uvRotateTop = 3;
-                                                }
-                                                if (te.neighbourWest) {
-                                                    renderer.uvRotateTop = 3;
-                                                    iconYPos = block.TOP_TIP;
-                                                }
-                                            } else {
-                                                if (te.neighbourEast) {
-                                                    renderer.uvRotateTop = 0;
-                                                    iconYPos = block.TOP_TIP;
-                                                }
-                                                if (te.neighbourWest) {
-                                                    renderer.uvRotateTop = 0;
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
                                 case N, triS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
                                     }
                                 }
                                 case S, triN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
                                     }
                                 }
                                 case WS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_ANGLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
                                     }
                                 }
                                 case ES -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_ANGLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
                                     }
                                 }
                                 case WN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_ANGLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
                                     }
                                 }
                                 case EN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_ANGLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
                                     }
                                 }
                                 case triW -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case triE -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
                                     }
                                     if (!te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
                                     }
                                 }
                                 case NS, CROSS -> {
                                     if (!te.neighbourDown) {
-                                        iconYNeg = block.BOTTOM_CROSS;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
                                     }
                                     if (!te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                            }
-
-                            // Eastern & western faces
-                            iconXPos = block.CROSS_SECTION;
-                            iconXNeg = block.CROSS_SECTION;
-
-                            switch (te.getConnectionType(2)) {
-                                default -> {}
-                                case UN, DN, N -> {
-                                    if (!te.neighbourEast && te.neighbourWest) {
-                                        renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_SIDE;
-                                    }
-                                    if (te.neighbourEast && !te.neighbourWest) {
-                                        renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_SIDE;
-                                    }
-                                }
-                                case US, DS, S -> {
-                                    if (!te.neighbourEast && te.neighbourWest) {
-                                        renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_SIDE;
-                                    }
-                                    if (te.neighbourEast && !te.neighbourWest) {
-                                        renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_SIDE;
-                                    }
-                                }
-                                case triN, triS, CROSS, UD -> {
-                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 2;
-                                            iconXPos = block.BOTTOM_LONG;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_LONG;
-                                        }
-                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_LONG;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.BOTTOM_LONG;
-                                        }
-                                    } else {
-                                        if (upperFacing == Yaw.EAST) {
-                                            if (!te.neighbourEast && te.neighbourWest) {
-                                                renderer.uvRotateSouth = 2;
-                                                iconXPos = block.BOTTOM_LONG;
-                                            }
-                                            if (te.neighbourEast && !te.neighbourWest) {
-                                                renderer.uvRotateNorth = 2;
-                                                iconXNeg = block.TOP_TIP;
-                                            }
-                                        } else {
-                                            if (!te.neighbourEast && te.neighbourWest) {
-                                                renderer.uvRotateSouth = 1;
-                                                iconXPos = block.TOP_TIP;
-                                            }
-                                            if (te.neighbourEast && !te.neighbourWest) {
-                                                renderer.uvRotateNorth = 2;
-                                                iconXNeg = block.BOTTOM_LONG;
-                                            }
-                                        }
-                                    }
-                                }
-                                case U -> {
-                                    if (upperFacing == Yaw.EAST) {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 2;
-                                            iconXPos = block.BOTTOM_LONG;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_TIP;
-                                        }
-                                    } else {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_TIP;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.BOTTOM_LONG;
-                                        }
-                                    }
-                                }
-                                case D -> {
-                                    if (lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 2;
-                                            iconXPos = block.BOTTOM_TIP;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_LONG;
-                                        }
-                                    } else {
-                                        if (!te.neighbourEast && te.neighbourWest) {
-                                            renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_LONG;
-                                        }
-                                        if (te.neighbourEast && !te.neighbourWest) {
-                                            renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.BOTTOM_TIP;
-                                        }
-                                    }
-                                }
-                                case triU, triD, NS -> {
-                                    if (!te.neighbourEast && te.neighbourWest) {
-                                        renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_SIDE;
-                                    }
-                                    if (te.neighbourEast && !te.neighbourWest) {
-                                        renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_SIDE;
-                                    }
-                                }
-                            }
-
-                            // Northern & southern faces
-                            switch (te.getConnectionType(4)) {
-                                default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_SIDE;
-                                    }
-                                }
-                                case triE -> {
-                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 2;
-                                            iconZPos = block.TRIPLE_LEFT_UP_RB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TRIPLE_LEFT_UP_RB;
-                                        }
-                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 1;
-                                            iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
-                                        }
-                                    } else {
-                                        if (upperFacing == Yaw.EAST) {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.LEFT_UP_CLEAR;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.RIGHT_UP_CLEAR;
-                                            }
-                                        } else {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.LEFT_UP_ORNATED;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.RIGHT_UP_ORNATED;
-                                            }
-                                        }
-                                    }
-                                }
-                                case UW -> {
-                                    if (upperFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_UP_CLEAR;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_UP_CLEAR;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_UP_ORNATED;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_UP_ORNATED;
-                                        }
-                                    }
-                                }
-                                case triW -> {
-                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 2;
-                                            iconZPos = block.TRIPLE_LEFT_DOWN_RB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
-                                        }
-                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 1;
-                                            iconZPos = block.TRIPLE_RIGHT_UP_LB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TRIPLE_RIGHT_UP_LB;
-                                        }
-                                    } else {
-                                        if (upperFacing == Yaw.EAST) {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.RIGHT_UP_ORNATED;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.LEFT_UP_ORNATED;
-                                            }
-                                        } else {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.RIGHT_UP_CLEAR;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.LEFT_UP_CLEAR;
-                                            }
-                                        }
-                                    }
-                                }
-                                case UE -> {
-                                    if (upperFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_UP_ORNATED;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_UP_ORNATED;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_UP_CLEAR;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_UP_CLEAR;
-                                        }
-                                    }
-                                }
-                                case DW -> {
-                                    if (lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_DOWN_CLEAR;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_DOWN_CLEAR;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_DOWN_ORNATED;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_DOWN_ORNATED;
-                                        }
-                                    }
-                                }
-                                case DE -> {
-                                    if (lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_DOWN_ORNATED;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_DOWN_ORNATED;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_DOWN_CLEAR;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_DOWN_CLEAR;
-                                        }
-                                    }
-                                }
-                                case UD, CROSS -> {
-                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 2;
-                                            iconZPos = block.LEFT_CROSS;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 1;
-                                            iconZNeg = block.LEFT_CROSS;
-                                        }
-                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 1;
-                                            iconZPos = block.RIGHT_CROSS;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 2;
-                                            iconZNeg = block.RIGHT_CROSS;
-                                        }
-                                    } else {
-                                        if (upperFacing == Yaw.EAST) {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.TRIPLE_LEFT_UP_LB;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.TRIPLE_RIGHT_UP_RB;
-                                            }
-                                        } else {
-                                            if (!te.neighbourSouth) {
-                                                renderer.uvRotateWest = 0;
-                                                iconZPos = block.TRIPLE_LEFT_UP_RB;
-                                            }
-                                            if (!te.neighbourNorth) {
-                                                renderer.uvRotateEast = 0;
-                                                iconZNeg = block.TRIPLE_RIGHT_UP_LB;
-                                            }
-                                        }
-                                    }
-                                }
-                                case U, triD -> {
-                                    if (upperFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_LEFT_UP_LB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_RIGHT_UP_RB;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_LEFT_UP_RB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_RIGHT_UP_LB;
-                                        }
-                                    }
-                                }
-                                case D, triU -> {
-                                    if (lowerFacing == Yaw.EAST) {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_LEFT_DOWN_LB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_RIGHT_DOWN_RB;
-                                        }
-                                    } else {
-                                        if (!te.neighbourSouth) {
-                                            renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_LEFT_DOWN_RB;
-                                        }
-                                        if (!te.neighbourNorth) {
-                                            renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        case WEST:
-                            // Lower & upper faces
-                            renderer.uvRotateBottom = 0;
-                            renderer.uvRotateTop = 0;
-                            switch (te.getConnectionType(0)) {
                                 default -> {
                                     if (!(te.neighbourEast && te.neighbourWest)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.EAST) {
                                                 if (te.neighbourEast) {
                                                     renderer.uvRotateBottom = 0;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                                 if (te.neighbourWest) renderer.uvRotateBottom = 0;
                                             } else {
@@ -2348,7 +1909,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                                 }
                                                 if (te.neighbourWest) {
                                                     renderer.uvRotateBottom = 3;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                             }
                                         }
@@ -2359,12 +1920,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                                 }
                                                 if (te.neighbourWest) {
                                                     renderer.uvRotateTop = 3;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                             } else {
                                                 if (te.neighbourEast) {
                                                     renderer.uvRotateTop = 0;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                                 if (te.neighbourWest) {
                                                     renderer.uvRotateTop = 0;
@@ -2373,159 +1934,70 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         }
                                     }
                                 }
-                                case N, triS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case S, triN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case WS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case ES -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case WN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case EN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case triW -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case triE -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case NS, CROSS -> {
-                                    if (!te.neighbourDown) {
-                                        iconYNeg = block.BOTTOM_CROSS;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
-                                    }
-                                }
                             }
 
                             // Eastern & western faces
-                            iconXPos = block.CROSS_SECTION;
-                            iconXNeg = block.CROSS_SECTION;
+                            iconXPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconXNeg = BlockTFNagastone2.CROSS_SECTION;
 
                             switch (te.getConnectionType(2)) {
-                                default -> {}
                                 case UN, DN, N -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_SIDE;
+                                        iconXPos = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                     if (te.neighbourEast && !te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                                 case US, DS, S -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_SIDE;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourEast && !te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                                 case triN, triS, CROSS, UD -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.BOTTOM_LONG;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_LONG;
+                                            iconXNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_LONG;
+                                            iconXPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.BOTTOM_LONG;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.EAST) {
                                             if (!te.neighbourEast && te.neighbourWest) {
                                                 renderer.uvRotateSouth = 1;
-                                                iconXPos = block.BOTTOM_LONG;
+                                                iconXPos = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                             if (te.neighbourEast && !te.neighbourWest) {
                                                 renderer.uvRotateNorth = 2;
-                                                iconXNeg = block.TOP_TIP;
+                                                iconXNeg = BlockTFNagastone2.TOP_TIP;
                                             }
                                         } else {
                                             if (!te.neighbourEast && te.neighbourWest) {
                                                 renderer.uvRotateSouth = 1;
-                                                iconXPos = block.TOP_TIP;
+                                                iconXPos = BlockTFNagastone2.TOP_TIP;
                                             }
                                             if (te.neighbourEast && !te.neighbourWest) {
                                                 renderer.uvRotateNorth = 1;
-                                                iconXNeg = block.BOTTOM_LONG;
+                                                iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                         }
                                     }
@@ -2534,20 +2006,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.BOTTOM_LONG;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_TIP;
+                                            iconXNeg = BlockTFNagastone2.TOP_TIP;
                                         }
                                     } else {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_TIP;
+                                            iconXPos = BlockTFNagastone2.TOP_TIP;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.BOTTOM_LONG;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     }
                                 }
@@ -2555,84 +2027,76 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.BOTTOM_TIP;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TOP_LONG;
+                                            iconXNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TOP_LONG;
+                                            iconXPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourEast && !te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.BOTTOM_TIP;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                     }
                                 }
                                 case triU, triD, NS -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_SIDE;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourEast && !te.neighbourWest) {
                                         renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_SIDE;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
+                                }
+                                default -> {
                                 }
                             }
 
                             // Northern & southern faces
                             switch (te.getConnectionType(4)) {
-                                default -> {
-                                    if (!te.neighbourSouth) {
-                                        renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourNorth) {
-                                        renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_SIDE;
-                                    }
-                                }
                                 case triE -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TRIPLE_LEFT_UP_RB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.EAST) {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.LEFT_UP_CLEAR;
+                                                iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.RIGHT_UP_CLEAR;
+                                                iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                         } else {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.LEFT_UP_ORNATED;
+                                                iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.RIGHT_UP_ORNATED;
+                                                iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                         }
                                     }
@@ -2641,20 +2105,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_UP_CLEAR;
+                                            iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_UP_CLEAR;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_UP_ORNATED;
+                                            iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_UP_ORNATED;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                     }
                                 }
@@ -2662,39 +2126,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.EAST) {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.RIGHT_UP_ORNATED;
+                                                iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.LEFT_UP_ORNATED;
+                                                iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                         } else {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.RIGHT_UP_CLEAR;
+                                                iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.LEFT_UP_CLEAR;
+                                                iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                         }
                                     }
@@ -2703,20 +2167,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_UP_ORNATED;
+                                            iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_UP_ORNATED;
+                                            iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_UP_CLEAR;
+                                            iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_UP_CLEAR;
+                                            iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                     }
                                 }
@@ -2724,20 +2188,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_DOWN_CLEAR;
+                                            iconZPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_DOWN_CLEAR;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.LEFT_DOWN_ORNATED;
+                                            iconZPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.RIGHT_DOWN_ORNATED;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                     }
                                 }
@@ -2745,20 +2209,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_DOWN_ORNATED;
+                                            iconZPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_DOWN_ORNATED;
+                                            iconZNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.RIGHT_DOWN_CLEAR;
+                                            iconZPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.LEFT_DOWN_CLEAR;
+                                            iconZNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                     }
                                 }
@@ -2766,39 +2230,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.LEFT_CROSS;
+                                            iconZPos = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.LEFT_CROSS;
+                                            iconZNeg = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.RIGHT_CROSS;
+                                            iconZPos = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.RIGHT_CROSS;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.EAST) {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                                iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                                iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                             }
                                         } else {
                                             if (!te.neighbourSouth) {
                                                 renderer.uvRotateWest = 0;
-                                                iconZPos = block.TRIPLE_RIGHT_UP_RB;
+                                                iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                             }
                                             if (!te.neighbourNorth) {
                                                 renderer.uvRotateEast = 0;
-                                                iconZNeg = block.TRIPLE_LEFT_UP_LB;
+                                                iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                             }
                                         }
                                     }
@@ -2807,20 +2271,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_RIGHT_UP_RB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_LEFT_UP_LB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                         }
                                     }
                                 }
@@ -2828,37 +2292,135 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                     } else {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
-                                            iconZPos = block.TRIPLE_RIGHT_DOWN_RB;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                         }
                                         if (!te.neighbourNorth) {
                                             renderer.uvRotateEast = 0;
-                                            iconZNeg = block.TRIPLE_LEFT_DOWN_LB;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                         }
                                     }
                                 }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                }
                             }
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 2;
                             renderer.uvRotateTop = 2;
                             switch (te.getConnectionType(0)) {
+                                case W, triE -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case E, triW -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case WS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case ES -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case WN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case EN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case triN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case triS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case EW, CROSS -> {
+                                    if (!te.neighbourDown) {
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
+                                    }
+                                }
                                 default -> {
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.SOUTH) {
                                                 if (te.neighbourSouth) {
                                                     renderer.uvRotateBottom = 2;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                                 if (te.neighbourNorth) renderer.uvRotateBottom = 2;
                                             } else {
@@ -2867,7 +2429,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                                 }
                                                 if (te.neighbourNorth) {
                                                     renderer.uvRotateBottom = 1;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                             }
                                         }
@@ -2878,12 +2440,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                                 }
                                                 if (te.neighbourNorth) {
                                                     renderer.uvRotateTop = 2;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                             } else {
                                                 if (te.neighbourSouth) {
                                                     renderer.uvRotateTop = 1;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                                 if (te.neighbourNorth) {
                                                     renderer.uvRotateTop = 2;
@@ -2892,145 +2454,47 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         }
                                     }
                                 }
-                                case W, triE -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case E, triW -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case WS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case ES -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case WN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case EN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case triN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case triS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case EW, CROSS -> {
-                                    if (!te.neighbourDown) {
-                                        iconYNeg = block.BOTTOM_CROSS;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
-                                    }
-                                }
                             }
 
                             // Eastern & western faces
                             switch (te.getConnectionType(2)) {
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 0;
-                                        iconXPos = block.LEFT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.RIGHT_SIDE;
-                                    }
-                                }
                                 case triS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.RIGHT_UP_CLEAR;
+                                                iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.LEFT_UP_CLEAR;
+                                                iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.RIGHT_UP_ORNATED;
+                                                iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.LEFT_UP_ORNATED;
+                                                iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                         }
                                     }
@@ -3039,20 +2503,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_UP_CLEAR;
+                                            iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_UP_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_UP_ORNATED;
+                                            iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_UP_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                     }
                                 }
@@ -3060,39 +2524,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.LEFT_UP_ORNATED;
+                                                iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.RIGHT_UP_ORNATED;
+                                                iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.LEFT_UP_CLEAR;
+                                                iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.RIGHT_UP_CLEAR;
+                                                iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                         }
                                     }
@@ -3101,20 +2565,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_UP_ORNATED;
+                                            iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_UP_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_UP_CLEAR;
+                                            iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_UP_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                     }
                                 }
@@ -3122,20 +2586,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_DOWN_CLEAR;
+                                            iconXPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_DOWN_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_DOWN_ORNATED;
+                                            iconXPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_DOWN_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                     }
                                 }
@@ -3143,20 +2607,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_DOWN_ORNATED;
+                                            iconXPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_DOWN_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_DOWN_CLEAR;
+                                            iconXPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_DOWN_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                     }
                                 }
@@ -3164,39 +2628,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.LEFT_CROSS;
+                                            iconXPos = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.LEFT_CROSS;
+                                            iconXNeg = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.RIGHT_CROSS;
+                                            iconXPos = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.RIGHT_CROSS;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                                iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                                iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.TRIPLE_LEFT_UP_LB;
+                                                iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.TRIPLE_RIGHT_UP_RB;
+                                                iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                             }
                                         }
                                     }
@@ -3205,20 +2669,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_LEFT_UP_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_RIGHT_UP_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                         }
                                     }
                                 }
@@ -3226,88 +2690,97 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_LEFT_DOWN_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_RIGHT_DOWN_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                         }
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 0;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 0;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            iconZPos = block.CROSS_SECTION;
-                            iconZNeg = block.CROSS_SECTION;
+                            iconZPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconZNeg = BlockTFNagastone2.CROSS_SECTION;
 
                             switch (te.getConnectionType(4)) {
-                                default -> {}
                                 case UW, DW, W -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_SIDE;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                                 case UE, DE, E -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_SIDE;
+                                        iconZPos = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                                 case triW, triE, CROSS, UD -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.BOTTOM_LONG;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TOP_LONG;
+                                            iconZNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.TOP_LONG;
+                                            iconZPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.BOTTOM_LONG;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourSouth && te.neighbourNorth) {
                                                 renderer.uvRotateWest = 2;
-                                                iconZPos = block.BOTTOM_LONG;
+                                                iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                             if (te.neighbourSouth && !te.neighbourNorth) {
                                                 renderer.uvRotateEast = 1;
-                                                iconZNeg = block.TOP_TIP;
+                                                iconZNeg = BlockTFNagastone2.TOP_TIP;
                                             }
                                         } else {
                                             if (!te.neighbourSouth && te.neighbourNorth) {
                                                 renderer.uvRotateWest = 2;
-                                                iconZPos = block.TOP_TIP;
+                                                iconZPos = BlockTFNagastone2.TOP_TIP;
                                             }
                                             if (te.neighbourSouth && !te.neighbourNorth) {
                                                 renderer.uvRotateEast = 2;
-                                                iconZNeg = block.BOTTOM_LONG;
+                                                iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                         }
                                     }
@@ -3316,20 +2789,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.BOTTOM_LONG;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TOP_TIP;
+                                            iconZNeg = BlockTFNagastone2.TOP_TIP;
                                         }
                                     } else {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TOP_TIP;
+                                            iconZPos = BlockTFNagastone2.TOP_TIP;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.BOTTOM_LONG;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     }
                                 }
@@ -3337,52 +2810,142 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.BOTTOM_TIP;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TOP_LONG;
+                                            iconZNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TOP_LONG;
+                                            iconZPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.BOTTOM_TIP;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                     }
                                 }
                                 case triU, triD, EW -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_SIDE;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
+                                default -> {
+                                }
                             }
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 1;
                             renderer.uvRotateTop = 1;
                             switch (te.getConnectionType(0)) {
+                                case W, triE -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case E, triW -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case WS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case ES -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case WN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case EN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case triN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case triS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case EW, CROSS -> {
+                                    if (!te.neighbourDown) {
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
+                                    }
+                                }
                                 default -> {
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.SOUTH) {
                                                 if (te.neighbourSouth) {
                                                     renderer.uvRotateBottom = 2;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                             } else {
                                                 if (te.neighbourNorth) {
                                                     renderer.uvRotateBottom = 1;
-                                                    iconYNeg = block.BOTTOM_TIP;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
                                                 }
                                             }
                                         }
@@ -3390,156 +2953,58 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             if (lowerFacing == Yaw.SOUTH) {
                                                 if (te.neighbourNorth) {
                                                     renderer.uvRotateTop = 2;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                             } else {
                                                 if (te.neighbourSouth) {
                                                     renderer.uvRotateTop = 1;
-                                                    iconYPos = block.TOP_TIP;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
                                                 }
                                             }
                                         }
-                                    }
-                                }
-                                case W, triE -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case E, triW -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_TRIPLE_DOWN;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_TRIPLE_DOWN;
-                                    }
-                                }
-                                case WS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 1;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 2;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case ES -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case WN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case EN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 2;
-                                        iconYNeg = block.BOTTOM_ANGLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 1;
-                                        iconYPos = block.TOP_ANGLE_UP;
-                                    }
-                                }
-                                case triN -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 3;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 3;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case triS -> {
-                                    if (!te.neighbourDown) {
-                                        renderer.uvRotateBottom = 0;
-                                        iconYNeg = block.BOTTOM_TRIPLE_UP;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        renderer.uvRotateTop = 0;
-                                        iconYPos = block.TOP_TRIPLE_UP;
-                                    }
-                                }
-                                case EW, CROSS -> {
-                                    if (!te.neighbourDown) {
-                                        iconYNeg = block.BOTTOM_CROSS;
-                                    }
-                                    if (!te.neighbourUp) {
-                                        iconYPos = block.TOP_CROSS;
                                     }
                                 }
                             }
 
                             // Eastern & western faces
                             switch (te.getConnectionType(2)) {
-                                default -> {
-                                    if (!te.neighbourEast) {
-                                        renderer.uvRotateSouth = 0;
-                                        iconXPos = block.RIGHT_SIDE;
-                                    }
-                                    if (!te.neighbourWest) {
-                                        renderer.uvRotateNorth = 0;
-                                        iconXNeg = block.LEFT_SIDE;
-                                    }
-                                }
                                 case triS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.RIGHT_UP_CLEAR;
+                                                iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.LEFT_UP_CLEAR;
+                                                iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.RIGHT_UP_ORNATED;
+                                                iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.LEFT_UP_ORNATED;
+                                                iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                         }
                                     }
@@ -3548,20 +3013,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_UP_CLEAR;
+                                            iconXPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_UP_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_UP_ORNATED;
+                                            iconXPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_UP_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                     }
                                 }
@@ -3569,39 +3034,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.LEFT_UP_ORNATED;
+                                                iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.RIGHT_UP_ORNATED;
+                                                iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.LEFT_UP_CLEAR;
+                                                iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.RIGHT_UP_CLEAR;
+                                                iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                             }
                                         }
                                     }
@@ -3610,20 +3075,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_UP_ORNATED;
+                                            iconXPos = BlockTFNagastone2.LEFT_UP_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_UP_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_UP_CLEAR;
+                                            iconXPos = BlockTFNagastone2.LEFT_UP_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_UP_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
                                         }
                                     }
                                 }
@@ -3631,20 +3096,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_DOWN_CLEAR;
+                                            iconXPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_DOWN_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.RIGHT_DOWN_ORNATED;
+                                            iconXPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.LEFT_DOWN_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                     }
                                 }
@@ -3652,20 +3117,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_DOWN_ORNATED;
+                                            iconXPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_DOWN_ORNATED;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.LEFT_DOWN_CLEAR;
+                                            iconXPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.RIGHT_DOWN_CLEAR;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
                                         }
                                     }
                                 }
@@ -3673,39 +3138,39 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
-                                            iconXPos = block.LEFT_CROSS;
+                                            iconXPos = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 2;
-                                            iconXNeg = block.LEFT_CROSS;
+                                            iconXNeg = BlockTFNagastone2.LEFT_CROSS;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
-                                            iconXPos = block.RIGHT_CROSS;
+                                            iconXPos = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 1;
-                                            iconXNeg = block.RIGHT_CROSS;
+                                            iconXNeg = BlockTFNagastone2.RIGHT_CROSS;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.TRIPLE_RIGHT_UP_RB;
+                                                iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.TRIPLE_LEFT_UP_LB;
+                                                iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                             }
                                         } else {
                                             if (!te.neighbourEast) {
                                                 renderer.uvRotateSouth = 0;
-                                                iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                                iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                             }
                                             if (!te.neighbourWest) {
                                                 renderer.uvRotateNorth = 0;
-                                                iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                                iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                             }
                                         }
                                     }
@@ -3714,20 +3179,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_RIGHT_UP_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_LEFT_UP_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
                                         }
                                     }
                                 }
@@ -3735,88 +3200,97 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_RIGHT_DOWN_RB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_LEFT_DOWN_LB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
                                         }
                                     } else {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
-                                            iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
+                                            iconXPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                         if (!te.neighbourWest) {
                                             renderer.uvRotateNorth = 0;
-                                            iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
+                                            iconXNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
                                         }
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourEast) {
+                                        renderer.uvRotateSouth = 0;
+                                        iconXPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (!te.neighbourWest) {
+                                        renderer.uvRotateNorth = 0;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                             }
 
                             // Northern & southern faces
-                            iconZPos = block.CROSS_SECTION;
-                            iconZNeg = block.CROSS_SECTION;
+                            iconZPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconZNeg = BlockTFNagastone2.CROSS_SECTION;
 
                             switch (te.getConnectionType(4)) {
-                                default -> {}
                                 case UW, DW, W -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.RIGHT_SIDE;
+                                        iconZPos = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.RIGHT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
                                 case UE, DE, E -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_SIDE;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
                                 case triW, triE, CROSS, UD -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.BOTTOM_LONG;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TOP_LONG;
+                                            iconZNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TOP_LONG;
+                                            iconZPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.BOTTOM_LONG;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     } else {
                                         if (upperFacing == Yaw.SOUTH) {
                                             if (!te.neighbourSouth && te.neighbourNorth) {
                                                 renderer.uvRotateWest = 1;
-                                                iconZPos = block.BOTTOM_LONG;
+                                                iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                             if (te.neighbourSouth && !te.neighbourNorth) {
                                                 renderer.uvRotateEast = 1;
-                                                iconZNeg = block.TOP_TIP;
+                                                iconZNeg = BlockTFNagastone2.TOP_TIP;
                                             }
                                         } else {
                                             if (!te.neighbourSouth && te.neighbourNorth) {
                                                 renderer.uvRotateWest = 2;
-                                                iconZPos = block.TOP_TIP;
+                                                iconZPos = BlockTFNagastone2.TOP_TIP;
                                             }
                                             if (te.neighbourSouth && !te.neighbourNorth) {
                                                 renderer.uvRotateEast = 1;
-                                                iconZNeg = block.BOTTOM_LONG;
+                                                iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                             }
                                         }
                                     }
@@ -3825,20 +3299,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.BOTTOM_LONG;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.TOP_TIP;
+                                            iconZNeg = BlockTFNagastone2.TOP_TIP;
                                         }
                                     } else {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
-                                            iconZPos = block.TOP_TIP;
+                                            iconZPos = BlockTFNagastone2.TOP_TIP;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 1;
-                                            iconZNeg = block.BOTTOM_LONG;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_LONG;
                                         }
                                     }
                                 }
@@ -3846,37 +3320,559 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.BOTTOM_TIP;
+                                            iconZPos = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.TOP_LONG;
+                                            iconZNeg = BlockTFNagastone2.TOP_LONG;
                                         }
                                     } else {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
-                                            iconZPos = block.TOP_LONG;
+                                            iconZPos = BlockTFNagastone2.TOP_LONG;
                                         }
                                         if (te.neighbourSouth && !te.neighbourNorth) {
                                             renderer.uvRotateEast = 2;
-                                            iconZNeg = block.BOTTOM_TIP;
+                                            iconZNeg = BlockTFNagastone2.BOTTOM_TIP;
                                         }
                                     }
                                 }
                                 case triU, triD, EW -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
-                                        iconZPos = block.LEFT_SIDE;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                     if (te.neighbourSouth && !te.neighbourNorth) {
                                         renderer.uvRotateEast = 0;
-                                        iconZNeg = block.LEFT_SIDE;
+                                        iconZNeg = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                }
+                                default -> {
+                                }
+                            }
+                        }
+                        default -> {
+                            // Lower & upper faces
+                            renderer.uvRotateBottom = 3;
+                            renderer.uvRotateTop = 3;
+                            switch (te.getConnectionType(0)) {
+                                case N, triS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case S, triN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_DOWN;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_DOWN;
+                                    }
+                                }
+                                case WS -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case ES -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 3;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 3;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case WN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 0;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 0;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case EN -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_ANGLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_ANGLE_UP;
+                                    }
+                                }
+                                case triW -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 2;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 1;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case triE -> {
+                                    if (!te.neighbourDown) {
+                                        renderer.uvRotateBottom = 1;
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_TRIPLE_UP;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        renderer.uvRotateTop = 2;
+                                        iconYPos = BlockTFNagastone2.TOP_TRIPLE_UP;
+                                    }
+                                }
+                                case NS, CROSS -> {
+                                    if (!te.neighbourDown) {
+                                        iconYNeg = BlockTFNagastone2.BOTTOM_CROSS;
+                                    }
+                                    if (!te.neighbourUp) {
+                                        iconYPos = BlockTFNagastone2.TOP_CROSS;
+                                    }
+                                }
+                                default -> {
+                                    if (!(te.neighbourEast && te.neighbourWest)) {
+                                        if (te.neighbourUp && !te.neighbourDown) {
+                                            if (upperFacing == Yaw.EAST) {
+                                                if (te.neighbourEast) {
+                                                    renderer.uvRotateBottom = 0;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                                                }
+                                                if (te.neighbourWest) renderer.uvRotateBottom = 3;
+                                            } else {
+                                                if (te.neighbourEast) {
+                                                    renderer.uvRotateBottom = 3;
+                                                }
+                                                if (te.neighbourWest) {
+                                                    renderer.uvRotateBottom = 3;
+                                                    iconYNeg = BlockTFNagastone2.BOTTOM_TIP;
+                                                }
+                                            }
+                                        }
+                                        if (!te.neighbourUp && te.neighbourDown) {
+                                            if (lowerFacing == Yaw.EAST) {
+                                                if (te.neighbourEast) {
+                                                    renderer.uvRotateTop = 3;
+                                                }
+                                                if (te.neighbourWest) {
+                                                    renderer.uvRotateTop = 3;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
+                                                }
+                                            } else {
+                                                if (te.neighbourEast) {
+                                                    renderer.uvRotateTop = 0;
+                                                    iconYPos = BlockTFNagastone2.TOP_TIP;
+                                                }
+                                                if (te.neighbourWest) {
+                                                    renderer.uvRotateTop = 0;
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }
-                            break;
+
+                            // Eastern & western faces
+                            iconXPos = BlockTFNagastone2.CROSS_SECTION;
+                            iconXNeg = BlockTFNagastone2.CROSS_SECTION;
+
+                            switch (te.getConnectionType(2)) {
+                                case UN, DN, N -> {
+                                    if (!te.neighbourEast && te.neighbourWest) {
+                                        renderer.uvRotateSouth = 0;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (te.neighbourEast && !te.neighbourWest) {
+                                        renderer.uvRotateNorth = 0;
+                                        iconXNeg = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                }
+                                case US, DS, S -> {
+                                    if (!te.neighbourEast && te.neighbourWest) {
+                                        renderer.uvRotateSouth = 0;
+                                        iconXPos = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                    if (te.neighbourEast && !te.neighbourWest) {
+                                        renderer.uvRotateNorth = 0;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                }
+                                case triN, triS, CROSS, UD -> {
+                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 2;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_LONG;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 2;
+                                            iconXNeg = BlockTFNagastone2.TOP_LONG;
+                                        }
+                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 1;
+                                            iconXPos = BlockTFNagastone2.TOP_LONG;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 1;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                        }
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 2;
+                                                iconXPos = BlockTFNagastone2.BOTTOM_LONG;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 2;
+                                                iconXNeg = BlockTFNagastone2.TOP_TIP;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 1;
+                                                iconXPos = BlockTFNagastone2.TOP_TIP;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 2;
+                                                iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                            }
+                                        }
+                                    }
+                                }
+                                case U -> {
+                                    if (upperFacing == Yaw.EAST) {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 2;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_LONG;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 2;
+                                            iconXNeg = BlockTFNagastone2.TOP_TIP;
+                                        }
+                                    } else {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 1;
+                                            iconXPos = BlockTFNagastone2.TOP_TIP;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 2;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_LONG;
+                                        }
+                                    }
+                                }
+                                case D -> {
+                                    if (lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 2;
+                                            iconXPos = BlockTFNagastone2.BOTTOM_TIP;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 2;
+                                            iconXNeg = BlockTFNagastone2.TOP_LONG;
+                                        }
+                                    } else {
+                                        if (!te.neighbourEast && te.neighbourWest) {
+                                            renderer.uvRotateSouth = 1;
+                                            iconXPos = BlockTFNagastone2.TOP_LONG;
+                                        }
+                                        if (te.neighbourEast && !te.neighbourWest) {
+                                            renderer.uvRotateNorth = 1;
+                                            iconXNeg = BlockTFNagastone2.BOTTOM_TIP;
+                                        }
+                                    }
+                                }
+                                case triU, triD, NS -> {
+                                    if (!te.neighbourEast && te.neighbourWest) {
+                                        renderer.uvRotateSouth = 0;
+                                        iconXPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (te.neighbourEast && !te.neighbourWest) {
+                                        renderer.uvRotateNorth = 0;
+                                        iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                }
+                                default -> {
+                                }
+                            }
+
+                            // Northern & southern faces
+                            switch (te.getConnectionType(4)) {
+                                case triE -> {
+                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 2;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 1;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                        }
+                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 1;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 2;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
+                                        }
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
+                                            }
+                                        }
+                                    }
+                                }
+                                case UW -> {
+                                    if (upperFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.LEFT_UP_CLEAR;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_UP_CLEAR;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.LEFT_UP_ORNATED;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_UP_ORNATED;
+                                        }
+                                    }
+                                }
+                                case triW -> {
+                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 2;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 1;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                        }
+                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 1;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 2;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                        }
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
+                                            }
+                                        }
+                                    }
+                                }
+                                case UE -> {
+                                    if (upperFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.RIGHT_UP_ORNATED;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.LEFT_UP_ORNATED;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.RIGHT_UP_CLEAR;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.LEFT_UP_CLEAR;
+                                        }
+                                    }
+                                }
+                                case DW -> {
+                                    if (lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.LEFT_DOWN_CLEAR;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.LEFT_DOWN_ORNATED;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
+                                        }
+                                    }
+                                }
+                                case DE -> {
+                                    if (lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.RIGHT_DOWN_ORNATED;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.LEFT_DOWN_ORNATED;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.RIGHT_DOWN_CLEAR;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.LEFT_DOWN_CLEAR;
+                                        }
+                                    }
+                                }
+                                case UD, CROSS -> {
+                                    if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 2;
+                                            iconZPos = BlockTFNagastone2.LEFT_CROSS;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 1;
+                                            iconZNeg = BlockTFNagastone2.LEFT_CROSS;
+                                        }
+                                    } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 1;
+                                            iconZPos = BlockTFNagastone2.RIGHT_CROSS;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 2;
+                                            iconZNeg = BlockTFNagastone2.RIGHT_CROSS;
+                                        }
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                            }
+                                        }
+                                    }
+                                }
+                                case U, triD -> {
+                                    if (upperFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_LB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_RB;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_UP_RB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_UP_LB;
+                                        }
+                                    }
+                                }
+                                case D, triU -> {
+                                    if (lowerFacing == Yaw.EAST) {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_LB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_RB;
+                                        }
+                                    } else {
+                                        if (!te.neighbourSouth) {
+                                            renderer.uvRotateWest = 0;
+                                            iconZPos = BlockTFNagastone2.TRIPLE_LEFT_DOWN_RB;
+                                        }
+                                        if (!te.neighbourNorth) {
+                                            renderer.uvRotateEast = 0;
+                                            iconZNeg = BlockTFNagastone2.TRIPLE_RIGHT_DOWN_LB;
+                                        }
+                                    }
+                                }
+                                default -> {
+                                    if (!te.neighbourSouth) {
+                                        renderer.uvRotateWest = 0;
+                                        iconZPos = BlockTFNagastone2.LEFT_SIDE;
+                                    }
+                                    if (!te.neighbourNorth) {
+                                        renderer.uvRotateEast = 0;
+                                        iconZNeg = BlockTFNagastone2.RIGHT_SIDE;
+                                    }
+                                }
+                            }
+                        }
                     }
-                    break;
+                }
             }
         }
 
@@ -4037,7 +4033,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceYNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceYNeg(block, x, y, z, iicon);
             flag = true;
         }
 
@@ -4144,7 +4140,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceYPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceYPos(block, x, y, z, iicon);
             flag = true;
         }
 
@@ -4316,7 +4312,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceXNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceXNeg(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4489,7 +4485,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceXPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceXPos(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4662,7 +4658,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceZNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceZNeg(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4835,7 +4831,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceZPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceZPos(block, x, y, z, iicon);
 
             flag = true;
         }
