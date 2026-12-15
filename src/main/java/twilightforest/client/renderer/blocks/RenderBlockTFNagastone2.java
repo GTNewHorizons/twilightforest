@@ -302,8 +302,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -494,8 +493,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -686,8 +684,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -876,8 +873,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -1072,8 +1068,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -1264,8 +1259,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -1456,8 +1450,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -1646,8 +1639,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconYPos = BlockTFNagastone2.TOP_CROSS;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Eastern & western faces
@@ -2054,8 +2046,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconXNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Northern & southern faces
@@ -2837,8 +2828,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
                         }
                         case SOUTH -> {
@@ -3347,8 +3337,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconZNeg = BlockTFNagastone2.LEFT_SIDE;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
                         }
                         default -> {
@@ -3604,8 +3593,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         iconXNeg = BlockTFNagastone2.RIGHT_SIDE;
                                     }
                                 }
-                                default -> {
-                                }
+                                default -> {}
                             }
 
                             // Northern & southern faces
@@ -3930,7 +3918,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderYNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4042,7 +4030,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderYPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4149,7 +4137,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderXNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4322,7 +4310,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderXPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4495,7 +4483,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderZNeg(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
@@ -4668,7 +4656,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
     }
 
     public boolean renderZPos(RenderBlocks renderer, Block block, int x, int y, int z, float red, float green,
-                              float blue, IIcon iicon) {
+            float blue, IIcon iicon) {
         renderer.enableAO = true;
         boolean flag = false;
         float f3 = 0.0F;
