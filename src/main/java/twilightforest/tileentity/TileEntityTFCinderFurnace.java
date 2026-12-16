@@ -463,8 +463,8 @@ public class TileEntityTFCinderFurnace extends TileEntity implements ISidedInven
             if (this.furnaceItemStacks[SLOT_OUTPUT] == null) {
                 this.furnaceItemStacks[SLOT_OUTPUT] = outputStack.copy();
             } else if (this.furnaceItemStacks[SLOT_OUTPUT].getItem() == outputStack.getItem()) {
-                this.furnaceItemStacks[SLOT_OUTPUT].stackSize += outputStack.stackSize; // Forge BugFix: Results may
-                // have multiple items
+                // forge recipes may produce multiple items
+                this.furnaceItemStacks[SLOT_OUTPUT].stackSize += outputStack.stackSize;
             }
 
             --this.furnaceItemStacks[SLOT_INPUT].stackSize;
