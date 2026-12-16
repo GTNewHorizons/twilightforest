@@ -35,8 +35,8 @@ public class ItemTFMagicMap extends ItemMap {
     }
 
     @SideOnly(Side.CLIENT)
-    public static TFMagicMapData getMPMapData(int par0, World world) {
-        String mapName = STR_ID + "_" + par0;
+    public static TFMagicMapData getMPMapData(int mapID, World world) {
+        String mapName = STR_ID + "_" + mapID;
         TFMagicMapData mapData = (TFMagicMapData) world.loadItemData(TFMagicMapData.class, mapName);
 
         if (mapData == null) {
@@ -200,7 +200,7 @@ public class ItemTFMagicMap extends ItemMap {
      * Called each tick as long the item is on a player inventory. Uses by maps to check if is on a player hand and
      * update it's contents.
      */
-    public void onUpdate(ItemStack itemStack, World world, Entity entity, int par4, boolean par5) {
+    public void onUpdate(ItemStack itemStack, World world, Entity entity, int unused, boolean isActiveItem) {
         if (!world.isRemote) {
             TFMagicMapData mapData = this.getMapData(itemStack, world);
 
@@ -209,7 +209,7 @@ public class ItemTFMagicMap extends ItemMap {
             }
             if (entity instanceof EntityPlayer player) {
                 mapData.updateVisiblePlayers(player, itemStack);
-                if (par5) {
+                if (isActiveItem) {
                     this.updateMapData(world, player, mapData);
                 }
             }
@@ -270,9 +270,8 @@ public class ItemTFMagicMap extends ItemMap {
     // Properly register icon source
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(IIconRegister par1IconRegister) {
-        this.itemIcon = par1IconRegister
-                .registerIcon(TwilightForestMod.ID + ":" + this.getUnlocalizedName().substring(5));
+    public void registerIcons(IIconRegister iconRegister) {
+        this.itemIcon = iconRegister.registerIcon(TwilightForestMod.ID + ":" + this.getUnlocalizedName().substring(5));
     }
 
 }
