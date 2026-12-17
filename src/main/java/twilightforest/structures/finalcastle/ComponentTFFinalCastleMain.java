@@ -529,7 +529,7 @@ public class ComponentTFFinalCastleMain extends StructureTFComponent {
         this.fillWithMetadataBlocks(
                 world,
                 sbb,
-                x + 0,
+                x,
                 y,
                 z + 3,
                 x + 3,
@@ -574,7 +574,7 @@ public class ComponentTFFinalCastleMain extends StructureTFComponent {
                 sbb,
                 x - 1,
                 y,
-                z + 0,
+                z,
                 x - 1,
                 y,
                 z + 3,

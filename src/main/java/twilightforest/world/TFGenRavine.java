@@ -45,14 +45,14 @@ public class TFGenRavine extends MapGenBase {
         float verticalWidth = 1.0F;
         for (int height = 0; height < TFWorld.CHUNKHEIGHT; height++) {
             if (height == 0 || random.nextInt(3) == 0) {
-                verticalWidth = 1.0F + random.nextFloat() * random.nextFloat() * 1.0F;
+                verticalWidth = 1.0F + random.nextFloat() * random.nextFloat();
             }
             verticalStretch[height] = verticalWidth * verticalWidth;
         }
 
         for (; step < totalSteps; step++) {
             double horizontalRadius = 1.5D
-                    + (double) (MathHelper.sin(((float) step * PI_APPROXIMATION) / (float) totalSteps) * width * 1.0F);
+                    + (double) (MathHelper.sin(((float) step * PI_APPROXIMATION) / (float) totalSteps) * width);
             double verticalRadius = horizontalRadius * verticalScale;
             horizontalRadius *= (double) random.nextFloat() * 0.25D + 0.75D;
             verticalRadius *= (double) random.nextFloat() * 0.25D + 0.75D;

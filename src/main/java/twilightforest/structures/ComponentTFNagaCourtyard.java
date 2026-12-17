@@ -184,32 +184,32 @@ public class ComponentTFNagaCourtyard extends StructureTFComponent {
                 // vines?
                 switch (rand.nextInt(4)) {
                     case 0:
-                        placeBlockAtCurrentPosition(world, Blocks.vine, 8, x - 1, y + i, z + 0, sbb);
+                        placeBlockAtCurrentPosition(world, Blocks.vine, 8, x - 1, y + i, z, sbb);
                         break;
                     case 1:
-                        placeBlockAtCurrentPosition(world, Blocks.vine, 2, x + 1, y + i, z + 0, sbb);
+                        placeBlockAtCurrentPosition(world, Blocks.vine, 2, x + 1, y + i, z, sbb);
                         break;
                     case 2:
-                        placeBlockAtCurrentPosition(world, Blocks.vine, 4, x + 0, y + i, z + 1, sbb);
+                        placeBlockAtCurrentPosition(world, Blocks.vine, 4, x, y + i, z + 1, sbb);
                         break;
                     case 3:
-                        placeBlockAtCurrentPosition(world, Blocks.vine, 1, x + 0, y + i, z - 1, sbb);
+                        placeBlockAtCurrentPosition(world, Blocks.vine, 1, x, y + i, z - 1, sbb);
                         break;
                 }
             } else if (i > 0 && rand.nextInt(4) == 0) {
                 // fireflies!
                 switch (rand.nextInt(4)) {
                     case 0:
-                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x - 1, y + i, z + 0, sbb);
+                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x - 1, y + i, z, sbb);
                         break;
                     case 1:
-                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x + 1, y + i, z + 0, sbb);
+                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x + 1, y + i, z, sbb);
                         break;
                     case 2:
-                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x + 0, y + i, z + 1, sbb);
+                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x, y + i, z + 1, sbb);
                         break;
                     case 3:
-                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x + 0, y + i, z - 1, sbb);
+                        placeBlockAtCurrentPosition(world, TFBlocks.firefly, 0, x, y + i, z - 1, sbb);
                         break;
                 }
             }

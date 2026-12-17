@@ -226,20 +226,19 @@ public class ModelTFPinchBeetle extends ModelBase {
         this.Leg5.rotateAngleZ = -legZ;
         this.Leg6.rotateAngleZ = legZ;
 
-        float var9 = -0.0F;
         float var10 = 0.3926991F;
-        this.Leg1.rotateAngleY = var10 * 2.0F + var9;
-        this.Leg2.rotateAngleY = -var10 * 2.0F - var9;
-        this.Leg3.rotateAngleY = var10 * 1.0F + var9;
-        this.Leg4.rotateAngleY = -var10 * 1.0F - var9;
-        this.Leg5.rotateAngleY = -var10 * 2.0F + var9;
-        this.Leg6.rotateAngleY = var10 * 2.0F - var9;
+        this.Leg1.rotateAngleY = var10 * 2.0F;
+        this.Leg2.rotateAngleY = -var10 * 2.0F;
+        this.Leg3.rotateAngleY = var10;
+        this.Leg4.rotateAngleY = -var10;
+        this.Leg5.rotateAngleY = -var10 * 2.0F;
+        this.Leg6.rotateAngleY = var10 * 2.0F;
 
-        float var11 = -(MathHelper.cos(par1 * 0.6662F * 2.0F + 0.0F) * 0.4F) * par2;
+        float var11 = -(MathHelper.cos(par1 * 0.6662F * 2.0F) * 0.4F) * par2;
         float var12 = -(MathHelper.cos(par1 * 0.6662F * 2.0F + (float) Math.PI) * 0.4F) * par2;
         float var14 = -(MathHelper.cos(par1 * 0.6662F * 2.0F + ((float) Math.PI * 3F / 2F)) * 0.4F) * par2;
 
-        float var15 = Math.abs(MathHelper.sin(par1 * 0.6662F + 0.0F) * 0.4F) * par2;
+        float var15 = Math.abs(MathHelper.sin(par1 * 0.6662F) * 0.4F) * par2;
         float var16 = Math.abs(MathHelper.sin(par1 * 0.6662F + (float) Math.PI) * 0.4F) * par2;
         float var18 = Math.abs(MathHelper.sin(par1 * 0.6662F + ((float) Math.PI * 3F / 2F)) * 0.4F) * par2;
 

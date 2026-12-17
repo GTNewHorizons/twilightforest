@@ -144,42 +144,9 @@ public class ComponentTFTrollCaveConnect extends ComponentTFTrollCaveMain {
         int rotation = rand.nextInt(4);
 
         this.fillBlocksRotated(world, sbb, mid - 1, 0, mid - 1, mid - 1, height, mid - 1, Blocks.obsidian, 0, rotation);
-        this.fillBlocksRotated(
-                world,
-                sbb,
-                mid + 0,
-                0,
-                mid - 1,
-                mid + 0,
-                height - 2,
-                mid - 1,
-                Blocks.obsidian,
-                0,
-                rotation);
-        this.fillBlocksRotated(
-                world,
-                sbb,
-                mid - 1,
-                0,
-                mid + 0,
-                mid - 1,
-                height - 2,
-                mid + 0,
-                Blocks.obsidian,
-                0,
-                rotation);
-        this.fillBlocksRotated(
-                world,
-                sbb,
-                mid + 0,
-                0,
-                mid + 0,
-                mid + 0,
-                height - 4,
-                mid + 0,
-                Blocks.obsidian,
-                0,
-                rotation);
+        this.fillBlocksRotated(world, sbb, mid, 0, mid - 1, mid, height - 2, mid - 1, Blocks.obsidian, 0, rotation);
+        this.fillBlocksRotated(world, sbb, mid - 1, 0, mid, mid - 1, height - 2, mid, Blocks.obsidian, 0, rotation);
+        this.fillBlocksRotated(world, sbb, mid, 0, mid, mid, height - 4, mid, Blocks.obsidian, 0, rotation);
     }
 
     private int countExits() {

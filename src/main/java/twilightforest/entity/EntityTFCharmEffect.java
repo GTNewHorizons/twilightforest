@@ -42,7 +42,7 @@ public class EntityTFCharmEffect extends EntityItem {
         this.setSize(0.25F, 0.25F);
 
         this.orbiting = par2EntityLiving;
-        if (this.orbiting instanceof EntityPlayer) this.setOwner(((EntityPlayer) orbiting).getCommandSenderName());
+        if (this.orbiting instanceof EntityPlayer) this.setOwner(orbiting.getCommandSenderName());
         this.setItemID(item);
         this.setEntityItemStack(new ItemStack(item));
 

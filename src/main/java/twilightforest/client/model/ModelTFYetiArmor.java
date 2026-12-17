@@ -29,12 +29,12 @@ public class ModelTFYetiArmor extends ModelBiped {
         // change leg texture
         this.bipedRightLeg = new ModelRenderer(this, 40, 0);
         this.bipedRightLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, expand);
-        this.bipedRightLeg.setRotationPoint(-1.9F, 12.0F + 0.0F, 0.0F);
+        this.bipedRightLeg.setRotationPoint(-1.9F, 12.0F, 0.0F);
 
         this.bipedLeftLeg = new ModelRenderer(this, 40, 0);
         this.bipedLeftLeg.mirror = true;
         this.bipedLeftLeg.addBox(-2.0F, 0.0F, -2.0F, 4, 12, 4, expand);
-        this.bipedLeftLeg.setRotationPoint(1.9F, 12.0F + 0.0F, 0.0F);
+        this.bipedLeftLeg.setRotationPoint(1.9F, 12.0F, 0.0F);
 
         rightRuff = new ModelRenderer(this, 40, 22);
         rightRuff.addBox(-2.5F, 0.0F, -2.5F, 5, 2, 5, expand);
@@ -59,20 +59,20 @@ public class ModelTFYetiArmor extends ModelBiped {
         // stuff for chest and legs
         this.bipedBody = new ModelRenderer(this, 0, 0);
         this.bipedBody.addBox(-4.0F, 0.0F, -2.0F, 8, 11, 4, expand);
-        this.bipedBody.setRotationPoint(0.0F, 0.0F + 0.0f, 0.0F);
+        this.bipedBody.setRotationPoint(0.0F, 0.0F, 0.0F);
 
         this.bipedLegBody = new ModelRenderer(this, 40, 16);
         this.bipedLegBody.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, expand);
-        this.bipedLegBody.setRotationPoint(0.0F, 0.0F + 0.0f, 0.0F);
+        this.bipedLegBody.setRotationPoint(0.0F, 0.0F, 0.0F);
 
         this.bipedRightArm = new ModelRenderer(this, 0, 16);
         this.bipedRightArm.addBox(-3.0F, -2.0F, -2.0F, 4, 10, 4, expand);
-        this.bipedRightArm.setRotationPoint(-5.0F, 2.0F + 0.0f, 0.0F);
+        this.bipedRightArm.setRotationPoint(-5.0F, 2.0F, 0.0F);
 
         this.bipedLeftArm = new ModelRenderer(this, 0, 16);
         this.bipedLeftArm.mirror = true;
         this.bipedLeftArm.addBox(-1.0F, -2.0F, -2.0F, 4, 10, 4, expand);
-        this.bipedLeftArm.setRotationPoint(5.0F, 2.0F + 0.0f, 0.0F);
+        this.bipedLeftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
 
         switch (part) {
             case 0 -> { // helmet

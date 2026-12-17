@@ -113,13 +113,7 @@ public class BlockTFCompressed extends BlockCompressed {
      * cleared to be reused)
      */
     public AxisAlignedBB getCollisionBoundingBoxFromPool(World worldIn, int x, int y, int z) {
-        if (this.type == BlockType.FIERY_METAL) return AxisAlignedBB.getBoundingBox(
-                (double) x,
-                (double) y,
-                (double) z,
-                (double) (x + 1),
-                (double) (y + 0.99f),
-                (double) (z + 1));
+        if (this.type == BlockType.FIERY_METAL) return AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 0.99f, z + 1);
         else return super.getCollisionBoundingBoxFromPool(worldIn, x, y, z);
     }
 

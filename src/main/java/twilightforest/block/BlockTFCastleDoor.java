@@ -330,7 +330,7 @@ public class BlockTFCastleDoor extends Block {
             }
 
             if (side == 1 && !world.getBlock(x, y - 1, z).isOpaqueCube()) {
-                ry = y + 0 - offset;
+                ry = y - offset;
             }
 
             if (side == 2 && !world.getBlock(x, y, z + 1).isOpaqueCube()) {
@@ -338,7 +338,7 @@ public class BlockTFCastleDoor extends Block {
             }
 
             if (side == 3 && !world.getBlock(x, y, z - 1).isOpaqueCube()) {
-                rz = z + 0 - offset;
+                rz = z - offset;
             }
 
             if (side == 4 && !world.getBlock(x + 1, y, z).isOpaqueCube()) {
@@ -346,7 +346,7 @@ public class BlockTFCastleDoor extends Block {
             }
 
             if (side == 5 && !world.getBlock(x - 1, y, z).isOpaqueCube()) {
-                rx = x + 0 - offset;
+                rx = x - offset;
             }
 
             if (rx < x || rx > x + 1 || ry < 0.0D || ry > y + 1 || rz < z || rz > z + 1) {

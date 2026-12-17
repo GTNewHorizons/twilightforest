@@ -58,10 +58,10 @@ public class TFGenDarkCanopyTree extends TFTreeGenerator {
         }
 
         // do not grow next to another tree
-        if (world.getBlock(x + 1, y, z + 0).getMaterial() == Material.wood
-                || world.getBlock(x - 1, y, z + 0).getMaterial() == Material.wood
-                || world.getBlock(x + 0, y, z + 1).getMaterial() == Material.wood
-                || world.getBlock(x + 0, y, z - 1).getMaterial() == Material.wood) {
+        if (world.getBlock(x + 1, y, z).getMaterial() == Material.wood
+                || world.getBlock(x - 1, y, z).getMaterial() == Material.wood
+                || world.getBlock(x, y, z + 1).getMaterial() == Material.wood
+                || world.getBlock(x, y, z - 1).getMaterial() == Material.wood) {
             return false;
         }
 

@@ -330,7 +330,7 @@ public class TFBiomeDecorator extends BiomeDecorator {
      * Gets a random feature suitible to the current biome.
      */
     public TFGenerator randomFeature(Random rand) {
-        return ((RuinEntry) WeightedRandom.getRandomItem(rand, ruinList)).generator;
+        return WeightedRandom.getRandomItem(rand, ruinList).generator;
     }
 
     public void setTreesPerChunk(int treesPerChunk) {

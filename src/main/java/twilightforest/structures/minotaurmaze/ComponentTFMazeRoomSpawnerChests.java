@@ -51,21 +51,21 @@ public class ComponentTFMazeRoomSpawnerChests extends ComponentTFMazeRoom {
 
     private void placePillarEnclosure(World world, StructureBoundingBox sbb, int dx, int dz) {
         for (int y = 1; y < 5; y++) {
-            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx + 0, y, dz + 0, sbb);
-            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx + 2, y, dz + 0, sbb);
-            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx + 0, y, dz + 2, sbb);
+            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx, y, dz, sbb);
+            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx + 2, y, dz, sbb);
+            placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx, y, dz + 2, sbb);
             placeBlockAtCurrentPosition(world, TFBlocks.mazestone, 2, dx + 2, y, dz + 2, sbb);
         }
         placeBlockAtCurrentPosition(world, Blocks.planks, 0, dx + 1, 1, dz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.planks, 0, dx + 1, 4, dz + 1, sbb);
 
-        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(1), dx + 1, 1, dz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(0), dx + 0, 1, dz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(1), dx + 1, 1, dz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(0), dx, 1, dz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(2), dx + 2, 1, dz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(3), dx + 1, 1, dz + 2, sbb);
 
-        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(1) + 4, dx + 1, 4, dz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(0) + 4, dx + 0, 4, dz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(1) + 4, dx + 1, 4, dz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(0) + 4, dx, 4, dz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(2) + 4, dx + 2, 4, dz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.oak_stairs, getStairMeta(3) + 4, dx + 1, 4, dz + 2, sbb);
 

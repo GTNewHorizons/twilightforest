@@ -226,7 +226,7 @@ public class ComponentTFFinalCastleDungeonRoom31 extends ComponentTFTowerWing {
                         runeMeta,
                         rotation);
                 // horizontals
-                int y = ((z - cs) % 8 == 0) ? decoRNG.nextInt(3) + 0 : decoRNG.nextInt(3) + 4;
+                int y = ((z - cs) % 8 == 0) ? decoRNG.nextInt(3) : decoRNG.nextInt(3) + 4;
                 this.fillBlocksRotated(
                         world,
                         sbb,

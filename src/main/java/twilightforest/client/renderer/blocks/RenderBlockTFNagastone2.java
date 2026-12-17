@@ -65,7 +65,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         IIcon iconYNeg = block.getIcon(0, meta);
 
         // heads
-        if (((BlockTFNagastone2) block).isHead) {
+        if (block.isHead) {
             switch (dir) {
                 case DOWN -> {
                     switch (face) {
@@ -4028,7 +4028,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceYNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceYNeg(block, x, y, z, iicon);
             flag = true;
         }
 
@@ -4135,7 +4135,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceYPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceYPos(block, x, y, z, iicon);
             flag = true;
         }
 
@@ -4307,7 +4307,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceXNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceXNeg(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4480,7 +4480,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceXPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceXPos(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4653,7 +4653,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceZNeg(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceZNeg(block, x, y, z, iicon);
 
             flag = true;
         }
@@ -4826,7 +4826,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
             renderer.colorRedTopRight *= f6;
             renderer.colorGreenTopRight *= f6;
             renderer.colorBlueTopRight *= f6;
-            renderer.renderFaceZPos(block, (double) x, (double) y, (double) z, iicon);
+            renderer.renderFaceZPos(block, x, y, z, iicon);
 
             flag = true;
         }

@@ -483,13 +483,8 @@ public class RenderBlockTFSpiralBricks implements ISimpleBlockRenderingHandler {
                 renderblocks.renderStandardBlock(block, x, y, z);
 
                 // x2
-                renderblocks.setRenderBounds(
-                        1.0F - 6 * pixel,
-                        0.0F,
-                        pixel * 1 / 4,
-                        1.0F - 3 * pixel,
-                        1.0F - 3 * pixel,
-                        0.5F);
+                renderblocks
+                        .setRenderBounds(1.0F - 6 * pixel, 0.0F, pixel / 4, 1.0F - 3 * pixel, 1.0F - 3 * pixel, 0.5F);
                 renderblocks.renderStandardBlock(block, x, y, z);
                 renderblocks.setRenderBounds(
                         1.0F - 6 * pixel,
@@ -736,7 +731,7 @@ public class RenderBlockTFSpiralBricks implements ISimpleBlockRenderingHandler {
                         0.5F,
                         0.0F,
                         1.0F - 6 * pixel,
-                        1.0F - pixel * 1 / 4,
+                        1.0F - pixel / 4,
                         1.0F - 3 * pixel,
                         1.0F - 3 * pixel);
                 renderblocks.renderStandardBlock(block, x, y, z);

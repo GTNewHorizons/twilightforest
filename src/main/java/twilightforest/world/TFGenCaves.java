@@ -103,7 +103,7 @@ public class TFGenCaves extends MapGenCaves {
 
         for (boolean var28 = caveRNG.nextInt(6) == 0; loopOne < loopEnd; ++loopOne) {
             double sizeVar = 1.5D
-                    + (double) (MathHelper.sin((float) loopOne * (float) Math.PI / (float) loopEnd) * caveSize * 1.0F);
+                    + (double) (MathHelper.sin((float) loopOne * (float) Math.PI / (float) loopEnd) * caveSize);
             double scaledSize = sizeVar * yScale;
             float cosAngle = MathHelper.cos(angleToGenerate);
             float sinAngle = MathHelper.sin(angleToGenerate);

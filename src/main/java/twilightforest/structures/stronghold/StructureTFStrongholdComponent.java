@@ -367,23 +367,23 @@ public abstract class StructureTFStrongholdComponent extends StructureTFComponen
         }
 
         // antlers
-        this.placeBlockAtCurrentPosition(world, Blocks.fence, 0, x + 0, y + 4, z + oz, sbb);
-        this.placeBlockAtCurrentPosition(world, Blocks.fence, 0, x + ox, y + 4, z + 0, sbb);
+        this.placeBlockAtCurrentPosition(world, Blocks.fence, 0, x, y + 4, z + oz, sbb);
+        this.placeBlockAtCurrentPosition(world, Blocks.fence, 0, x + ox, y + 4, z, sbb);
 
         // arms
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz), x + 0, y + 3, z + oz, sbb);
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx), x + ox, y + 3, z + 0, sbb);
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz) + 4, x + 0, y + 2, z + oz, sbb);
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx) + 4, x + ox, y + 2, z + 0, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz), x, y + 3, z + oz, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx), x + ox, y + 3, z, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz) + 4, x, y + 2, z + oz, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx) + 4, x + ox, y + 2, z, sbb);
         this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx) + 4, x + ox, y + 2, z + oz, sbb);
 
         // sword
-        this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y + 0, z + oz, sbb);
+        this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y, z + oz, sbb);
         this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y + 1, z + oz, sbb);
 
         // feet
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz), x + 0, y + 0, z + oz, sbb);
-        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx), x + ox, y + 0, z + 0, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smz), x, y, z + oz, sbb);
+        this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(smx), x + ox, y, z, sbb);
 
     }
 
@@ -449,7 +449,7 @@ public abstract class StructureTFStrongholdComponent extends StructureTFComponen
                     world,
                     deco.stairID,
                     this.getStairMeta(1 + facing) + 4,
-                    x + 0,
+                    x,
                     y + 2,
                     z - oz,
                     sbb);
@@ -471,26 +471,12 @@ public abstract class StructureTFStrongholdComponent extends StructureTFComponen
                     sbb);
 
             // sword
-            this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x, y + 0, z - oz, sbb);
+            this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x, y, z - oz, sbb);
             this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x, y + 1, z - oz, sbb);
 
             // feet
-            this.placeBlockAtCurrentPosition(
-                    world,
-                    deco.stairID,
-                    this.getStairMeta(0 + facing),
-                    x - ox,
-                    y + 0,
-                    z + 0,
-                    sbb);
-            this.placeBlockAtCurrentPosition(
-                    world,
-                    deco.stairID,
-                    this.getStairMeta(2 + facing),
-                    x + ox,
-                    y + 0,
-                    z + 0,
-                    sbb);
+            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(0 + facing), x - ox, y, z, sbb);
+            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(2 + facing), x + ox, y, z, sbb);
         } else {
             if (facing == 3) {
                 oz = -oz;
@@ -543,7 +529,7 @@ public abstract class StructureTFStrongholdComponent extends StructureTFComponen
                     this.getStairMeta(1 + facing) + 4,
                     x + oz,
                     y + 2,
-                    z + 0,
+                    z,
                     sbb);
             this.placeBlockAtCurrentPosition(
                     world,
@@ -563,12 +549,12 @@ public abstract class StructureTFStrongholdComponent extends StructureTFComponen
                     sbb);
 
             // sword
-            this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y + 0, z, sbb);
+            this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y, z, sbb);
             this.placeBlockAtCurrentPosition(world, Blocks.cobblestone_wall, 0, x + ox, y + 1, z, sbb);
 
             // feet
-            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(0 + facing), x, y + 0, z - ox, sbb);
-            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(2 + facing), x, y + 0, z + ox, sbb);
+            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(0 + facing), x, y, z - ox, sbb);
+            this.placeBlockAtCurrentPosition(world, deco.stairID, this.getStairMeta(2 + facing), x, y, z + ox, sbb);
         }
 
     }

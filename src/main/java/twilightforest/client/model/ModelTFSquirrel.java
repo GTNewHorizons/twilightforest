@@ -135,7 +135,7 @@ public class ModelTFSquirrel extends ModelBase {
 
         if (par2 > 0.2) {
             float wiggle = Math.min(par2, 0.6F);
-            this.tail.rotateAngleX = (MathHelper.cos(par3 * 0.6662F) * 1.0F - (float) Math.PI / 3) * wiggle;
+            this.tail.rotateAngleX = (MathHelper.cos(par3 * 0.6662F) - (float) Math.PI / 3) * wiggle;
             this.fluff2.rotateAngleX = MathHelper.cos(par3 * 0.7774F) * 1.2F * wiggle;
             this.fluff3.rotateAngleX = MathHelper.cos(par3 * 0.8886F + (float) Math.PI / 2) * 1.4F * wiggle;
         } else {

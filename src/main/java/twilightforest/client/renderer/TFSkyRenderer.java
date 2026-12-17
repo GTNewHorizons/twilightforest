@@ -48,10 +48,10 @@ public class TFSkyRenderer extends IRenderHandler {
         for (var9 = -var7 * var8; var9 <= var7 * var8; var9 += var7) {
             for (var10 = -var7 * var8; var10 <= var7 * var8; var10 += var7) {
                 var5.startDrawingQuads();
-                var5.addVertex(var9 + 0, var6, var10 + 0);
-                var5.addVertex(var9 + var7, var6, var10 + 0);
+                var5.addVertex(var9, var6, var10);
+                var5.addVertex(var9 + var7, var6, var10);
                 var5.addVertex(var9 + var7, var6, var10 + var7);
-                var5.addVertex(var9 + 0, var6, var10 + var7);
+                var5.addVertex(var9, var6, var10 + var7);
                 var5.draw();
             }
         }
@@ -64,9 +64,9 @@ public class TFSkyRenderer extends IRenderHandler {
 
         for (var9 = -var7 * var8; var9 <= var7 * var8; var9 += var7) {
             for (var10 = -var7 * var8; var10 <= var7 * var8; var10 += var7) {
-                var5.addVertex(var9 + var7, var6, var10 + 0);
-                var5.addVertex(var9 + 0, var6, var10 + 0);
-                var5.addVertex(var9 + 0, var6, var10 + var7);
+                var5.addVertex(var9 + var7, var6, var10);
+                var5.addVertex(var9, var6, var10);
+                var5.addVertex(var9, var6, var10 + var7);
                 var5.addVertex(var9 + var7, var6, var10 + var7);
             }
         }

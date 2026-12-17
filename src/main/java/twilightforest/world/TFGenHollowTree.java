@@ -631,7 +631,7 @@ public class TFGenHollowTree extends TFGenerator {
         drawBlob(world, x, y, z, 2, Blocks.air, 0);
 
         // spawner
-        world.setBlock(x + 0, y + 1, z + 0, Blocks.mob_spawner, 0, 2);
+        world.setBlock(x, y + 1, z, Blocks.mob_spawner, 0, 2);
         if (world.getTileEntity(x, y + 1, z) instanceof TileEntityMobSpawner ms) {
             ms.func_145881_a().setEntityName(TFCreatures.getSpawnerNameFor("Swarm Spider"));
         }

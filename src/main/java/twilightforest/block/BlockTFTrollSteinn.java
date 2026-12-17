@@ -51,7 +51,7 @@ public class BlockTFTrollSteinn extends Block {
 
             if (side == 0 && !world.getBlock(x, y - 1, z).isOpaqueCube()
                     && world.getBlockLightValue(x, y - 1, z) <= threshhold) {
-                ry = (double) (y + 0) - pixel;
+                ry = (double) (y) - pixel;
             }
 
             if (side == 1 && !world.getBlock(x, y + 1, z).isOpaqueCube()
@@ -66,7 +66,7 @@ public class BlockTFTrollSteinn extends Block {
 
             if (side == 3 && !world.getBlock(x, y, z - 1).isOpaqueCube()
                     && world.getBlockLightValue(x, y, z - 1) <= threshhold) {
-                rz = (double) (z + 0) - pixel;
+                rz = (double) (z) - pixel;
             }
 
             if (side == 4 && !world.getBlock(x + 1, y, z).isOpaqueCube()
@@ -76,7 +76,7 @@ public class BlockTFTrollSteinn extends Block {
 
             if (side == 5 && !world.getBlock(x - 1, y, z).isOpaqueCube()
                     && world.getBlockLightValue(x - 1, y, z) <= threshhold) {
-                rx = (double) (x + 0) - pixel;
+                rx = (double) (x) - pixel;
             }
 
             if (rx < (double) x || rx > (double) (x + 1)

@@ -103,19 +103,19 @@ public class ComponentTFMazeMushRoom extends ComponentTFMazeRoom {
     private void makeMediumMushroom(World world, StructureBoundingBox sbb, int mx, int my, int mz,
             Block redMushroomBlock) {
         // cap
-        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 5, mx + 0, my, mz + 0, sbb);
-        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 6, mx + 1, my, mz + 0, sbb);
+        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 5, mx, my, mz, sbb);
+        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 6, mx + 1, my, mz, sbb);
         this.placeBlockAtCurrentPosition(world, redMushroomBlock, 9, mx + 1, my, mz + 1, sbb);
-        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 8, mx + 0, my, mz + 1, sbb);
+        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 8, mx, my, mz + 1, sbb);
         this.placeBlockAtCurrentPosition(world, redMushroomBlock, 7, mx - 1, my, mz + 1, sbb);
-        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 4, mx - 1, my, mz + 0, sbb);
+        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 4, mx - 1, my, mz, sbb);
         this.placeBlockAtCurrentPosition(world, redMushroomBlock, 1, mx - 1, my, mz - 1, sbb);
-        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 2, mx + 0, my, mz - 1, sbb);
+        this.placeBlockAtCurrentPosition(world, redMushroomBlock, 2, mx, my, mz - 1, sbb);
         this.placeBlockAtCurrentPosition(world, redMushroomBlock, 3, mx + 1, my, mz - 1, sbb);
 
         // stem
         for (int y = 1; y < my; y++) {
-            this.placeBlockAtCurrentPosition(world, redMushroomBlock, 10, mx + 0, y, mz + 0, sbb);
+            this.placeBlockAtCurrentPosition(world, redMushroomBlock, 10, mx, y, mz, sbb);
         }
     }
 }

@@ -63,7 +63,7 @@ public class TileEntityTFChestRenderer extends TileEntitySpecialRenderer {
                 i = tileEntity.getBlockMetadata();
             }
 
-            ((TileEntityTFChest) tileEntity).checkForAdjacentChests();
+            tileEntity.checkForAdjacentChests();
         }
 
         WoodType type = WoodType.CANOPY;
@@ -124,7 +124,7 @@ public class TileEntityTFChestRenderer extends TileEntitySpecialRenderer {
                 GL11.glTranslatef(0.0F, 0.0F, -1.0F);
             }
 
-            GL11.glRotatef((float) short1, 0.0F, 1.0F, 0.0F);
+            GL11.glRotatef(short1, 0.0F, 1.0F, 0.0F);
             GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
             float f1 = tileEntity.prevLidAngle + (tileEntity.lidAngle - tileEntity.prevLidAngle) * f;
             float f2;

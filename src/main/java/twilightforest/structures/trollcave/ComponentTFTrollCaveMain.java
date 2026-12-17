@@ -339,7 +339,7 @@ public class ComponentTFTrollCaveMain extends StructureTFComponent {
                 Blocks.obsidian,
                 Blocks.obsidian,
                 false);
-        this.fillWithAir(world, sbb, mid - 1, 1, mid - 1, mid + 0, 2, mid + 0);
+        this.fillWithAir(world, sbb, mid - 1, 1, mid - 1, mid, 2, mid);
         this.placeTreasureAtCurrentPosition(world, rand, mid, 1, mid, TFTreasure.troll_garden, false, sbb);
     }
 

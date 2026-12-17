@@ -275,7 +275,7 @@ public class BlockTFDoor extends Block {
                         p_150014_4_);
             }
 
-            p_150014_1_.playAuxSFXAtEntity((EntityPlayer) null, 1003, p_150014_2_, p_150014_3_, p_150014_4_, 0);
+            p_150014_1_.playAuxSFXAtEntity(null, 1003, p_150014_2_, p_150014_3_, p_150014_4_, 0);
         }
     }
 

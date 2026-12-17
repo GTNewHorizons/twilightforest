@@ -572,7 +572,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
             placeWellStructure(world, waterOrLava, cx, cy, cz, sbb);
         }
 
-        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx + 0, cy - 1, cz + 0, sbb);
+        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx, cy - 1, cz, sbb);
 
     }
 
@@ -640,7 +640,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
             ChunkCoordinates slab = randomRoomSpot(rand, 2, height - 2);
             if (!chainCollides(slab, slabList)) {
                 // if it doesn't collide, manufacture it and add it to the list
-                placeBlockAtCurrentPosition(world, Blocks.iron_bars, 0, slab.posX, bottom + 0, slab.posZ, sbb);
+                placeBlockAtCurrentPosition(world, Blocks.iron_bars, 0, slab.posX, bottom, slab.posZ, sbb);
                 placeBlockAtCurrentPosition(world, Blocks.wooden_slab, 2, slab.posX, bottom + 1, slab.posZ, sbb);
                 placeBlockAtCurrentPosition(world, Blocks.soul_sand, 0, slab.posX, bottom + 2, slab.posZ, sbb);
                 slabList.add(slab);
@@ -706,7 +706,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
             }
         }
 
-        placeTreasureAtCurrentPosition(world, rand, cx + 0, bottom + 1, cz + 0, TFTreasure.tower_room, sbb);
+        placeTreasureAtCurrentPosition(world, rand, cx, bottom + 1, cz, TFTreasure.tower_room, sbb);
 
         for (int i = 0; i < 4; i++) {
             // TODO if there is no ladder or window in the specified direction, put a painting
@@ -1128,20 +1128,20 @@ public class ComponentTFTowerWing extends StructureTFComponent {
         int cy = decoTop - rand.nextInt(decoTop - 7) - 2;
         int cz = size / 2;
 
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 0, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx - 1, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 1, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 0, cy + 0, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 0, cy + 0, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx - 1, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 1, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx, cy, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx, cy, cz + 1, sbb);
 
-        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 0, cy + 1, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx - 1, cy + 1, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx + 1, cy + 1, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx + 0, cy + 1, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx + 0, cy + 1, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx, cy + 1, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx - 1, cy + 1, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx + 1, cy + 1, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx, cy + 1, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.torch, 0, cx, cy + 1, cz + 1, sbb);
 
         for (int y = cy; y < decoTop - 1; y++) {
-            placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx + 0, y, cz + 0, sbb);
+            placeBlockAtCurrentPosition(world, Blocks.fence, 0, cx, y, cz, sbb);
         }
     }
 
@@ -1296,7 +1296,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
                             getVineMeta(2),
                             moss.posX + 1,
                             decoTop - y,
-                            moss.posZ + 0,
+                            moss.posZ,
                             sbb);
                     placeBlockAtCurrentPosition(
                             world,
@@ -1304,13 +1304,13 @@ public class ComponentTFTowerWing extends StructureTFComponent {
                             getVineMeta(0),
                             moss.posX - 1,
                             decoTop - y,
-                            moss.posZ + 0,
+                            moss.posZ,
                             sbb);
                     placeBlockAtCurrentPosition(
                             world,
                             Blocks.vine,
                             getVineMeta(3),
-                            moss.posX + 0,
+                            moss.posX,
                             decoTop - y,
                             moss.posZ + 1,
                             sbb);
@@ -1318,7 +1318,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
                             world,
                             Blocks.vine,
                             getVineMeta(1),
-                            moss.posX + 0,
+                            moss.posX,
                             decoTop - y,
                             moss.posZ - 1,
                             sbb);
@@ -1371,10 +1371,10 @@ public class ComponentTFTowerWing extends StructureTFComponent {
         int cx = size / 2;
         int cz = cx;
 
-        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx + 0, 1, cz + 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx + 0, 1, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx + 1, 1, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx - 1, 1, cz + 0, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx, 1, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx, 1, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx + 1, 1, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stone_slab, 0, cx - 1, 1, cz, sbb);
 
         if (size > 7) {
             placeBlockAtCurrentPosition(world, Blocks.double_stone_slab, 0, cx - 1, 1, cz - 1, sbb);
@@ -1384,7 +1384,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
         }
 
         // place a cute planted thing
-        placeBlockAtCurrentPosition(world, Blocks.grass, 0, cx + 0, 1, cz + 0, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.grass, 0, cx, 1, cz, sbb);
 
         Block planterBlock;
         int planterMeta;
@@ -1414,7 +1414,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
                 planterMeta = 0;
             }
         }
-        placeBlockAtCurrentPosition(world, planterBlock, planterMeta, cx + 0, 2, cz + 0, sbb);
+        placeBlockAtCurrentPosition(world, planterBlock, planterMeta, cx, 2, cz, sbb);
 
         // try to grow a tree
         if (planterBlock == Blocks.sapling) {
@@ -1463,7 +1463,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
             placeWellStructure(world, waterOrLava, cx, cy, cz, sbb);
         }
 
-        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx + 0, cy - 1, cz + 0, sbb);
+        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx, cy - 1, cz, sbb);
 
     }
 
@@ -1525,7 +1525,7 @@ public class ComponentTFTowerWing extends StructureTFComponent {
         // }
         //
 
-        placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 0, dz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy, dz, sbb);
         placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 1, dz, sbb);
         // updateLight(world, dx, dy + 0, dz);
         // updateLight(world, dx, dy + 1, dz);
@@ -1538,25 +1538,25 @@ public class ComponentTFTowerWing extends StructureTFComponent {
         if (dx == 0) {
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx - 1, dy + 0, dz, sbb);
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx - 1, dy + 1, dz, sbb);
-            updateLight(world, dx - 1, dy + 0, dz);
+            updateLight(world, dx - 1, dy, dz);
             updateLight(world, dx - 1, dy + 1, dz);
         }
         if (dx == size - 1) {
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx + 1, dy + 0, dz, sbb);
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx + 1, dy + 1, dz, sbb);
-            updateLight(world, dx + 1, dy + 0, dz);
+            updateLight(world, dx + 1, dy, dz);
             updateLight(world, dx + 1, dy + 1, dz);
         }
         if (dz == 0) {
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 0, dz - 1, sbb);
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 1, dz - 1, sbb);
-            updateLight(world, dx, dy + 0, dz - 1);
+            updateLight(world, dx, dy, dz - 1);
             updateLight(world, dx, dy + 1, dz - 1);
         }
         if (dz == size - 1) {
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 0, dz + 1, sbb);
             // placeBlockAtCurrentPosition(world, Blocks.air, 0, dx, dy + 1, dz + 1, sbb);
-            updateLight(world, dx, dy + 0, dz + 1);
+            updateLight(world, dx, dy, dz + 1);
             updateLight(world, dx, dy + 1, dz + 1);
         }
     }
@@ -2209,18 +2209,18 @@ public class ComponentTFTowerWing extends StructureTFComponent {
     }
 
     private void placeWellStructure(World world, Block waterOrLava, int cx, int cy, int cz, StructureBoundingBox sbb) {
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy + 0, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy, cz - 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.stone_slab, 5, cx - 1, cy + 1, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 0, cy + 0, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy + 0, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx, cy, cz - 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy, cz - 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.stone_slab, 5, cx + 1, cy + 1, cz - 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx + 0, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy + 0, cz + 0, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy + 0, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, waterOrLava, 0, cx, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy, cz, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx - 1, cy, cz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.stone_slab, 5, cx - 1, cy + 1, cz + 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 0, cy + 0, cz + 1, sbb);
-        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy + 0, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx, cy, cz + 1, sbb);
+        placeBlockAtCurrentPosition(world, Blocks.stonebrick, 0, cx + 1, cy, cz + 1, sbb);
         placeBlockAtCurrentPosition(world, Blocks.stone_slab, 5, cx + 1, cy + 1, cz + 1, sbb);
 
     }
