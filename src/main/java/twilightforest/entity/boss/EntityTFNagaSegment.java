@@ -24,6 +24,8 @@ public class EntityTFNagaSegment extends Entity {
     private int deathCounter;
     private int attackCooldown;
     private boolean hasFollowPosition;
+    private float followPrevYaw;
+    private float followPrevPitch;
 
     public EntityTFNagaSegment(World par1World) {
         super(par1World);
@@ -80,7 +82,13 @@ public class EntityTFNagaSegment extends Entity {
 
         // the head positions attached segments, dont apply their movement a second time
         if (isAttached()) {
-            if (!this.worldObj.isRemote) {
+            if (this.worldObj.isRemote) {
+                lastTickPosX = prevPosX;
+                lastTickPosY = prevPosY;
+                lastTickPosZ = prevPosZ;
+                prevRotationYaw = followPrevYaw;
+                prevRotationPitch = followPrevPitch;
+            } else {
                 collideWithOthers();
             }
             return;
@@ -147,8 +155,8 @@ public class EntityTFNagaSegment extends Entity {
         lastTickPosX = prevPosX = hasFollowPosition ? posX : x;
         lastTickPosY = prevPosY = hasFollowPosition ? posY : y;
         lastTickPosZ = prevPosZ = hasFollowPosition ? posZ : z;
-        prevRotationYaw = hasFollowPosition ? rotationYaw : MathHelper.wrapAngleTo180_float(yaw);
-        prevRotationPitch = hasFollowPosition ? rotationPitch : pitch;
+        followPrevYaw = prevRotationYaw = hasFollowPosition ? rotationYaw : MathHelper.wrapAngleTo180_float(yaw);
+        followPrevPitch = prevRotationPitch = hasFollowPosition ? rotationPitch : pitch;
         setPosition(x, y, z);
         setRotation(yaw, pitch);
         motionX = motionY = motionZ = 0;
