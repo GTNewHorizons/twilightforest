@@ -101,6 +101,10 @@ public class TFCommonProxy implements IGuiHandler {
         return null;
     }
 
+    public int getForceFieldBlockRenderID() {
+        return -1;
+    }
+
     /**
      * Spawns a particle. This is my copy of RenderGlobal.spawnParticle where I implement custom particles. Null op
      * except on the client.
