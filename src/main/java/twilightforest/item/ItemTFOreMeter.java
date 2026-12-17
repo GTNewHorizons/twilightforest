@@ -10,6 +10,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import com.gtnewhorizon.gtnhlib.chat.customcomponents.ChatComponentNumber;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import twilightforest.TwilightForestMod;
@@ -89,24 +91,24 @@ public class ItemTFOreMeter extends ItemTF {
                         "twilightforest.oremeter.summary",
                         diameter,
                         diameter,
-                        String.format("%,d", counts.total())));
+                        new ChatComponentNumber(counts.total())));
 
         player.addChatMessage(
                 new ChatComponentTranslation(
                         "twilightforest.oremeter.ores",
-                        String.format("%,d", counts.coal),
-                        String.format("%,d", counts.iron),
-                        String.format("%,d", counts.gold),
-                        String.format("%,d", counts.diamond),
-                        String.format("%,d", counts.exposedDiamond)));
+                        new ChatComponentNumber(counts.coal),
+                        new ChatComponentNumber(counts.iron),
+                        new ChatComponentNumber(counts.gold),
+                        new ChatComponentNumber(counts.diamond),
+                        new ChatComponentNumber(counts.exposedDiamond)));
 
         player.addChatMessage(
                 new ChatComponentTranslation(
                         "twilightforest.oremeter.additional",
-                        String.format("%,d", counts.lapis),
-                        String.format("%,d", counts.redstone),
-                        String.format("%,d", counts.roots),
-                        String.format("%,d", counts.oreRoots)));
+                        new ChatComponentNumber(counts.lapis),
+                        new ChatComponentNumber(counts.redstone),
+                        new ChatComponentNumber(counts.roots),
+                        new ChatComponentNumber(counts.oreRoots)));
     }
 
     public float percent(int count, int total) {
