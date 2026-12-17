@@ -160,7 +160,7 @@ public class TFWeatherRenderer extends IRenderHandler {
                                         f13,
                                         f13,
                                         ((1.0F - f12 * f12) * 0.5F + 0.5F) * rainStrength);
-                                tessellator.setTranslation(-d0 * 1.0D, -d1 * 1.0D, -d2 * 1.0D);
+                                tessellator.setTranslation(-d0, -d1, -d2);
                                 tessellator.addVertexWithUV(
                                         (double) ((float) i1 - f6) + 0.5D,
                                         l1,
@@ -211,7 +211,7 @@ public class TFWeatherRenderer extends IRenderHandler {
                                         f15,
                                         f15,
                                         ((1.0F - f14 * f14) * 0.3F + 0.5F) * rainStrength);
-                                tessellator.setTranslation(-d0 * 1.0D, -d1 * 1.0D, -d2 * 1.0D);
+                                tessellator.setTranslation(-d0, -d1, -d2);
                                 tessellator.addVertexWithUV(
                                         (double) ((float) i1 - f6) + 0.5D,
                                         l1,

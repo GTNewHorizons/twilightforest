@@ -120,7 +120,7 @@ public class BlockTFCinderFurnace extends BlockContainer {
 
         if (this.isLit) {
             float f = (float) x + 0.5F;
-            float f1 = (float) y + 0.0F + random.nextFloat() * 6.0F / 16.0F;
+            float f1 = (float) y + random.nextFloat() * 6.0F / 16.0F;
             float f2 = (float) z + 0.5F;
             float f3 = 0.52F;
             float f4 = random.nextFloat() * 0.6F - 0.3F;
