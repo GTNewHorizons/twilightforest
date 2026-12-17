@@ -695,6 +695,7 @@ achievement.twilightProgressCastle.desc=What could even be in that castle?!?
 
 chat.tf.wrongportalitem=Hm, what do you expect to happen? Try to use %s.
 chat.tf.pedestalunworthy=You are unworthy.
+chat.tf.keptaccessoriespending=[TwilightForest] Some kept accessories are waiting for free inventory space.
 
 progressionBook.author=A Forgotten Explorer
 progressionBook.default.title=Notes on the Unexplained
