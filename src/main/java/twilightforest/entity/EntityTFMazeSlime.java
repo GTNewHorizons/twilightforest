@@ -1,7 +1,6 @@
 package twilightforest.entity;
 
 import net.minecraft.block.Block;
-import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
@@ -30,9 +29,9 @@ public class EntityTFMazeSlime extends EntitySlime {
     }
 
     @Override
-    public void setSlimeSize(int par1) {
-        super.setSlimeSize(par1);
-        this.experienceValue = par1 + 3;
+    public void setSlimeSize(int size) {
+        super.setSlimeSize(size);
+        this.experienceValue = size + 3;
     }
 
     /**
@@ -45,16 +44,6 @@ public class EntityTFMazeSlime extends EntitySlime {
                 && this.worldObj.getCollidingBoundingBoxes(this, this.boundingBox).isEmpty()
                 && !this.worldObj.isAnyLiquid(this.boundingBox)
                 && this.isValidLightLevel();
-    }
-
-    /**
-     * Set monster attributes
-     */
-    @Override
-    protected void applyEntityAttributes() {
-        super.applyEntityAttributes();
-        int size = this.getSlimeSize();
-        this.getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(2.0D * size * size); // max health
     }
 
     /**
@@ -82,7 +71,7 @@ public class EntityTFMazeSlime extends EntitySlime {
             slimeParticleString = "blockcrack_" + Block.getIdFromBlock(TFBlocks.mazestone) + "_1";
         }
 
-        return slimeParticleString;
+        return this.slimeParticleString;
     }
 
     /**
@@ -101,8 +90,11 @@ public class EntityTFMazeSlime extends EntitySlime {
             if (this.worldObj.isThundering()) {
                 int var5 = this.worldObj.skylightSubtracted;
                 this.worldObj.skylightSubtracted = 10;
-                var4 = this.worldObj.getBlockLightValue(var1, var2, var3);
-                this.worldObj.skylightSubtracted = var5;
+                try {
+                    var4 = this.worldObj.getBlockLightValue(var1, var2, var3);
+                } finally {
+                    this.worldObj.skylightSubtracted = var5;
+                }
             }
 
             return var4 <= this.rand.nextInt(8);

@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import java.util.Locale;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -36,36 +38,36 @@ public class ItemTFMazeMap extends ItemMap {
     }
 
     @SideOnly(Side.CLIENT)
-    public static TFMazeMapData getMPMapData(int par0, World par1World) {
-        String mapName = STR_ID + "_" + par0;
+    public static TFMazeMapData getMPMapData(int mapID, World world) {
+        String mapName = STR_ID + "_" + mapID;
 
-        TFMazeMapData mapData = (TFMazeMapData) par1World.loadItemData(TFMazeMapData.class, mapName);
+        TFMazeMapData mapData = (TFMazeMapData) world.loadItemData(TFMazeMapData.class, mapName);
 
         // System.out.println("Incoming maze data! = " + mapData);
 
         if (mapData == null) {
             mapData = new TFMazeMapData(mapName);
-            par1World.setItemData(mapName, mapData);
+            world.setItemData(mapName, mapData);
         }
 
         return mapData;
     }
 
     @Override
-    public TFMazeMapData getMapData(ItemStack par1ItemStack, World par2World) {
-        TFMazeMapData mapData = (TFMazeMapData) par2World
-                .loadItemData(TFMazeMapData.class, STR_ID + "_" + par1ItemStack.getItemDamage());
+    public TFMazeMapData getMapData(ItemStack itemStack, World world) {
+        TFMazeMapData mapData = (TFMazeMapData) world
+                .loadItemData(TFMazeMapData.class, STR_ID + "_" + itemStack.getItemDamage());
 
-        if (mapData == null && !par2World.isRemote) {
-            par1ItemStack.setItemDamage(par2World.getUniqueDataId(STR_ID));
-            String mapName = STR_ID + "_" + par1ItemStack.getItemDamage();
+        if (mapData == null && !world.isRemote) {
+            itemStack.setItemDamage(world.getUniqueDataId(STR_ID));
+            String mapName = STR_ID + "_" + itemStack.getItemDamage();
             mapData = new TFMazeMapData(mapName);
-            mapData.xCenter = par2World.getWorldInfo().getSpawnX();
-            mapData.zCenter = par2World.getWorldInfo().getSpawnZ();
+            mapData.xCenter = world.getWorldInfo().getSpawnX();
+            mapData.zCenter = world.getWorldInfo().getSpawnZ();
             mapData.scale = 0;
-            mapData.dimension = par2World.provider.dimensionId;
+            mapData.dimension = world.provider.dimensionId;
             mapData.markDirty();
-            par2World.setItemData(mapName, mapData);
+            world.setItemData(mapName, mapData);
         }
 
         return mapData;
@@ -74,19 +76,23 @@ public class ItemTFMazeMap extends ItemMap {
     /**
      * Maze map update data. Look at scale 0 for walls, and maybe ores.
      */
-    public void updateMapData(World par1World, Entity par2Entity, TFMazeMapData par3MapData) {
-        int yDraw = MathHelper.floor_double(par2Entity.posY - (double) par3MapData.yCenter);
+    public void updateMapData(World world, Entity entity, TFMazeMapData mapData) {
+        int yDraw = MathHelper.floor_double(entity.posY - (double) mapData.yCenter);
 
-        if (par1World.provider.dimensionId == par3MapData.dimension && yDraw > -YSEARCH && yDraw < YSEARCH) {
+        if (entity instanceof EntityPlayer player && world.provider.dimensionId == mapData.dimension
+                && yDraw > -YSEARCH
+                && yDraw < YSEARCH
+                && mapData.yCenter >= 0
+                && mapData.yCenter < world.getActualHeight()) {
             short xSize = 128;
             short zSize = 128;
-            int xCenter = par3MapData.xCenter;
-            int zCenter = par3MapData.zCenter;
-            int xDraw = MathHelper.floor_double(par2Entity.posX - (double) xCenter) + xSize / 2;
-            int zDraw = MathHelper.floor_double(par2Entity.posZ - (double) zCenter) + zSize / 2;
+            int xCenter = mapData.xCenter;
+            int zCenter = mapData.zCenter;
+            int xDraw = MathHelper.floor_double(entity.posX - (double) xCenter) + xSize / 2;
+            int zDraw = MathHelper.floor_double(entity.posZ - (double) zCenter) + zSize / 2;
             int drawSize = 16;
 
-            MapInfo mapInfo = par3MapData.func_82568_a((EntityPlayer) par2Entity);
+            MapInfo mapInfo = mapData.func_82568_a(player);
             ++mapInfo.field_82569_d;
 
             for (int xStep = xDraw - drawSize + 1; xStep < xDraw + drawSize; ++xStep) {
@@ -101,13 +107,13 @@ public class ItemTFMazeMap extends ItemMap {
                             boolean var20 = xOffset * xOffset + zOffset * zOffset > (drawSize - 2) * (drawSize - 2);
                             int xDraw2 = (xCenter + xStep - xSize / 2);
                             int zDraw2 = (zCenter + zStep - zSize / 2);
-                            Chunk chunk = par1World.getChunkFromBlockCoords(xDraw2, zDraw2);
+                            Chunk chunk = world.getChunkFromBlockCoords(xDraw2, zDraw2);
                             int x15 = xDraw2 & 15;
                             int z15 = zDraw2 & 15;
                             int heightValue;
                             int colorIndex;
 
-                            heightValue = par3MapData.yCenter;
+                            heightValue = mapData.yCenter;
                             Block blockID = chunk.getBlock(x15, heightValue, z15);
 
                             byte tint = 1;
@@ -118,7 +124,11 @@ public class ItemTFMazeMap extends ItemMap {
 
                             if (blockID == Blocks.stone && mapOres) {
                                 for (int i = -YSEARCH; i <= YSEARCH; i++) {
-                                    Block searchID = chunk.getBlock(x15, heightValue + i, z15);
+                                    int searchY = heightValue + i;
+                                    if (searchY < 0 || searchY >= world.getActualHeight()) {
+                                        continue;
+                                    }
+                                    Block searchID = chunk.getBlock(x15, searchY, z15);
                                     if (searchID != Blocks.stone) {
                                         blockID = searchID;
                                         if (i > 0) {
@@ -157,7 +167,7 @@ public class ItemTFMazeMap extends ItemMap {
                                 } else if (blockID == Blocks.emerald_ore) {
                                     colorIndex = MapColor.emeraldColor.colorIndex;
                                 } else if (blockID != Blocks.air
-                                        && blockID.getUnlocalizedName().toLowerCase().contains("ore")) {
+                                        && blockID.getUnlocalizedName().toLowerCase(Locale.ROOT).contains("ore")) {
                                             // any other ore, catchall
                                             colorIndex = MapColor.pinkColor.colorIndex;
                                         }
@@ -165,7 +175,7 @@ public class ItemTFMazeMap extends ItemMap {
 
                             if (zStep >= 0 && xOffset * xOffset + zOffset * zOffset < drawSize * drawSize
                                     && (!var20 || (xStep + zStep & 1) != 0)) {
-                                byte existingColor = par3MapData.colors[xStep + zStep * xSize];
+                                byte existingColor = mapData.colors[xStep + zStep * xSize];
                                 byte tintedColor = (byte) (colorIndex * 4 + tint);
 
                                 if (existingColor != tintedColor) {
@@ -177,14 +187,14 @@ public class ItemTFMazeMap extends ItemMap {
                                         lowNumber = zStep;
                                     }
 
-                                    par3MapData.colors[xStep + zStep * xSize] = tintedColor;
+                                    mapData.colors[xStep + zStep * xSize] = tintedColor;
                                 }
                             }
                         }
                     }
 
                     if (highNumber <= lowNumber) {
-                        par3MapData.setColumnDirty(xStep, highNumber, lowNumber);
+                        mapData.setColumnDirty(xStep, highNumber, lowNumber);
                     }
                 }
             }
@@ -192,15 +202,17 @@ public class ItemTFMazeMap extends ItemMap {
     }
 
     /**
-     * Called each tick as long the item is on a player inventory. Uses by maps to check if is on a player hand and
-     * update it's contents.
+     * Called each tick as long the item stack is on a player inventory. Uses by maps to check if is on a player hand
+     * and update it's contents.
      */
-    public void onUpdate(ItemStack par1ItemStack, World par2World, Entity par3Entity, int par4, boolean isActiveItem) {
-        if (!par2World.isRemote) {
-            TFMazeMapData mapData = this.getMapData(par1ItemStack, par2World);
-
-            if (par3Entity instanceof EntityPlayer player) {
-                mapData.updateVisiblePlayers(player, par1ItemStack);
+    public void onUpdate(ItemStack itemStack, World world, Entity entity, int unused, boolean isActiveItem) {
+        if (!world.isRemote) {
+            TFMazeMapData mapData = this.getMapData(itemStack, world);
+            if (mapData == null) {
+                return;
+            }
+            if (entity instanceof EntityPlayer player) {
+                mapData.updateVisiblePlayers(player, itemStack);
 
                 int yProximity = MathHelper.floor_double(player.posY - mapData.yCenter);
                 if (yProximity < -YSEARCH || yProximity > YSEARCH) {
@@ -213,34 +225,38 @@ public class ItemTFMazeMap extends ItemMap {
                 }
             }
 
-            if (isActiveItem) {
-                this.updateMapData(par2World, par3Entity, mapData);
+            if (isActiveItem && entity instanceof EntityPlayer) {
+                this.updateMapData(world, entity, mapData);
             }
         }
     }
 
     /**
-     * Called when item is crafted/smelted. Used only by maps so far.
+     * Called when item stack is crafted/smelted. Used only by maps so far.
      */
     @Override
-    public void onCreated(ItemStack par1ItemStack, World par2World, EntityPlayer par3EntityPlayer) {
-        par1ItemStack.setItemDamage(par2World.getUniqueDataId(STR_ID));
-        String mapName = STR_ID + "_" + par1ItemStack.getItemDamage();
+    public void onCreated(ItemStack itemStack, World world, EntityPlayer player) {
+        // The client must not allocate its own persistent map ID.
+        if (world.isRemote || player == null) {
+            return;
+        }
+        itemStack.setItemDamage(world.getUniqueDataId(STR_ID));
+        String mapName = STR_ID + "_" + itemStack.getItemDamage();
         TFMazeMapData mapData = new TFMazeMapData(mapName);
-        par2World.setItemData(mapName, mapData);
-        mapData.xCenter = MathHelper.floor_double(par3EntityPlayer.posX);
-        mapData.yCenter = MathHelper.floor_double(par3EntityPlayer.posY);
-        mapData.zCenter = MathHelper.floor_double(par3EntityPlayer.posZ);
+        world.setItemData(mapName, mapData);
+        mapData.xCenter = MathHelper.floor_double(player.posX);
+        mapData.yCenter = MathHelper.floor_double(player.posY);
+        mapData.zCenter = MathHelper.floor_double(player.posZ);
         mapData.scale = 0;
-        mapData.dimension = par2World.provider.dimensionId;
+        mapData.dimension = world.provider.dimensionId;
         mapData.markDirty();
     }
 
     /**
-     * Return an item rarity from EnumRarity
+     * Return an item stack rarity from EnumRarity
      */
     @Override
-    public EnumRarity getRarity(ItemStack par1ItemStack) {
+    public EnumRarity getRarity(ItemStack itemStack) {
         return mapOres ? EnumRarity.epic : EnumRarity.uncommon;
     }
 
@@ -253,19 +269,23 @@ public class ItemTFMazeMap extends ItemMap {
     }
 
     /**
-     * returns null if no update is to be sent
-     * 
+     * Returns null if no update is to be sent
+     *
      * We have re-written this to provide a Packet250CustomPayload to be sent, since the map data packet is only for the
-     * actual map map.
+     * actual map.
      */
     @Override
     public Packet func_150911_c(ItemStack itemStack, World world, EntityPlayer player) {
         // System.out.println("Making maze map packet");
         // System.out.println("yCenter = " + this.getMapData(itemStack, world).yCenter);
 
-        byte[] mapBytes = this.getMapData(itemStack, world).getUpdatePacketData(itemStack, world, player);
+        TFMazeMapData mapData = this.getMapData(itemStack, world);
+        if (mapData == null) {
+            return null;
+        }
+        byte[] mapBytes = mapData.getUpdatePacketData(itemStack, world, player);
 
-        if (mapBytes == null) {
+        if (mapBytes == null || mapBytes.length == 0) {
             return null;
         } else {
             short uniqueID = (short) itemStack.getItemDamage();
@@ -287,9 +307,8 @@ public class ItemTFMazeMap extends ItemMap {
      */
     @Override
     @SideOnly(Side.CLIENT)
-    public void registerIcons(IIconRegister par1IconRegister) {
-        this.itemIcon = par1IconRegister
-                .registerIcon(TwilightForestMod.ID + ":" + this.getUnlocalizedName().substring(5));
+    public void registerIcons(IIconRegister iconRegister) {
+        this.itemIcon = iconRegister.registerIcon(TwilightForestMod.ID + ":" + this.getUnlocalizedName().substring(5));
     }
 
 }

@@ -11,10 +11,7 @@ import twilightforest.TFTreasure;
 
 public class ComponentTFStrongholdTreasureCorridor extends StructureTFStrongholdComponent {
 
-    public ComponentTFStrongholdTreasureCorridor() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
+    public ComponentTFStrongholdTreasureCorridor() {}
 
     public ComponentTFStrongholdTreasureCorridor(int i, int facing, int x, int y, int z) {
         super(i, facing, x, y, z);

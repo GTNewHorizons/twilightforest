@@ -48,9 +48,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
     private void RenderRotatedBlock(RenderBlocks renderer, BlockTFNagastone2 block, int x, int y, int z) {
         World world = Minecraft.getMinecraft().theWorld;
+        if (world == null || !(world.getTileEntity(x, y, z) instanceof TileEntityTFNagastone te)) {
+            renderer.renderStandardBlock(block, x, y, z);
+            return;
+        }
         int meta = world.getBlockMetadata(x, y, z);
         block.Check4Neighbours(world, x, y, z);
-        TileEntityTFNagastone te = (TileEntityTFNagastone) world.getTileEntity(x, y, z);
         Direction dir = block.DirectionFromMeta(meta);
         Yaw face = block.FacingFromMeta(meta);
 
@@ -64,10 +67,9 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
         // heads
         if (((BlockTFNagastone2) block).isHead) {
             switch (dir) {
-                case DOWN:
+                case DOWN -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 1;
@@ -78,8 +80,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.TOP_TIP;
                             iconZPos = block.FACE_LEFT;
                             iconZNeg = block.FACE_LEFT;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
@@ -90,8 +92,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.BOTTOM_TIP;
                             iconZPos = block.FACE_RIGHT;
                             iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 2;
@@ -102,8 +104,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_RIGHT;
                             iconZPos = block.TOP_TIP;
                             iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 1;
@@ -114,16 +116,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_LEFT;
                             iconZPos = block.BOTTOM_TIP;
                             iconZNeg = block.TOP_TIP;
-                            break;
+                        }
                     }
 
                     iconYPos = block.CROSS_SECTION;
                     iconYNeg = block.FACE_FRONT;
-                    break;
-                case UP:
+                }
+                case UP -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 1;
                             renderer.uvRotateWest = 2;
                             renderer.uvRotateSouth = 2;
@@ -134,8 +135,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.TOP_TIP;
                             iconZPos = block.FACE_RIGHT;
                             iconZNeg = block.FACE_RIGHT;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
@@ -146,8 +147,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.BOTTOM_TIP;
                             iconZPos = block.FACE_LEFT;
                             iconZNeg = block.FACE_LEFT;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 2;
@@ -158,8 +159,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_LEFT;
                             iconZPos = block.TOP_TIP;
                             iconZNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 2;
                             renderer.uvRotateWest = 1;
                             renderer.uvRotateSouth = 1;
@@ -170,17 +171,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconXNeg = block.FACE_RIGHT;
                             iconZPos = block.BOTTOM_TIP;
                             iconZNeg = block.TOP_TIP;
-                            break;
+                        }
                     }
 
                     iconYPos = block.FACE_FRONT;
                     iconYNeg = block.CROSS_SECTION;
-                    break;
-                default:
-                case SIDE:
+                }
+                case SIDE -> {
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -193,8 +192,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_LEFT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -207,8 +206,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_RIGHT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -221,8 +220,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.FACE_FRONT;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             renderer.uvRotateEast = 0;
                             renderer.uvRotateWest = 0;
                             renderer.uvRotateSouth = 0;
@@ -235,28 +234,23 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                             iconZNeg = block.CROSS_SECTION;
                             iconYPos = block.TOP_TIP;
                             iconYNeg = block.BOTTOM_TIP;
-                            break;
+                        }
                     }
-                    break;
+                }
             }
         }
         // Tails
         else {
             switch (dir) {
-                case DOWN:
+                case DOWN -> {
                     iconYNeg = block.CROSS_SECTION;
                     iconYPos = block.CROSS_SECTION;
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WS:
-                                case WN:
-                                case triE:
-                                case W:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WS, WN, triE, W -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -265,11 +259,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case ES:
-                                case EN:
-                                case triW:
-                                case E:
+                                }
+                                case ES, EN, triW, E -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_LONG;
@@ -278,16 +269,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case EW:
+                                }
+                                case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -296,8 +287,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -306,15 +297,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
@@ -341,9 +332,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
-                                case W:
-                                case triE:
+                            switch (te.getConnectionType(4)) {
+                                case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.TRIPLE_RIGHT_UP_RB;
@@ -352,9 +342,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.TRIPLE_RIGHT_UP_RB;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.TRIPLE_RIGHT_DOWN_RB;
@@ -363,12 +352,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.TRIPLE_RIGHT_DOWN_RB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.RIGHT_SIDE;
@@ -377,8 +362,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case UW:
+                                }
+                                case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_UP_CLEAR;
@@ -387,8 +372,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_UP_CLEAR;
                                     }
-                                    break;
-                                case UE:
+                                }
+                                case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_UP_ORNATED;
@@ -397,8 +382,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_UP_ORNATED;
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_DOWN_CLEAR;
@@ -407,8 +392,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_DOWN_ORNATED;
@@ -417,9 +402,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.LEFT_CROSS;
@@ -428,8 +412,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.LEFT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -438,8 +422,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_RIGHT_UP_LB;
@@ -448,19 +432,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
+                                }
                             }
 
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WS:
-                                case WN:
-                                case triE:
-                                case W:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WS, WN, triE, W -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_LONG;
@@ -469,11 +449,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case ES:
-                                case EN:
-                                case triW:
-                                case E:
+                                }
+                                case ES, EN, triW, E -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -482,16 +459,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case EW:
+                                }
+                                case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -500,8 +477,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -510,15 +487,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
@@ -545,9 +522,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
-                                case W:
-                                case triE:
+                            switch (te.getConnectionType(4)) {
+                                case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.TRIPLE_LEFT_DOWN_LB;
@@ -556,9 +532,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.TRIPLE_LEFT_DOWN_LB;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.TRIPLE_LEFT_UP_LB;
@@ -567,12 +542,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.TRIPLE_LEFT_UP_LB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.LEFT_SIDE;
@@ -581,8 +552,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case UW:
+                                }
+                                case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_UP_ORNATED;
@@ -591,8 +562,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_UP_ORNATED;
                                     }
-                                    break;
-                                case UE:
+                                }
+                                case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_UP_CLEAR;
@@ -601,8 +572,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_UP_CLEAR;
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_DOWN_ORNATED;
@@ -611,8 +582,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_DOWN_CLEAR;
@@ -621,9 +592,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_CROSS;
@@ -632,8 +602,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -642,8 +612,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_LEFT_UP_RB;
@@ -652,19 +622,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
+                                }
                             }
 
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WN:
-                                case EN:
-                                case triS:
-                                case N:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WN, EN, triS, N -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_LONG;
@@ -673,11 +639,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case WS:
-                                case ES:
-                                case triN:
-                                case S:
+                                }
+                                case WS, ES, triN, S -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -686,8 +649,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case NS:
+                                }
+                                case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -696,8 +659,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -706,8 +669,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -716,22 +679,21 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
-                                case N:
-                                case triS:
+                            switch (te.getConnectionType(2)) {
+                                case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.TRIPLE_LEFT_DOWN_LB;
@@ -740,9 +702,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.TRIPLE_LEFT_DOWN_LB;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.TRIPLE_LEFT_UP_LB;
@@ -751,12 +712,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.TRIPLE_LEFT_UP_LB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.LEFT_SIDE;
@@ -765,8 +722,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case UN:
+                                }
+                                case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_UP_ORNATED;
@@ -775,8 +732,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_UP_ORNATED;
                                     }
-                                    break;
-                                case US:
+                                }
+                                case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_UP_CLEAR;
@@ -785,8 +742,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_UP_CLEAR;
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_DOWN_ORNATED;
@@ -795,8 +752,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_DOWN_CLEAR;
@@ -805,9 +762,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_CROSS;
@@ -816,8 +772,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -826,8 +782,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_RIGHT_UP_LB;
@@ -836,7 +792,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
@@ -861,16 +817,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WN:
-                                case EN:
-                                case triS:
-                                case N:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WN, EN, triS, N -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -879,11 +831,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case WS:
-                                case ES:
-                                case triN:
-                                case S:
+                                }
+                                case WS, ES, triN, S -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
@@ -892,8 +841,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case NS:
+                                }
+                                case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -902,8 +851,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -912,8 +861,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -922,22 +871,21 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
-                                case N:
-                                case triS:
+                            switch (te.getConnectionType(2)) {
+                                case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.TRIPLE_RIGHT_UP_RB;
@@ -946,9 +894,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.TRIPLE_RIGHT_UP_RB;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.TRIPLE_RIGHT_DOWN_RB;
@@ -957,12 +904,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.TRIPLE_RIGHT_DOWN_RB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.RIGHT_SIDE;
@@ -971,8 +914,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case UN:
+                                }
+                                case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_UP_CLEAR;
@@ -981,8 +924,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_UP_CLEAR;
                                     }
-                                    break;
-                                case US:
+                                }
+                                case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_UP_ORNATED;
@@ -991,8 +934,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_UP_ORNATED;
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_DOWN_CLEAR;
@@ -1001,8 +944,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_DOWN_ORNATED;
@@ -1011,9 +954,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_CROSS;
@@ -1022,8 +964,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -1032,8 +974,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_LEFT_UP_RB;
@@ -1042,7 +984,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
@@ -1067,23 +1009,18 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
+                        }
                     }
-                    break;
-                case UP:
+                }
+                case UP -> {
                     iconYNeg = block.CROSS_SECTION;
                     iconYPos = block.CROSS_SECTION;
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WS:
-                                case WN:
-                                case triE:
-                                case W:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WS, WN, triE, W -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1092,11 +1029,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case ES:
-                                case EN:
-                                case triW:
-                                case E:
+                                }
+                                case ES, EN, triW, E -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_LONG;
@@ -1105,16 +1039,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case EW:
+                                }
+                                case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1123,8 +1057,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1133,15 +1067,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
@@ -1168,9 +1102,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
-                                case W:
-                                case triE:
+                            switch (te.getConnectionType(4)) {
+                                case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.TRIPLE_LEFT_UP_RB;
@@ -1179,9 +1112,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -1190,12 +1122,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.LEFT_SIDE;
@@ -1204,8 +1132,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case UW:
+                                }
+                                case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_UP_CLEAR;
@@ -1214,8 +1142,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_UP_CLEAR;
                                     }
-                                    break;
-                                case UE:
+                                }
+                                case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_UP_ORNATED;
@@ -1224,8 +1152,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_UP_ORNATED;
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_DOWN_CLEAR;
@@ -1234,8 +1162,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_DOWN_ORNATED;
@@ -1244,9 +1172,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 2;
                                         iconZPos = block.LEFT_CROSS;
@@ -1255,8 +1182,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 1;
                                         iconZNeg = block.LEFT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -1265,8 +1192,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_RIGHT_UP_LB;
@@ -1275,19 +1202,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
+                                }
                             }
 
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WS:
-                                case WN:
-                                case triE:
-                                case W:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WS, WN, triE, W -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_LONG;
@@ -1296,11 +1219,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case ES:
-                                case EN:
-                                case triW:
-                                case E:
+                                }
+                                case ES, EN, triW, E -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1309,16 +1229,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case EW:
+                                }
+                                case EW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_LONG;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1327,8 +1247,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1337,15 +1257,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
@@ -1372,9 +1292,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
 
                             // Northern & southern faces
 
-                            switch (te.GetConnectionType(4)) {
-                                case W:
-                                case triE:
+                            switch (te.getConnectionType(4)) {
+                                case W, triE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -1383,9 +1302,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.TRIPLE_RIGHT_UP_LB;
@@ -1394,12 +1312,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 1;
                                         iconZPos = block.RIGHT_SIDE;
@@ -1408,8 +1322,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 2;
                                         iconZNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case UW:
+                                }
+                                case UW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_UP_ORNATED;
@@ -1418,8 +1332,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_UP_ORNATED;
                                     }
-                                    break;
-                                case UE:
+                                }
+                                case UE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_UP_CLEAR;
@@ -1428,8 +1342,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_UP_CLEAR;
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_DOWN_ORNATED;
@@ -1438,8 +1352,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_DOWN_CLEAR;
@@ -1448,9 +1362,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_CROSS;
@@ -1459,8 +1372,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -1469,8 +1382,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.TRIPLE_LEFT_UP_RB;
@@ -1479,19 +1392,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
+                                }
                             }
 
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WN:
-                                case EN:
-                                case triS:
-                                case N:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WN, EN, triS, N -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_LONG;
@@ -1500,11 +1409,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case WS:
-                                case ES:
-                                case triN:
-                                case S:
+                                }
+                                case WS, ES, triN, S -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1513,8 +1419,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case NS:
+                                }
+                                case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1523,8 +1429,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1533,8 +1439,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1543,22 +1449,21 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
-                                case N:
-                                case triS:
+                            switch (te.getConnectionType(2)) {
+                                case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -1567,9 +1472,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.TRIPLE_RIGHT_UP_LB;
@@ -1578,12 +1482,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 2;
                                         iconXPos = block.RIGHT_SIDE;
@@ -1592,8 +1492,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 1;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case UN:
+                                }
+                                case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_UP_ORNATED;
@@ -1602,8 +1502,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_UP_ORNATED;
                                     }
-                                    break;
-                                case US:
+                                }
+                                case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_UP_CLEAR;
@@ -1612,8 +1512,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_UP_CLEAR;
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_DOWN_ORNATED;
@@ -1622,8 +1522,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_DOWN_CLEAR;
@@ -1632,9 +1532,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_CROSS;
@@ -1643,8 +1542,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_RIGHT_DOWN_LB;
@@ -1653,8 +1552,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_RIGHT_UP_LB;
@@ -1663,7 +1562,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
@@ -1688,16 +1587,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
-                            switch (te.GetConnectionType(0)) {
-                                default:
-                                    break;
-                                case WN:
-                                case EN:
-                                case triS:
-                                case N:
+                            switch (te.getConnectionType(0)) {
+                                default -> {}
+                                case WN, EN, triS, N -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1706,11 +1601,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TIP;
                                     }
-                                    break;
-                                case WS:
-                                case ES:
-                                case triN:
-                                case S:
+                                }
+                                case WS, ES, triN, S -> {
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
@@ -1719,8 +1611,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TIP;
                                     }
-                                    break;
-                                case NS:
+                                }
+                                case NS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_LONG;
@@ -1729,8 +1621,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_LONG;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1739,8 +1631,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -1749,22 +1641,21 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case CROSS:
+                                }
+                                case CROSS -> {
                                     if (!te.neighbourDown && te.neighbourUp) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (te.neighbourDown && !te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
 
-                            switch (te.GetConnectionType(2)) {
-                                case N:
-                                case triS:
+                            switch (te.getConnectionType(2)) {
+                                case N, triS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.TRIPLE_LEFT_UP_RB;
@@ -1773,9 +1664,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -1784,12 +1674,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                     }
-                                    break;
-                                default:
-                                case D:
-                                case U:
-                                case UD:
-                                case NO:
+                                }
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 1;
                                         iconXPos = block.LEFT_SIDE;
@@ -1798,8 +1684,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 2;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case UN:
+                                }
+                                case UN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_UP_CLEAR;
@@ -1808,8 +1694,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_UP_CLEAR;
                                     }
-                                    break;
-                                case US:
+                                }
+                                case US -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_UP_ORNATED;
@@ -1818,8 +1704,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_UP_ORNATED;
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_DOWN_CLEAR;
@@ -1828,8 +1714,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_DOWN_CLEAR;
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_DOWN_ORNATED;
@@ -1838,9 +1724,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_DOWN_ORNATED;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_CROSS;
@@ -1849,8 +1734,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_CROSS;
                                     }
-                                    break;
-                                case triU:
+                                }
+                                case triU -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_LEFT_DOWN_RB;
@@ -1859,8 +1744,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                     }
-                                    break;
-                                case triD:
+                                }
+                                case triD -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.TRIPLE_LEFT_UP_RB;
@@ -1869,7 +1754,7 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.TRIPLE_RIGHT_UP_LB;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
@@ -1894,39 +1779,33 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                 }
                             }
 
-                            break;
+                        }
                     }
-                    break;
-                default:
-                case SIDE:
+                }
+                case SIDE -> {
                     iconYNeg = block.BOTTOM_LONG;
                     iconYPos = block.TOP_LONG;
-                    TileEntityTFNagastone upperTE = null;
                     Direction upperDirection = null;
                     Yaw upperFacing = null;
                     if (te.neighbourUp) {
-                        upperTE = (TileEntityTFNagastone) world.getTileEntity(x, y + 1, z);
                         int upperMeta = world.getBlockMetadata(x, y + 1, z);
                         upperDirection = block.DirectionFromMeta(upperMeta);
                         upperFacing = block.FacingFromMeta(upperMeta);
                     }
-                    TileEntityTFNagastone lowerTE = null;
                     Direction lowerDirection = null;
                     Yaw lowerFacing = null;
                     if (te.neighbourDown) {
-                        lowerTE = (TileEntityTFNagastone) world.getTileEntity(x, y - 1, z);
                         int lowerMeta = world.getBlockMetadata(x, y - 1, z);
                         lowerDirection = block.DirectionFromMeta(lowerMeta);
                         lowerFacing = block.FacingFromMeta(lowerMeta);
                     }
                     switch (face) {
-                        default:
-                        case EAST:
+                        default -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 3;
                             renderer.uvRotateTop = 3;
-                            switch (te.GetConnectionType(0)) {
-                                default:
+                            switch (te.getConnectionType(0)) {
+                                default -> {
                                     if (!(te.neighbourEast && te.neighbourWest)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.EAST) {
@@ -1965,9 +1844,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             }
                                         }
                                     }
-                                    break;
-                                case N:
-                                case triS:
+                                }
+                                case N, triS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -1976,9 +1854,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -1987,8 +1864,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case WS:
+                                }
+                                case WS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -1997,8 +1874,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case ES:
+                                }
+                                case ES -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2007,8 +1884,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case WN:
+                                }
+                                case WN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2017,8 +1894,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case EN:
+                                }
+                                case EN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2027,8 +1904,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2037,8 +1914,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2047,28 +1924,24 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourDown) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (!te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
                             iconXPos = block.CROSS_SECTION;
                             iconXNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(2)) {
-                                default:
-                                    break;
-                                case UN:
-                                case DN:
-                                case N:
+                            switch (te.getConnectionType(2)) {
+                                default -> {}
+                                case UN, DN, N -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_SIDE;
@@ -2077,10 +1950,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case US:
-                                case DS:
-                                case S:
+                                }
+                                case US, DS, S -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_SIDE;
@@ -2089,11 +1960,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case triN:
-                                case triS:
-                                case CROSS:
-                                case UD:
+                                }
+                                case triN, triS, CROSS, UD -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
@@ -2103,7 +1971,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TOP_LONG;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
@@ -2113,9 +1980,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.BOTTOM_LONG;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 2;
+                                                iconXPos = block.BOTTOM_LONG;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 2;
+                                                iconXNeg = block.TOP_TIP;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 1;
+                                                iconXPos = block.TOP_TIP;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 2;
+                                                iconXNeg = block.BOTTOM_LONG;
+                                            }
+                                        }
                                     }
-                                case U:
+                                }
+                                case U -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
@@ -2135,8 +2022,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.BOTTOM_LONG;
                                         }
                                     }
-                                    break;
-                                case D:
+                                }
+                                case D -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
@@ -2156,10 +2043,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.BOTTOM_TIP;
                                         }
                                     }
-                                    break;
-                                case triU:
-                                case triD:
-                                case NS:
+                                }
+                                case triU, triD, NS -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_SIDE;
@@ -2168,12 +2053,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
-                            switch (te.GetConnectionType(4)) {
-                                default:
+                            switch (te.getConnectionType(4)) {
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_SIDE;
@@ -2182,8 +2067,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2193,7 +2078,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.TRIPLE_LEFT_UP_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2203,9 +2087,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.LEFT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.RIGHT_UP_CLEAR;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.LEFT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.RIGHT_UP_ORNATED;
+                                            }
+                                        }
                                     }
-                                case UW:
+                                }
+                                case UW -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2225,8 +2129,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.RIGHT_UP_ORNATED;
                                         }
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2236,7 +2140,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2246,9 +2149,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.RIGHT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.LEFT_UP_ORNATED;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.RIGHT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.LEFT_UP_CLEAR;
+                                            }
+                                        }
                                     }
-                                case UE:
+                                }
+                                case UE -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2268,8 +2191,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.LEFT_UP_CLEAR;
                                         }
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2289,8 +2212,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.RIGHT_DOWN_ORNATED;
                                         }
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2310,9 +2233,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.LEFT_DOWN_CLEAR;
                                         }
                                     }
-                                    break;
-                                case UD:
-                                case CROSS:
+                                }
+                                case UD, CROSS -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2322,7 +2244,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.LEFT_CROSS;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2332,10 +2253,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.RIGHT_CROSS;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.TRIPLE_LEFT_UP_LB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.TRIPLE_RIGHT_UP_RB;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.TRIPLE_LEFT_UP_RB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            }
+                                        }
                                     }
-                                case U:
-                                case triD:
+                                }
+                                case U, triD -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2355,9 +2295,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                         }
                                     }
-                                    break;
-                                case D:
-                                case triU:
+                                }
+                                case D, triU -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2377,15 +2316,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                         }
                                     }
-                                    break;
+                                }
                             }
-                            break;
-                        case WEST:
+                        }
+                        case WEST -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 0;
                             renderer.uvRotateTop = 0;
-                            switch (te.GetConnectionType(0)) {
-                                default:
+                            switch (te.getConnectionType(0)) {
+                                default -> {
                                     if (!(te.neighbourEast && te.neighbourWest)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.EAST) {
@@ -2424,9 +2363,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             }
                                         }
                                     }
-                                    break;
-                                case N:
-                                case triS:
+                                }
+                                case N, triS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -2435,9 +2373,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case S:
-                                case triN:
+                                }
+                                case S, triN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -2446,8 +2383,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case WS:
+                                }
+                                case WS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2456,8 +2393,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case ES:
+                                }
+                                case ES -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2466,8 +2403,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case WN:
+                                }
+                                case WN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2476,8 +2413,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case EN:
+                                }
+                                case EN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2486,8 +2423,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2496,8 +2433,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2506,28 +2443,24 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case NS:
-                                case CROSS:
+                                }
+                                case NS, CROSS -> {
                                     if (!te.neighbourDown) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (!te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
                             iconXPos = block.CROSS_SECTION;
                             iconXNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(2)) {
-                                default:
-                                    break;
-                                case UN:
-                                case DN:
-                                case N:
+                            switch (te.getConnectionType(2)) {
+                                default -> {}
+                                case UN, DN, N -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_SIDE;
@@ -2536,10 +2469,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case US:
-                                case DS:
-                                case S:
+                                }
+                                case US, DS, S -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_SIDE;
@@ -2548,11 +2479,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case triN:
-                                case triS:
-                                case CROSS:
-                                case UD:
+                                }
+                                case triN, triS, CROSS, UD -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
@@ -2562,7 +2490,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TOP_LONG;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
@@ -2572,9 +2499,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.BOTTOM_LONG;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 1;
+                                                iconXPos = block.BOTTOM_LONG;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 2;
+                                                iconXNeg = block.TOP_TIP;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast && te.neighbourWest) {
+                                                renderer.uvRotateSouth = 1;
+                                                iconXPos = block.TOP_TIP;
+                                            }
+                                            if (te.neighbourEast && !te.neighbourWest) {
+                                                renderer.uvRotateNorth = 1;
+                                                iconXNeg = block.BOTTOM_LONG;
+                                            }
+                                        }
                                     }
-                                case U:
+                                }
+                                case U -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 1;
@@ -2594,8 +2541,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.BOTTOM_LONG;
                                         }
                                     }
-                                    break;
-                                case D:
+                                }
+                                case D -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourEast && te.neighbourWest) {
                                             renderer.uvRotateSouth = 2;
@@ -2615,10 +2562,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.BOTTOM_TIP;
                                         }
                                     }
-                                    break;
-                                case triU:
-                                case triD:
-                                case NS:
+                                }
+                                case triU, triD, NS -> {
                                     if (!te.neighbourEast && te.neighbourWest) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_SIDE;
@@ -2627,16 +2572,12 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
-                            switch (te.GetConnectionType(4)) {
-                                default:
-                                case E:
-                                case W:
-                                case EW:
-                                case NO:
+                            switch (te.getConnectionType(4)) {
+                                default -> {
                                     if (!te.neighbourSouth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_SIDE;
@@ -2645,8 +2586,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case triE:
+                                }
+                                case triE -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2656,7 +2597,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.TRIPLE_LEFT_UP_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2666,9 +2606,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.LEFT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.RIGHT_UP_CLEAR;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.LEFT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.RIGHT_UP_ORNATED;
+                                            }
+                                        }
                                     }
-                                case UW:
+                                }
+                                case UW -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2688,8 +2648,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.RIGHT_UP_ORNATED;
                                         }
                                     }
-                                    break;
-                                case triW:
+                                }
+                                case triW -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2699,7 +2659,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.TRIPLE_LEFT_DOWN_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2709,9 +2668,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.TRIPLE_RIGHT_UP_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.RIGHT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.LEFT_UP_ORNATED;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.RIGHT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.LEFT_UP_CLEAR;
+                                            }
+                                        }
                                     }
-                                case UE:
+                                }
+                                case UE -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2731,8 +2710,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.LEFT_UP_CLEAR;
                                         }
                                     }
-                                    break;
-                                case DW:
+                                }
+                                case DW -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2752,8 +2731,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.RIGHT_DOWN_ORNATED;
                                         }
                                     }
-                                    break;
-                                case DE:
+                                }
+                                case DE -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2773,9 +2752,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.LEFT_DOWN_CLEAR;
                                         }
                                     }
-                                    break;
-                                case UD:
-                                case CROSS:
+                                }
+                                case UD, CROSS -> {
                                     if (upperFacing == Yaw.EAST && lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 2;
@@ -2785,7 +2763,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.LEFT_CROSS;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.WEST && lowerFacing == Yaw.WEST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 1;
@@ -2795,10 +2772,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.RIGHT_CROSS;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.EAST) {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.TRIPLE_RIGHT_UP_LB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.TRIPLE_LEFT_UP_RB;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth) {
+                                                renderer.uvRotateWest = 0;
+                                                iconZPos = block.TRIPLE_RIGHT_UP_RB;
+                                            }
+                                            if (!te.neighbourNorth) {
+                                                renderer.uvRotateEast = 0;
+                                                iconZNeg = block.TRIPLE_LEFT_UP_LB;
+                                            }
+                                        }
                                     }
-                                case U:
-                                case triD:
+                                }
+                                case U, triD -> {
                                     if (upperFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2818,9 +2814,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.TRIPLE_LEFT_UP_LB;
                                         }
                                     }
-                                    break;
-                                case D:
-                                case triU:
+                                }
+                                case D, triU -> {
                                     if (lowerFacing == Yaw.EAST) {
                                         if (!te.neighbourSouth) {
                                             renderer.uvRotateWest = 0;
@@ -2840,15 +2835,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.TRIPLE_LEFT_DOWN_LB;
                                         }
                                     }
-                                    break;
+                                }
                             }
-                            break;
-                        case NORTH:
+                        }
+                        case NORTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 2;
                             renderer.uvRotateTop = 2;
-                            switch (te.GetConnectionType(0)) {
-                                default:
+                            switch (te.getConnectionType(0)) {
+                                default -> {
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.SOUTH) {
@@ -2887,9 +2882,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             }
                                         }
                                     }
-                                    break;
-                                case W:
-                                case triE:
+                                }
+                                case W, triE -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -2898,9 +2892,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -2909,8 +2902,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case WS:
+                                }
+                                case WS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2919,8 +2912,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case ES:
+                                }
+                                case ES -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2929,8 +2922,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case WN:
+                                }
+                                case WN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2939,8 +2932,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case EN:
+                                }
+                                case EN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -2949,8 +2942,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2959,8 +2952,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -2969,21 +2962,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourDown) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (!te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
-                            switch (te.GetConnectionType(2)) {
-                                default:
+                            switch (te.getConnectionType(2)) {
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.LEFT_SIDE;
@@ -2992,8 +2984,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3003,7 +2995,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3013,9 +3004,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.RIGHT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.LEFT_UP_CLEAR;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.RIGHT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.LEFT_UP_ORNATED;
+                                            }
+                                        }
                                     }
-                                case UN:
+                                }
+                                case UN -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3035,8 +3046,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.LEFT_UP_ORNATED;
                                         }
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3046,7 +3057,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3056,9 +3066,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.TRIPLE_RIGHT_UP_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.LEFT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.RIGHT_UP_ORNATED;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.LEFT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.RIGHT_UP_CLEAR;
+                                            }
+                                        }
                                     }
-                                case US:
+                                }
+                                case US -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3078,8 +3108,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.RIGHT_UP_CLEAR;
                                         }
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3099,8 +3129,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.LEFT_DOWN_ORNATED;
                                         }
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3120,9 +3150,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.RIGHT_DOWN_CLEAR;
                                         }
                                     }
-                                    break;
-                                case UD:
-                                case CROSS:
+                                }
+                                case UD, CROSS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3132,7 +3161,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.LEFT_CROSS;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3142,10 +3170,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.RIGHT_CROSS;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.TRIPLE_LEFT_UP_RB;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.TRIPLE_RIGHT_UP_LB;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.TRIPLE_LEFT_UP_LB;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.TRIPLE_RIGHT_UP_RB;
+                                            }
+                                        }
                                     }
-                                case U:
-                                case triD:
+                                }
+                                case U, triD -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3165,9 +3212,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.TRIPLE_RIGHT_UP_RB;
                                         }
                                     }
-                                    break;
-                                case D:
-                                case triU:
+                                }
+                                case D, triU -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3187,19 +3233,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.TRIPLE_RIGHT_DOWN_RB;
                                         }
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
                             iconZPos = block.CROSS_SECTION;
                             iconZNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(4)) {
-                                default:
-                                    break;
-                                case UW:
-                                case DW:
-                                case W:
+                            switch (te.getConnectionType(4)) {
+                                default -> {}
+                                case UW, DW, W -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_SIDE;
@@ -3208,10 +3251,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case UE:
-                                case DE:
-                                case E:
+                                }
+                                case UE, DE, E -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_SIDE;
@@ -3220,11 +3261,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case triW:
-                                case triE:
-                                case CROSS:
-                                case UD:
+                                }
+                                case triW, triE, CROSS, UD -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
@@ -3234,7 +3272,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.TOP_LONG;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
@@ -3244,9 +3281,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.BOTTOM_LONG;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourSouth && te.neighbourNorth) {
+                                                renderer.uvRotateWest = 2;
+                                                iconZPos = block.BOTTOM_LONG;
+                                            }
+                                            if (te.neighbourSouth && !te.neighbourNorth) {
+                                                renderer.uvRotateEast = 1;
+                                                iconZNeg = block.TOP_TIP;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth && te.neighbourNorth) {
+                                                renderer.uvRotateWest = 2;
+                                                iconZPos = block.TOP_TIP;
+                                            }
+                                            if (te.neighbourSouth && !te.neighbourNorth) {
+                                                renderer.uvRotateEast = 2;
+                                                iconZNeg = block.BOTTOM_LONG;
+                                            }
+                                        }
                                     }
-                                case U:
+                                }
+                                case U -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
@@ -3266,8 +3323,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.BOTTOM_LONG;
                                         }
                                     }
-                                    break;
-                                case D:
+                                }
+                                case D -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
@@ -3287,10 +3344,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.BOTTOM_TIP;
                                         }
                                     }
-                                    break;
-                                case triU:
-                                case triD:
-                                case EW:
+                                }
+                                case triU, triD, EW -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_SIDE;
@@ -3299,15 +3354,15 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
+                                }
                             }
-                            break;
-                        case SOUTH:
+                        }
+                        case SOUTH -> {
                             // Lower & upper faces
                             renderer.uvRotateBottom = 1;
                             renderer.uvRotateTop = 1;
-                            switch (te.GetConnectionType(0)) {
-                                default:
+                            switch (te.getConnectionType(0)) {
+                                default -> {
                                     if (!(te.neighbourSouth && te.neighbourNorth)) {
                                         if (te.neighbourUp && !te.neighbourDown) {
                                             if (upperFacing == Yaw.SOUTH) {
@@ -3336,9 +3391,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             }
                                         }
                                     }
-                                    break;
-                                case W:
-                                case triE:
+                                }
+                                case W, triE -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -3347,9 +3401,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case E:
-                                case triW:
+                                }
+                                case E, triW -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_TRIPLE_DOWN;
@@ -3358,8 +3411,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_TRIPLE_DOWN;
                                     }
-                                    break;
-                                case WS:
+                                }
+                                case WS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 1;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -3368,8 +3421,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 2;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case ES:
+                                }
+                                case ES -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -3378,8 +3431,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case WN:
+                                }
+                                case WN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -3388,8 +3441,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case EN:
+                                }
+                                case EN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 2;
                                         iconYNeg = block.BOTTOM_ANGLE_UP;
@@ -3398,8 +3451,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 1;
                                         iconYPos = block.TOP_ANGLE_UP;
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 3;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -3408,8 +3461,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 3;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (!te.neighbourDown) {
                                         renderer.uvRotateBottom = 0;
                                         iconYNeg = block.BOTTOM_TRIPLE_UP;
@@ -3418,21 +3471,20 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateTop = 0;
                                         iconYPos = block.TOP_TRIPLE_UP;
                                     }
-                                    break;
-                                case EW:
-                                case CROSS:
+                                }
+                                case EW, CROSS -> {
                                     if (!te.neighbourDown) {
                                         iconYNeg = block.BOTTOM_CROSS;
                                     }
                                     if (!te.neighbourUp) {
                                         iconYPos = block.TOP_CROSS;
                                     }
-                                    break;
+                                }
                             }
 
                             // Eastern & western faces
-                            switch (te.GetConnectionType(2)) {
-                                default:
+                            switch (te.getConnectionType(2)) {
+                                default -> {
                                     if (!te.neighbourEast) {
                                         renderer.uvRotateSouth = 0;
                                         iconXPos = block.RIGHT_SIDE;
@@ -3441,8 +3493,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateNorth = 0;
                                         iconXNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case triS:
+                                }
+                                case triS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3452,7 +3504,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3462,9 +3513,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.TRIPLE_RIGHT_DOWN_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.RIGHT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.LEFT_UP_CLEAR;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.RIGHT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.LEFT_UP_ORNATED;
+                                            }
+                                        }
                                     }
-                                case UN:
+                                }
+                                case UN -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3484,8 +3555,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.LEFT_UP_ORNATED;
                                         }
                                     }
-                                    break;
-                                case triN:
+                                }
+                                case triN -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3495,7 +3566,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3505,9 +3575,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.TRIPLE_RIGHT_UP_LB;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.LEFT_UP_ORNATED;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.RIGHT_UP_ORNATED;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.LEFT_UP_CLEAR;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.RIGHT_UP_CLEAR;
+                                            }
+                                        }
                                     }
-                                case US:
+                                }
+                                case US -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3527,8 +3617,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.RIGHT_UP_CLEAR;
                                         }
                                     }
-                                    break;
-                                case DN:
+                                }
+                                case DN -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3548,8 +3638,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.LEFT_DOWN_ORNATED;
                                         }
                                     }
-                                    break;
-                                case DS:
+                                }
+                                case DS -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3569,9 +3659,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.RIGHT_DOWN_CLEAR;
                                         }
                                     }
-                                    break;
-                                case UD:
-                                case CROSS:
+                                }
+                                case UD, CROSS -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 1;
@@ -3581,7 +3670,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 2;
                                             iconXNeg = block.LEFT_CROSS;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 2;
@@ -3591,10 +3679,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateNorth = 1;
                                             iconXNeg = block.RIGHT_CROSS;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.TRIPLE_RIGHT_UP_RB;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.TRIPLE_LEFT_UP_LB;
+                                            }
+                                        } else {
+                                            if (!te.neighbourEast) {
+                                                renderer.uvRotateSouth = 0;
+                                                iconXPos = block.TRIPLE_RIGHT_UP_LB;
+                                            }
+                                            if (!te.neighbourWest) {
+                                                renderer.uvRotateNorth = 0;
+                                                iconXNeg = block.TRIPLE_LEFT_UP_RB;
+                                            }
+                                        }
                                     }
-                                case U:
-                                case triD:
+                                }
+                                case U, triD -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3614,9 +3721,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.TRIPLE_LEFT_UP_RB;
                                         }
                                     }
-                                    break;
-                                case D:
-                                case triU:
+                                }
+                                case D, triU -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourEast) {
                                             renderer.uvRotateSouth = 0;
@@ -3636,19 +3742,16 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconXNeg = block.TRIPLE_LEFT_DOWN_RB;
                                         }
                                     }
-                                    break;
+                                }
                             }
 
                             // Northern & southern faces
                             iconZPos = block.CROSS_SECTION;
                             iconZNeg = block.CROSS_SECTION;
 
-                            switch (te.GetConnectionType(4)) {
-                                default:
-                                    break;
-                                case UW:
-                                case DW:
-                                case W:
+                            switch (te.getConnectionType(4)) {
+                                default -> {}
+                                case UW, DW, W -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.RIGHT_SIDE;
@@ -3657,10 +3760,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.RIGHT_SIDE;
                                     }
-                                    break;
-                                case UE:
-                                case DE:
-                                case E:
+                                }
+                                case UE, DE, E -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_SIDE;
@@ -3669,11 +3770,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
-                                case triW:
-                                case triE:
-                                case CROSS:
-                                case UD:
+                                }
+                                case triW, triE, CROSS, UD -> {
                                     if (upperFacing == Yaw.SOUTH && lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
@@ -3683,7 +3781,6 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 1;
                                             iconZNeg = block.TOP_LONG;
                                         }
-                                        break;
                                     } else if (upperFacing == Yaw.NORTH && lowerFacing == Yaw.NORTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 2;
@@ -3693,9 +3790,29 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             renderer.uvRotateEast = 2;
                                             iconZNeg = block.BOTTOM_LONG;
                                         }
-                                        break;
+                                    } else {
+                                        if (upperFacing == Yaw.SOUTH) {
+                                            if (!te.neighbourSouth && te.neighbourNorth) {
+                                                renderer.uvRotateWest = 1;
+                                                iconZPos = block.BOTTOM_LONG;
+                                            }
+                                            if (te.neighbourSouth && !te.neighbourNorth) {
+                                                renderer.uvRotateEast = 1;
+                                                iconZNeg = block.TOP_TIP;
+                                            }
+                                        } else {
+                                            if (!te.neighbourSouth && te.neighbourNorth) {
+                                                renderer.uvRotateWest = 2;
+                                                iconZPos = block.TOP_TIP;
+                                            }
+                                            if (te.neighbourSouth && !te.neighbourNorth) {
+                                                renderer.uvRotateEast = 1;
+                                                iconZNeg = block.BOTTOM_LONG;
+                                            }
+                                        }
                                     }
-                                case U:
+                                }
+                                case U -> {
                                     if (upperFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
@@ -3715,8 +3832,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.BOTTOM_LONG;
                                         }
                                     }
-                                    break;
-                                case D:
+                                }
+                                case D -> {
                                     if (lowerFacing == Yaw.SOUTH) {
                                         if (!te.neighbourSouth && te.neighbourNorth) {
                                             renderer.uvRotateWest = 1;
@@ -3736,10 +3853,8 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                             iconZNeg = block.BOTTOM_TIP;
                                         }
                                     }
-                                    break;
-                                case triU:
-                                case triD:
-                                case EW:
+                                }
+                                case triU, triD, EW -> {
                                     if (!te.neighbourSouth && te.neighbourNorth) {
                                         renderer.uvRotateWest = 0;
                                         iconZPos = block.LEFT_SIDE;
@@ -3748,11 +3863,11 @@ public class RenderBlockTFNagastone2 implements ISimpleBlockRenderingHandler {
                                         renderer.uvRotateEast = 0;
                                         iconZNeg = block.LEFT_SIDE;
                                     }
-                                    break;
+                                }
                             }
-                            break;
+                        }
                     }
-                    break;
+                }
             }
         }
 

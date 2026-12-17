@@ -10,6 +10,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 
+import com.github.bsideup.jabel.Desugar;
+
 import twilightforest.biomes.TFBiomeBase;
 import twilightforest.biomes.TFBiomeDarkForest;
 import twilightforest.biomes.TFBiomeFinalPlateau;
@@ -113,6 +115,7 @@ public final class TFWeatherColumns {
     private final Layer[] layers = new Layer[LAYER_COUNT];
     private final Random random = new Random();
 
+    private WorldClient builtWorld;
     private boolean built;
     private long builtTime;
     private int serial;
@@ -126,7 +129,24 @@ public final class TFWeatherColumns {
     private boolean keyFancy;
     private boolean keyCreative;
     private boolean keyEnforced;
-    private StructureBoundingBox keyBox;
+    private BoxBounds keyBoxBounds;
+
+    @Desugar
+    private record BoxBounds(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+
+        private static BoxBounds from(StructureBoundingBox box) {
+            return box == null ? null : new BoxBounds(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ);
+        }
+
+        private boolean matches(StructureBoundingBox box) {
+            return box != null && minX == box.minX
+                    && minY == box.minY
+                    && minZ == box.minZ
+                    && maxX == box.maxX
+                    && maxY == box.maxY
+                    && maxZ == box.maxZ;
+        }
+    }
 
     public TFWeatherColumns() {
         for (int i = 0; i < LAYER_COUNT; i++) {
@@ -162,31 +182,27 @@ public final class TFWeatherColumns {
         double offY = view.lastTickPosY + (view.posY - view.lastTickPosY) * (double) partialTicks;
         int floorY = MathHelper.floor_double(offY);
 
-        if (built && px == keyX
+        if (built && world == builtWorld
+                && px == keyX
                 && py == keyY
                 && pz == keyZ
                 && fancy == keyFancy
                 && creative == keyCreative
                 && enforced == keyEnforced
-                && (box == keyBox || box != null && keyBox != null
-                        && box.minX == keyBox.minX
-                        && box.minY == keyBox.minY
-                        && box.minZ == keyBox.minZ
-                        && box.maxX == keyBox.maxX
-                        && box.maxY == keyBox.maxY
-                        && box.maxZ == keyBox.maxZ)
+                && (keyBoxBounds == null ? box == null : keyBoxBounds.matches(box))
                 && worldTime - builtTime >= 0
                 && worldTime - builtTime < REBUILD_TICKS) {
             return;
         }
 
+        builtWorld = world;
         keyX = px;
         keyY = py;
         keyZ = pz;
         keyFancy = fancy;
         keyCreative = creative;
         keyEnforced = enforced;
-        keyBox = box;
+        keyBoxBounds = BoxBounds.from(box);
         builtTime = worldTime;
         built = true;
         serial++;
