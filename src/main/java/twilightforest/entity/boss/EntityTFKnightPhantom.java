@@ -409,9 +409,9 @@ public class EntityTFKnightPhantom extends EntityFlying implements IMob {
             return;
         }
         float bodyFacingAngle = ((renderYawOffset * 3.141593F) / 180F);
-        double sx = posX + (MathHelper.cos(bodyFacingAngle) * 1);
+        double sx = posX + MathHelper.cos(bodyFacingAngle);
         double sy = posY + (height * 0.82);
-        double sz = posZ + (MathHelper.sin(bodyFacingAngle) * 1);
+        double sz = posZ + MathHelper.sin(bodyFacingAngle);
 
         double tx = targetedEntity.posX - sx;
         double ty = (targetedEntity.boundingBox.minY + (double) (targetedEntity.height / 2.0F))
@@ -447,9 +447,9 @@ public class EntityTFKnightPhantom extends EntityFlying implements IMob {
         for (int i = 0; i < 8; i++) {
             float throwAngle = i * 3.14159165F / 4F;
 
-            double sx = posX + (MathHelper.cos(throwAngle) * 1);
+            double sx = posX + MathHelper.cos(throwAngle);
             double sy = posY + (height * 0.82);
-            double sz = posZ + (MathHelper.sin(throwAngle) * 1);
+            double sz = posZ + MathHelper.sin(throwAngle);
 
             double vx = MathHelper.cos(throwAngle);
             double vy = 0;
