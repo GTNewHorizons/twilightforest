@@ -1,7 +1,6 @@
 package twilightforest.client.renderer;
 
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.Random;
 
 import net.minecraft.client.multiplayer.WorldClient;
@@ -138,6 +137,15 @@ public final class TFWeatherColumns {
         private static BoxBounds from(StructureBoundingBox box) {
             return box == null ? null : new BoxBounds(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ);
         }
+
+        private boolean matches(StructureBoundingBox box) {
+            return box != null && minX == box.minX
+                    && minY == box.minY
+                    && minZ == box.minZ
+                    && maxX == box.maxX
+                    && maxY == box.maxY
+                    && maxZ == box.maxZ;
+        }
     }
 
     public TFWeatherColumns() {
@@ -174,8 +182,6 @@ public final class TFWeatherColumns {
         double offY = view.lastTickPosY + (view.posY - view.lastTickPosY) * (double) partialTicks;
         int floorY = MathHelper.floor_double(offY);
 
-        BoxBounds boxBounds = BoxBounds.from(box);
-
         if (built && world == builtWorld
                 && px == keyX
                 && py == keyY
@@ -183,7 +189,7 @@ public final class TFWeatherColumns {
                 && fancy == keyFancy
                 && creative == keyCreative
                 && enforced == keyEnforced
-                && Objects.equals(keyBoxBounds, boxBounds)
+                && (keyBoxBounds == null ? box == null : keyBoxBounds.matches(box))
                 && worldTime - builtTime >= 0
                 && worldTime - builtTime < REBUILD_TICKS) {
             return;
@@ -196,7 +202,7 @@ public final class TFWeatherColumns {
         keyFancy = fancy;
         keyCreative = creative;
         keyEnforced = enforced;
-        keyBoxBounds = boxBounds;
+        keyBoxBounds = BoxBounds.from(box);
         builtTime = worldTime;
         built = true;
         serial++;
