@@ -133,7 +133,7 @@ public class TFMagicMapRenderer implements net.minecraftforge.client.IItemRender
         GL11.glDisable(GL11.GL_ALPHA_TEST);
         tesselator.startDrawingQuads();
         tesselator.addVertexWithUV(
-                (float) (var15 + 0) + var18,
+                (float) (var15) + var18,
                 (float) (var16 + 128) - var18,
                 -0.009999999776482582D,
                 0.0D,
@@ -146,16 +146,12 @@ public class TFMagicMapRenderer implements net.minecraftforge.client.IItemRender
                 1.0D);
         tesselator.addVertexWithUV(
                 (float) (var15 + 128) - var18,
-                (float) (var16 + 0) + var18,
+                (float) (var16) + var18,
                 -0.009999999776482582D,
                 1.0D,
                 0.0D);
-        tesselator.addVertexWithUV(
-                (float) (var15 + 0) + var18,
-                (float) (var16 + 0) + var18,
-                -0.009999999776482582D,
-                0.0D,
-                0.0D);
+        tesselator
+                .addVertexWithUV((float) (var15) + var18, (float) (var16) + var18, -0.009999999776482582D, 0.0D, 0.0D);
         tesselator.draw();
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glDisable(GL11.GL_BLEND);
@@ -169,8 +165,8 @@ public class TFMagicMapRenderer implements net.minecraftforge.client.IItemRender
             GL11.glRotatef((float) (mapCoord.iconRotation * 360) / 16.0F, 0.0F, 0.0F, 1.0F);
             GL11.glScalef(4.0F, 4.0F, 3.0F);
             GL11.glTranslatef(-0.125F, 0.125F, 0.0F);
-            float var21 = (float) (mapCoord.iconSize % 4 + 0) / 4.0F;
-            float var23 = (float) (mapCoord.iconSize / 4 + 0) / 4.0F;
+            float var21 = (float) (mapCoord.iconSize % 4) / 4.0F;
+            float var23 = (float) (mapCoord.iconSize / 4) / 4.0F;
             float var22 = (float) (mapCoord.iconSize % 4 + 1) / 4.0F;
             float var24 = (float) (mapCoord.iconSize / 4 + 1) / 4.0F;
             tesselator.startDrawingQuads();
@@ -194,8 +190,8 @@ public class TFMagicMapRenderer implements net.minecraftforge.client.IItemRender
             GL11.glRotatef((float) (mapCoord.iconRotation * 360) / 16.0F, 0.0F, 0.0F, 1.0F);
             GL11.glScalef(4.0F, 4.0F, 3.0F);
             GL11.glTranslatef(-0.125F, 0.125F, 0.0F);
-            float var21 = (float) (size % 8 + 0) / 8.0F;
-            float var23 = (float) (size / 8 + 0) / 8.0F;
+            float var21 = (float) (size % 8) / 8.0F;
+            float var23 = (float) (size / 8) / 8.0F;
             float var22 = (float) (size % 8 + 1) / 8.0F;
             float var24 = (float) (size / 8 + 1) / 8.0F;
             tesselator.startDrawingQuads();
@@ -218,8 +214,8 @@ public class TFMagicMapRenderer implements net.minecraftforge.client.IItemRender
                 GL11.glRotatef((float) (mapCoord.iconRotation * 360) / 16.0F, 0.0F, 0.0F, 1.0F);
                 GL11.glScalef(4.0F, 4.0F, 3.0F);
                 GL11.glTranslatef(-0.125F, 0.125F, 0.0F);
-                float var21 = (float) (4 % 4 + 0) / 4.0F;
-                float var23 = (float) (4 / 4 + 0) / 4.0F;
+                float var21 = (float) (4 % 4) / 4.0F;
+                float var23 = (float) (4 / 4) / 4.0F;
                 float var22 = (float) (4 % 4 + 1) / 4.0F;
                 float var24 = (float) (4 / 4 + 1) / 4.0F;
                 tesselator.startDrawingQuads();

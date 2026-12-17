@@ -522,18 +522,7 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
 
         // little notch if we're at the tower top
         if (isTowerTopFloor) {
-            this.fillBlocksRotated(
-                    world,
-                    sbb,
-                    1,
-                    y + 0,
-                    half - 2,
-                    3,
-                    y + 0,
-                    half,
-                    deco.accentID,
-                    deco.accentMeta,
-                    rotation);
+            this.fillBlocksRotated(world, sbb, 1, y, half - 2, 3, y, half, deco.accentID, deco.accentMeta, rotation);
             this.fillBlocksRotated(
                     world,
                     sbb,
@@ -546,18 +535,7 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
                     deco.fenceID,
                     deco.fenceMeta,
                     rotation);
-            this.fillBlocksRotated(
-                    world,
-                    sbb,
-                    1,
-                    y + 0,
-                    half - 1,
-                    2,
-                    y + 0,
-                    half,
-                    deco.blockID,
-                    deco.blockMeta,
-                    rotation);
+            this.fillBlocksRotated(world, sbb, 1, y, half - 1, 2, y, half, deco.blockID, deco.blockMeta, rotation);
             this.fillBlocksRotated(world, sbb, 1, y + 1, half - 1, 2, y + 1, half, Blocks.air, 0, rotation);
         }
 
@@ -762,9 +740,9 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
 
         switch (facing) {
             case 0 -> {
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 0, y + 1, z + 1, sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x, y + 1, z + 1, sbb);
                 placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z + 1, sbb);
-                placeBlockAtCurrentPosition(world, Blocks.chest, 0, x + 0, y + 2, z + 1, sbb);
+                placeBlockAtCurrentPosition(world, Blocks.chest, 0, x, y + 2, z + 1, sbb);
                 this.placeTreasureAtCurrentPosition(
                         world,
                         decoRNG,
@@ -775,35 +753,21 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
                         sbb);
             }
             case 1 -> {
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 0, y + 1, z + 0, sbb);
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 0, y + 1, z + 1, sbb);
-                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x + 0, y + 2, z + 0, sbb);
-                this.placeTreasureAtCurrentPosition(
-                        world,
-                        decoRNG,
-                        x + 0,
-                        y + 2,
-                        z + 1,
-                        TFTreasure.darktower_cache,
-                        sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x, y + 1, z, sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x, y + 1, z + 1, sbb);
+                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x, y + 2, z, sbb);
+                this.placeTreasureAtCurrentPosition(world, decoRNG, x, y + 2, z + 1, TFTreasure.darktower_cache, sbb);
             }
             case 2 -> {
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 0, y + 1, z + 0, sbb);
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z + 0, sbb);
-                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x + 0, y + 2, z + 0, sbb);
-                this.placeTreasureAtCurrentPosition(
-                        world,
-                        decoRNG,
-                        x + 1,
-                        y + 2,
-                        z + 0,
-                        TFTreasure.darktower_cache,
-                        sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x, y + 1, z, sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z, sbb);
+                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x, y + 2, z, sbb);
+                this.placeTreasureAtCurrentPosition(world, decoRNG, x + 1, y + 2, z, TFTreasure.darktower_cache, sbb);
             }
             case 3 -> {
-                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z + 0, sbb);
+                placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z, sbb);
                 placeBlockAtCurrentPosition(world, deco.accentID, deco.accentMeta, x + 1, y + 1, z + 1, sbb);
-                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x + 1, y + 2, z + 0, sbb);
+                placeBlockAtCurrentPosition(world, Blocks.chest, rotation, x + 1, y + 2, z, sbb);
                 this.placeTreasureAtCurrentPosition(
                         world,
                         decoRNG,
@@ -1370,10 +1334,10 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
         placeBlockRotated(world, myDeco.pillarID, myDeco.pillarMeta, x + 1, y, z - 1, rotation, sbb);
         placeBlockRotated(world, myDeco.pillarID, myDeco.pillarMeta, x - 1, y, z + 1, rotation, sbb);
         placeBlockRotated(world, myDeco.pillarID, myDeco.pillarMeta, x - 1, y, z - 1, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(0 + rotation), x - 1, y, z + 0, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(2 + rotation), x + 1, y, z + 0, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(3 + rotation), x + 0, y, z + 1, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(1 + rotation), x + 0, y, z - 1, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(0 + rotation), x - 1, y, z, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(2 + rotation), x + 1, y, z, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(3 + rotation), x, y, z + 1, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(1 + rotation), x, y, z - 1, rotation, sbb);
 
         placeBlockRotated(world, Blocks.netherrack, 0, x, y, z, rotation, sbb);
         placeBlockRotated(world, Blocks.fire, 0, x, y + 1, z, rotation, sbb);
@@ -1472,10 +1436,10 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
         placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x + 1, y, z - 1, rotation, sbb);
         placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x - 1, y, z + 1, rotation, sbb);
         placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x - 1, y, z - 1, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, getStairMeta(0 + rotation), x - 1, y, z + 0, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, getStairMeta(2 + rotation), x + 1, y, z + 0, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, getStairMeta(3 + rotation), x + 0, y, z + 1, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, getStairMeta(1 + rotation), x + 0, y, z - 1, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, getStairMeta(0 + rotation), x - 1, y, z, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, getStairMeta(2 + rotation), x + 1, y, z, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, getStairMeta(3 + rotation), x, y, z + 1, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, getStairMeta(1 + rotation), x, y, z - 1, rotation, sbb);
 
         placeBlockRotated(world, Blocks.dirt, 0, x, y, z, rotation, sbb);
 
@@ -1796,8 +1760,8 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
                 getLadderMeta(3, rotation),
                 rotation);
         placeBlockRotated(world, Blocks.air, 0, 6, top + 1, 9, rotation, sbb);
-        placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 5, top + 0, 10, rotation, sbb);
-        placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 7, top + 0, 10, rotation, sbb);
+        placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 5, top, 10, rotation, sbb);
+        placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 7, top, 10, rotation, sbb);
         placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 5, top + 1, 10, rotation, sbb);
         placeBlockRotated(world, deco.fenceID, deco.fenceMeta, 7, top + 1, 10, rotation, sbb);
         // builder & lever
@@ -1818,11 +1782,11 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
         // top platform
         placeBlockRotated(world, deco.accentID, deco.accentMeta, 1, y, z - 1, rotation, sbb);
         if (!hole) {
-            placeBlockRotated(world, deco.accentID, deco.accentMeta, 1, y, z - 0, rotation, sbb);
+            placeBlockRotated(world, deco.accentID, deco.accentMeta, 1, y, z, rotation, sbb);
         }
         placeBlockRotated(world, deco.accentID, deco.accentMeta, 1, y, z + 1, rotation, sbb);
         placeBlockRotated(world, deco.accentID, deco.accentMeta, 2, y, z - 1, rotation, sbb);
-        placeBlockRotated(world, deco.accentID, deco.accentMeta, 2, y, z - 0, rotation, sbb);
+        placeBlockRotated(world, deco.accentID, deco.accentMeta, 2, y, z, rotation, sbb);
         placeBlockRotated(world, deco.accentID, deco.accentMeta, 2, y, z + 1, rotation, sbb);
 
         // builder & lever
@@ -1835,7 +1799,7 @@ public class ComponentTFDarkTowerMain extends ComponentTFDarkTowerWing {
                 hole ? z + 1 : z - 1,
                 rotation,
                 sbb);
-        placeBlockRotated(world, Blocks.lever, rand.nextBoolean() ? 5 : 6, 2, y + 1, z + 0, rotation, sbb);
+        placeBlockRotated(world, Blocks.lever, rand.nextBoolean() ? 5 : 6, 2, y + 1, z, rotation, sbb);
     }
 
     /**

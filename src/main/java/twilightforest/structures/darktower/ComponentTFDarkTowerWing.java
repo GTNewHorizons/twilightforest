@@ -627,23 +627,23 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
             placeBlockRotated(world, myDeco.pillarID, myDeco.pillarMeta, x + 1, y + dy, z + 1, rotation, sbb);
         }
 
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(1 + rotation), x + 0, y + 1, z - 1, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(0 + rotation), x - 1, y + 1, z + 0, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(2 + rotation), x + 1, y + 1, z + 0, rotation, sbb);
-        placeBlockRotated(world, myDeco.stairID, getStairMeta(3 + rotation), x + 0, y + 1, z + 1, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(1 + rotation), x, y + 1, z - 1, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(0 + rotation), x - 1, y + 1, z, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(2 + rotation), x + 1, y + 1, z, rotation, sbb);
+        placeBlockRotated(world, myDeco.stairID, getStairMeta(3 + rotation), x, y + 1, z + 1, rotation, sbb);
 
         for (int dy = 2; dy < spacing - 1; dy++) {
-            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x + 0, y + dy, z - 1, rotation, sbb);
-            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x - 1, y + dy, z + 0, rotation, sbb);
-            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x + 1, y + dy, z + 0, rotation, sbb);
-            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x + 0, y + dy, z + 1, rotation, sbb);
+            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x, y + dy, z - 1, rotation, sbb);
+            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x - 1, y + dy, z, rotation, sbb);
+            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x + 1, y + dy, z, rotation, sbb);
+            placeBlockRotated(world, myDeco.fenceID, myDeco.fenceMeta, x, y + dy, z + 1, rotation, sbb);
         }
 
         placeBlockRotated(
                 world,
                 myDeco.stairID,
                 getStairMeta(1 + rotation) + 4,
-                x + 0,
+                x,
                 y + spacing - 1,
                 z - 1,
                 rotation,
@@ -654,7 +654,7 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
                 getStairMeta(0 + rotation) + 4,
                 x - 1,
                 y + spacing - 1,
-                z + 0,
+                z,
                 rotation,
                 sbb);
         placeBlockRotated(
@@ -663,14 +663,14 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
                 getStairMeta(2 + rotation) + 4,
                 x + 1,
                 y + spacing - 1,
-                z + 0,
+                z,
                 rotation,
                 sbb);
         placeBlockRotated(
                 world,
                 myDeco.stairID,
                 getStairMeta(3 + rotation) + 4,
-                x + 0,
+                x,
                 y + spacing - 1,
                 z + 1,
                 rotation,
@@ -716,13 +716,13 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
         int cx = this.size > 9 ? 9 : 7;
         int cz = this.size > 9 ? 4 : 3;
 
-        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation), cx, y + 1, cz + 0, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation), cx, y + 1, cz, rotation, sbb);
         placeBlockRotated(world, deco.stairID, this.getStairMeta(0 + rotation), cx, y + 1, cz + 1, rotation, sbb);
         placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation), cx, y + 1, cz + 2, rotation, sbb);
 
         cx = this.size > 9 ? 5 : 3;
 
-        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation) + 4, cx, y + 1, cz + 0, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation) + 4, cx, y + 1, cz, rotation, sbb);
         placeBlockRotated(world, Blocks.wooden_slab, 1 + 8, cx, y + 1, cz + 1, rotation, sbb);
         placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation) + 4, cx, y + 1, cz + 2, rotation, sbb);
     }
@@ -808,13 +808,13 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
     }
 
     protected void makeSmallBookshelf(World world, StructureBoundingBox sbb, int rotation, int y, int bx, int bz) {
-        placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation) + 0, bx, y + 1, bz + 0, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation) + 4, bx, y + 2, bz + 0, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation), bx, y + 1, bz, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation) + 4, bx, y + 2, bz, rotation, sbb);
         placeBlockRotated(world, Blocks.bookshelf, 0, bx, y + 1, bz + 1, rotation, sbb);
         placeBlockRotated(world, Blocks.bookshelf, 0, bx, y + 2, bz + 1, rotation, sbb);
         placeBlockRotated(world, Blocks.bookshelf, 0, bx, y + 1, bz + 2, rotation, sbb);
         placeBlockRotated(world, Blocks.bookshelf, 0, bx, y + 2, bz + 2, rotation, sbb);
-        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation) + 0, bx, y + 1, bz + 3, rotation, sbb);
+        placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation), bx, y + 1, bz + 3, rotation, sbb);
         placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation) + 4, bx, y + 2, bz + 3, rotation, sbb);
     }
 
@@ -830,14 +830,14 @@ public class ComponentTFDarkTowerWing extends ComponentTFTowerWing {
         // reinforce with towerwood
         placeBlockRotated(world, deco.platformID, deco.platformMeta, x + 1, y + 1, z + 1, rotation, sbb);
         placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 2, y + 1, z + 1, rotation, sbb);
-        placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 0, y + 1, z + 1, rotation, sbb);
+        placeBlockRotated(world, deco.blockID, deco.blockMeta, x, y + 1, z + 1, rotation, sbb);
         placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 1, y + 1, z + 2, rotation, sbb);
-        placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 1, y + 1, z + 0, rotation, sbb);
+        placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 1, y + 1, z, rotation, sbb);
 
         placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 2, y + 3, z + 1, rotation, sbb);
-        placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 0, y + 3, z + 1, rotation, sbb);
+        placeBlockRotated(world, deco.blockID, deco.blockMeta, x, y + 3, z + 1, rotation, sbb);
         placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 1, y + 3, z + 2, rotation, sbb);
-        placeBlockRotated(world, Blocks.air, 0, x + 1, y + 3, z + 0, rotation, sbb);
+        placeBlockRotated(world, Blocks.air, 0, x + 1, y + 3, z, rotation, sbb);
         placeBlockRotated(world, deco.blockID, deco.blockMeta, x + 1, y + 3, z + 1, rotation, sbb);
         placeBlockRotated(
                 world,

@@ -107,8 +107,8 @@ public class ComponentTFStrongholdBossRoom extends StructureTFStrongholdComponen
 
     private void placeSarcophagus(World world, StructureBoundingBox sbb, int x, int y, int z, int rotation) {
 
-        this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x + 1, y, z + 0, rotation, sbb);
-        this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x - 1, y, z + 0, rotation, sbb);
+        this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x + 1, y, z, rotation, sbb);
+        this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x - 1, y, z, rotation, sbb);
         this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x + 1, y, z + 3, rotation, sbb);
         this.placeBlockRotated(world, deco.pillarID, deco.pillarMeta, x - 1, y, z + 3, rotation, sbb);
 
@@ -119,16 +119,16 @@ public class ComponentTFStrongholdBossRoom extends StructureTFStrongholdComponen
         placeSarcophagusPost(world, sbb, x + 1, y + 1, z + 3, rotation);
         placeSarcophagusPost(world, sbb, x - 1, y + 1, z + 3, rotation);
 
-        this.placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation), x + 0, y, z + 0, rotation, sbb);
-        this.placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation), x + 0, y, z + 3, rotation, sbb);
+        this.placeBlockRotated(world, deco.stairID, this.getStairMeta(1 + rotation), x, y, z, rotation, sbb);
+        this.placeBlockRotated(world, deco.stairID, this.getStairMeta(3 + rotation), x, y, z + 3, rotation, sbb);
 
         this.placeBlockRotated(world, deco.stairID, this.getStairMeta(2 + rotation), x + 1, y, z + 1, rotation, sbb);
         this.placeBlockRotated(world, deco.stairID, this.getStairMeta(2 + rotation), x + 1, y, z + 2, rotation, sbb);
         this.placeBlockRotated(world, deco.stairID, this.getStairMeta(0 + rotation), x - 1, y, z + 1, rotation, sbb);
         this.placeBlockRotated(world, deco.stairID, this.getStairMeta(0 + rotation), x - 1, y, z + 2, rotation, sbb);
 
-        this.placeBlockRotated(world, Blocks.stone_slab, 0, x + 0, y + 1, z + 1, rotation, sbb);
-        this.placeBlockRotated(world, Blocks.stone_slab, 0, x + 0, y + 1, z + 2, rotation, sbb);
+        this.placeBlockRotated(world, Blocks.stone_slab, 0, x, y + 1, z + 1, rotation, sbb);
+        this.placeBlockRotated(world, Blocks.stone_slab, 0, x, y + 1, z + 2, rotation, sbb);
 
     }
 

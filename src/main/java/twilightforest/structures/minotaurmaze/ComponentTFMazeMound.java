@@ -51,7 +51,7 @@ public class ComponentTFMazeMound extends StructureTFComponent {
                 3,
                 random,
                 boundingBox.minX + 10,
-                boundingBox.minY + 0,
+                boundingBox.minY,
                 boundingBox.minZ + 10);
         list.add(mazeAbove);
         mazeAbove.buildComponent(this, list, random);

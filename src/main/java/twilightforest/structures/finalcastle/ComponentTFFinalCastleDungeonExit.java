@@ -36,7 +36,7 @@ public class ComponentTFFinalCastleDungeonExit extends ComponentTFFinalCastleDun
                 rand,
                 5,
                 boundingBox.minX + 15,
-                boundingBox.minY + 0,
+                boundingBox.minY,
                 boundingBox.minZ + 15,
                 bestDir);
         list.add(steps0);

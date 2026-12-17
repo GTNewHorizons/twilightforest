@@ -1007,7 +1007,7 @@ public class ComponentTFIceTowerWing extends ComponentTFTowerWing {
                 deco.platformID,
                 deco.platformMeta | 8,
                 rotation);
-        this.fillBlocksRotated(world, sbb, 5, top - 0, 8, 5, top - 0, 9, deco.platformID, deco.platformMeta, rotation);
+        this.fillBlocksRotated(world, sbb, 5, top, 8, 5, top, 9, deco.platformID, deco.platformMeta, rotation);
 
         this.decoratePillars(world, rand, bottom, top, ladderUpDir, sbb);
 
