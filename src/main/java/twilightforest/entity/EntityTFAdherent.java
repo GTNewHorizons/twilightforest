@@ -85,7 +85,7 @@ public class EntityTFAdherent extends EntityMob implements IRangedAttackMob, ITF
     public void onDeath(DamageSource damageSource) {
         super.onDeath(damageSource);
         if (damageSource.getEntity() instanceof EntityPlayer
-                && ((EntityPlayer) damageSource.getEntity()).dimension == TwilightForestMod.dimensionID) {
+                && damageSource.getEntity().dimension == TwilightForestMod.dimensionID) {
             ((EntityPlayer) damageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightHunter);
         }
     }

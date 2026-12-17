@@ -236,7 +236,7 @@ public class ComponentTFFinalCastleMazeTower13 extends ComponentTFTowerWing {
         // our door is going to be at " + opening + " and the new tower will appear at " + tc);
 
         // find start
-        StructureComponent start = (StructureComponent) list.get(0);
+        StructureComponent start = list.get(0);
 
         // System.out.println("Testing range, uncorrected center is at " + centerX + ", " + centerZ);
 

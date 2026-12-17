@@ -568,7 +568,7 @@ public class EntityTFYetiAlpha extends EntityMob implements IRangedAttackMob {
     public void onDeath(DamageSource par1DamageSource) {
         super.onDeath(par1DamageSource);
         if (!this.worldObj.isRemote && par1DamageSource.getEntity() instanceof EntityPlayer
-                && ((EntityPlayer) par1DamageSource.getEntity()).dimension == TwilightForestMod.dimensionID) {
+                && par1DamageSource.getEntity().dimension == TwilightForestMod.dimensionID) {
             ((EntityPlayer) par1DamageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightHunter);
             ((EntityPlayer) par1DamageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightProgressYeti);
         }

@@ -202,7 +202,7 @@ public class EntityTFKnightPhantom extends EntityFlying implements IMob {
     public void onDeath(DamageSource damageSource) {
         super.onDeath(damageSource);
         if (damageSource.getEntity() instanceof EntityPlayer
-                && ((EntityPlayer) damageSource.getEntity()).dimension == TwilightForestMod.dimensionID) {
+                && damageSource.getEntity().dimension == TwilightForestMod.dimensionID) {
             ((EntityPlayer) damageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightHunter);
             ((EntityPlayer) damageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightProgressKnights);
         }

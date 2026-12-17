@@ -8,7 +8,6 @@ import net.minecraftforge.client.IItemRenderer;
 
 import org.lwjgl.opengl.GL11;
 
-import twilightforest.block.BlockTFCompressed;
 import twilightforest.block.TFBlocks;
 import twilightforest.client.renderer.blocks.RenderBlockTFFieryMetal;
 
@@ -48,7 +47,7 @@ public class TFFieryMetalBlockRenderer implements IItemRenderer {
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 
         renderblocks.setRenderBounds(0, 0, 0, 1, 1, 1);
-        RenderBlockTFFieryMetal.renderInvBlock(renderblocks, (BlockTFCompressed) par1Block, meta, tessellator);
+        RenderBlockTFFieryMetal.renderInvBlock(renderblocks, par1Block, meta, tessellator);
 
         GL11.glTranslatef(0.5F, 0.5F, 0.5F);
 

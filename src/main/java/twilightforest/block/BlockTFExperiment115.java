@@ -85,13 +85,8 @@ public class BlockTFExperiment115 extends Block {
         float fx = l > 2 ? 1.0F - f : 0.5F;
         float fy = 0.5F;
         float fz = l > 4 ? 1.0F - f : 0.5F;
-        return AxisAlignedBB.getBoundingBox(
-                (double) x + f,
-                (double) y,
-                (double) z + f,
-                (double) x + fx,
-                (double) y + fy,
-                (double) z + fz);
+        return AxisAlignedBB
+                .getBoundingBox((double) x + f, y, (double) z + f, (double) x + fx, (double) y + fy, (double) z + fz);
     }
 
     /**
@@ -104,8 +99,7 @@ public class BlockTFExperiment115 extends Block {
         float fx = l > 2 ? 1.0F : 0.5F + f;
         float fy = 0.5F;
         float fz = l > 4 ? 1.0F : 0.5F + f;
-        return AxisAlignedBB
-                .getBoundingBox((double) x, (double) y, (double) z, (double) x + fx, (double) y + fy, (double) z + fz);
+        return AxisAlignedBB.getBoundingBox(x, y, z, (double) x + fx, (double) y + fy, (double) z + fz);
     }
 
     /**

@@ -167,7 +167,7 @@ public class EntityTFSwarmSpider extends EntitySpider {
     public void onDeath(DamageSource par1DamageSource) {
         super.onDeath(par1DamageSource);
         if (!worldObj.isRemote && par1DamageSource.getEntity() instanceof EntityPlayer
-                && ((EntityPlayer) par1DamageSource.getEntity()).dimension == TwilightForestMod.dimensionID) {
+                && par1DamageSource.getEntity().dimension == TwilightForestMod.dimensionID) {
             ((EntityPlayer) par1DamageSource.getEntity()).triggerAchievement(TFAchievementPage.twilightHunter);
             // are we in a hedge maze?
             int chunkX = MathHelper.floor_double(posX) >> 4;

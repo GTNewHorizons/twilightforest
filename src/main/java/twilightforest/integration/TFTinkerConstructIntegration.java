@@ -127,7 +127,7 @@ public class TFTinkerConstructIntegration {
                 GOLD.toString(),
                 0x3C2323);
         PatternBuilder.instance.registerFullMaterial(
-                new ItemStack((Item) materialItem, 1, 0),
+                new ItemStack(materialItem, 1, 0),
                 2,
                 "FieryMetal",
                 new ItemStack(TinkerTools.toolShard, 1, MaterialID.FieryMetal),
@@ -150,7 +150,7 @@ public class TFTinkerConstructIntegration {
                 GREEN.toString(),
                 0xDBEEC1);
         PatternBuilder.instance.registerFullMaterial(
-                new ItemStack((Item) materialItem, 1, 0),
+                new ItemStack(materialItem, 1, 0),
                 2,
                 "Knightmetal",
                 new ItemStack(TinkerTools.toolShard, 1, MaterialID.Knightmetal),
@@ -679,7 +679,7 @@ public class TFTinkerConstructIntegration {
                 DARK_GREEN.toString(),
                 0x53763B);
         PatternBuilder.instance.registerFullMaterial(
-                new ItemStack((Item) materialItem, 1, 0),
+                new ItemStack(materialItem, 1, 0),
                 2,
                 "NagaScale",
                 new ItemStack(TinkerTools.toolShard, 1, MaterialID.NagaScale),
@@ -703,7 +703,7 @@ public class TFTinkerConstructIntegration {
                 DARK_GREEN.toString(),
                 0x1F3716);
         PatternBuilder.instance.registerFullMaterial(
-                new ItemStack((Item) materialItem, 1, 0),
+                new ItemStack(materialItem, 1, 0),
                 2,
                 "Steeleaf",
                 new ItemStack(TinkerTools.toolShard, 1, MaterialID.Steeleaf),
