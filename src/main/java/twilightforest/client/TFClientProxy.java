@@ -105,6 +105,7 @@ import twilightforest.client.renderer.blocks.RenderBlockTFChest;
 import twilightforest.client.renderer.blocks.RenderBlockTFCritters;
 import twilightforest.client.renderer.blocks.RenderBlockTFFieryMetal;
 import twilightforest.client.renderer.blocks.RenderBlockTFFireflyJar;
+import twilightforest.client.renderer.blocks.RenderBlockTFForceField;
 import twilightforest.client.renderer.blocks.RenderBlockTFHugeLilyPad;
 import twilightforest.client.renderer.blocks.RenderBlockTFKnightMetal;
 import twilightforest.client.renderer.blocks.RenderBlockTFMagicLeaves;
@@ -196,6 +197,7 @@ public class TFClientProxy extends TFCommonProxy {
     int fieryMetalBlockRenderID;
     int hugeLilyPadBlockRenderID;
     int castleMagicBlockRenderID;
+    int forceFieldBlockRenderID;
 
     ModelBiped[] knightlyArmorModel;
     ModelBiped[] phantomArmorModel;
@@ -431,6 +433,9 @@ public class TFClientProxy extends TFCommonProxy {
         castleMagicBlockRenderID = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderBlockTFCastleMagic(castleMagicBlockRenderID));
 
+        forceFieldBlockRenderID = RenderingRegistry.getNextAvailableRenderId();
+        RenderingRegistry.registerBlockHandler(new RenderBlockTFForceField(forceFieldBlockRenderID));
+
         // armor model
         knightlyArmorModel = new ModelBiped[4];
         knightlyArmorModel[0] = new ModelTFKnightlyArmor(0, 0.5F);
@@ -544,6 +549,11 @@ public class TFClientProxy extends TFCommonProxy {
 
     public int getCastleMagicBlockRenderID() {
         return castleMagicBlockRenderID;
+    }
+
+    @Override
+    public int getForceFieldBlockRenderID() {
+        return forceFieldBlockRenderID;
     }
 
     /**
