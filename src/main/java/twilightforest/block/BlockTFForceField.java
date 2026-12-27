@@ -1,10 +1,5 @@
 package twilightforest.block;
 
-import static net.minecraftforge.common.util.ForgeDirection.EAST;
-import static net.minecraftforge.common.util.ForgeDirection.NORTH;
-import static net.minecraftforge.common.util.ForgeDirection.SOUTH;
-import static net.minecraftforge.common.util.ForgeDirection.WEST;
-
 import java.util.List;
 
 import net.minecraft.block.BlockPane;
@@ -97,31 +92,32 @@ public class BlockTFForceField extends BlockPane {
         return 1;
     }
 
+    @Override
+    public int getRenderType() {
+        return TwilightForestMod.proxy.getForceFieldBlockRenderID();
+    }
+
     /**
      * Adds all intersecting collision boxes to a list. (Be sure to only add boxes to the list if they intersect the
      * mask.) Parameters: World, X, Y, Z, mask, list, colliding entity
      */
+    @Override
     public void addCollisionBoxesToList(World world, int x, int y, int z, AxisAlignedBB aabb, List<AxisAlignedBB> list,
             Entity entity) {
-        super.addCollisionBoxesToList(world, x, y, z, aabb, list, entity);
+        AxisAlignedBB bounds = getCollisionBoundingBoxFromPool(world, x, y, z);
 
-        // just fill in the whole bounding box when we connect on all sides
-        boolean north = this.canPaneConnectTo(world, x, y, z - 1, NORTH);
-        boolean south = this.canPaneConnectTo(world, x, y, z + 1, SOUTH);
-        boolean east = this.canPaneConnectTo(world, x - 1, y, z, WEST);
-        boolean west = this.canPaneConnectTo(world, x + 1, y, z, EAST);
-
-        if (north && south && east && west) {
-            this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
+        if (aabb.intersectsWith(bounds)) {
+            list.add(bounds);
         }
-
-        // manually add to the list, since super.method is overwritten
-        AxisAlignedBB myAABB = this.getCollisionBoundingBoxFromPool(world, x, y, z);
-
-        if (myAABB != null && aabb.intersectsWith(myAABB)) {
-            list.add(myAABB);
-        }
-
     }
 
+    @Override
+    public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+        return AxisAlignedBB.getBoundingBox(x, y, z, x + 1, y + 1, z + 1);
+    }
+
+    @Override
+    public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
+        setBlockBounds(0, 0, 0, 1, 1, 1);
+    }
 }

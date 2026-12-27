@@ -9,6 +9,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.BlockTFChest.WoodType;
 import twilightforest.item.ItemBlockTFCritter;
+import twilightforest.item.ItemBlockTFForceField;
 import twilightforest.item.ItemBlockTFMeta;
 import twilightforest.item.ItemBlockTFNagastone;
 import twilightforest.item.ItemBlockTFTree;
@@ -428,7 +429,7 @@ public class TFBlocks {
         registerMyBlock(slider);
         registerMyBlock(castleBlock);
         registerMyBlock(castleMagic);
-        registerMyBlock(forceField);
+        registerMyBlock(forceField, ItemBlockTFForceField.class);
         registerMyBlock(cinderFurnace, ItemBlock.class);
         registerMyBlock(cinderFurnaceLit, ItemBlock.class);
         registerMyBlock(cinderLog, ItemBlockTFTree.class);
