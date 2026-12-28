@@ -513,4 +513,11 @@ public abstract class TFBiomeBase extends BiomeGenBase {
     public List<SpawnListEntry> getUndergroundSpawnableList() {
         return this.undergroundMonsterList;
     }
+
+    /**
+     * Unlike {@link #getSpawnableList}, which some biomes randomly leave empty to make monsters rarer.
+     */
+    public List<SpawnListEntry> getSurfaceMonsterList() {
+        return this.spawnableMonsterList;
+    }
 }
