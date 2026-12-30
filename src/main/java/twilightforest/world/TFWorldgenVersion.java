@@ -52,8 +52,12 @@ public final class TFWorldgenVersion extends WorldSavedData {
             return false;
         }
 
-        try (DirectoryStream<Path> regions = Files.newDirectoryStream(regionDirectory, "r.*.*.mca")) {
+        try (DirectoryStream<Path> regions = Files.newDirectoryStream(regionDirectory, "r.*.*.{mca,palettized}")) {
             for (Path region : regions) {
+                if (region.toString().endsWith(".palettized")) {
+                    return true;
+                }
+
                 try (RandomAccessFile file = new RandomAccessFile(region.toFile(), "r")) {
                     for (int i = 0; i < 1024; i++) {
                         if (file.readInt() != 0) {
